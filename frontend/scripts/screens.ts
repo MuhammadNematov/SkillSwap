@@ -136,6 +136,8 @@ async function openPage(page: Page, path: string, retry = true) {
 }
 
 async function setTheme(page: Page, theme: (typeof THEMES)[number]) {
+  // Без выбора приложение открывается в тёмной теме; режим «как в системе» даёт снимать обе темы через emulateMedia
+  await page.evaluate(() => { try { localStorage.setItem('theme', 'system') } catch { /* без хранилища сработает запасной путь ниже */ } }).catch(() => undefined)
   await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
   await page.waitForFunction((d) => document.documentElement.classList.contains('dark') === d, theme === 'dark', { timeout: 4000 }).catch(async () => {
     // Событие смены системной темы иногда не доходит до страницы: ставим класс сами, чтобы снимок был в нужной теме (на пользователя это не влияет: тема переключается кнопкой)

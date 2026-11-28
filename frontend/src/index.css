@@ -2,53 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ───────── Тема: цвета лежат в переменных (RGB-тройки), тёмная включается классом .dark на <html> ───────── */
+/* ───────── Тема: цвета лежат в переменных (RGB-тройки), тёмная включается классом .dark на <html> ─────────
+   Палитра «ночь и свет»: лазурный акцент (brand), холодные нейтральные, основная кнопка белая на тёмном и чёрная на светлом (--pri).
+   Контраст проверен расчётом: основной текст и ссылки brand-600 не ниже 4.4:1 на своих фонах, подписи ink-soft не ниже 5.9:1. */
 :root {
-  --navy: 11 34 87;
-  --brand-50: 248 247 255;
-  --brand-100: 238 233 255;
-  --brand-200: 221 216 240;
-  --brand-300: 185 168 245;
-  --brand-400: 139 108 246;
-  --brand-500: 122 85 240;
-  --brand-600: 104 65 232;
-  --brand-700: 90 51 218;
-  --brand-800: 74 42 154;
-  --ink: 23 20 61;
-  --ink-soft: 119 116 147;
-  --ink-faint: 163 160 188;
-  --ink-line: 236 233 247;
+  --navy: 10 12 24;
+  --brand-50: 244 245 250;
+  --brand-100: 229 236 255;
+  --brand-200: 211 221 247;
+  --brand-300: 157 182 255;
+  --brand-400: 111 151 255;
+  --brand-500: 61 123 255;
+  --brand-600: 47 98 232;
+  --brand-700: 35 80 201;
+  --brand-800: 29 70 194;
+  --ink: 10 12 24;
+  --ink-soft: 86 93 125;
+  --ink-faint: 122 129 158;
+  --ink-line: 227 230 239;
   --surface: 255 255 255;
+  --pri: 10 12 24;
+  --on-pri: 255 255 255;
 }
 .dark {
   color-scheme: dark;
-  --navy: 226 230 255;
-  --brand-50: 15 13 30;
-  --brand-100: 39 34 78;
-  --brand-200: 58 52 102;
-  --brand-300: 110 92 196;
-  --brand-400: 150 126 250;
-  --brand-500: 140 108 250;
-  --brand-600: 124 92 245;
-  --brand-700: 140 112 250;
-  --brand-800: 200 188 255;
-  --ink: 238 236 255;
-  --ink-soft: 164 160 196;
-  --ink-faint: 120 116 156;
-  --ink-line: 44 39 82;
-  --surface: 24 21 46;
+  --navy: 244 246 255;
+  --brand-50: 10 12 24;
+  --brand-100: 27 39 82;
+  --brand-200: 39 49 88;
+  --brand-300: 53 80 168;
+  --brand-400: 108 143 255;
+  --brand-500: 126 157 255;
+  --brand-600: 74 118 242;
+  --brand-700: 143 174 255;
+  --brand-800: 201 215 255;
+  --ink: 244 246 255;
+  --ink-soft: 163 170 198;
+  --ink-faint: 118 125 156;
+  --ink-line: 35 41 71;
+  --surface: 17 21 42;
+  --pri: 255 255 255;
+  --on-pri: 10 12 24;
 }
 
 /* Цвета, которые заданы в разметке обычными классами Tailwind, переопределяем для тёмной темы */
 .dark [class*="bg-white/"] { background-color: rgb(var(--surface) / 0.7); }
-.dark .text-slate-900 { color: rgb(238 236 255); }
-.dark .text-slate-800 { color: rgb(226 223 245); }
-.dark .text-slate-700 { color: rgb(208 204 235); }
-.dark .text-slate-600 { color: rgb(176 172 208); }
-.dark .text-slate-500 { color: rgb(150 146 185); }
-.dark .text-slate-400 { color: rgb(120 116 156); }
-.dark .text-slate-300 { color: rgb(90 86 130); }
-.dark .bg-slate-100\/80, .dark .bg-slate-200\/70, .dark .bg-slate-100 { background-color: rgb(255 255 255 / 0.08); }
+.dark .text-slate-900 { color: rgb(244 246 255); }
+.dark .text-slate-800 { color: rgb(228 232 245); }
+.dark .text-slate-700 { color: rgb(205 210 230); }
+.dark .text-slate-600 { color: rgb(173 180 205); }
+.dark .text-slate-500 { color: rgb(150 157 185); }
+.dark .text-slate-400 { color: rgb(118 125 156); }
+.dark .text-slate-300 { color: rgb(86 93 125); }
+.dark .bg-slate-100\/80, .dark .bg-slate-200\/70, .dark .bg-slate-100 { background-color: rgb(255 255 255 / 0.06); }
 .dark .bg-red-50 { background-color: rgb(127 29 29 / 0.35); }
 .dark .text-red-700, .dark .text-red-600 { color: rgb(252 165 165); }
 .dark .bg-amber-50, .dark .bg-amber-50\/80, .dark .bg-amber-100, .dark .bg-amber-100\/80 { background-color: rgb(146 96 10 / 0.3); }
@@ -63,15 +69,15 @@
   --tag-red-bg: 254 226 226; --tag-red-fg: 153 27 27;
   --tag-amber-bg: 254 243 199; --tag-amber-fg: 146 64 14;
   --tag-green-bg: 209 250 229; --tag-green-fg: 6 95 70;
-  --tag-brand-bg: 238 233 255; --tag-brand-fg: 74 42 154;
-  --tag-gray-bg: 241 245 249; --tag-gray-fg: 51 65 85;
+  --tag-brand-bg: 229 236 255; --tag-brand-fg: 29 70 194;
+  --tag-gray-bg: 238 240 246; --tag-gray-fg: 59 65 96;
 }
 .dark {
   --tag-red-bg: 94 31 40; --tag-red-fg: 254 202 202;
   --tag-amber-bg: 92 62 12; --tag-amber-fg: 253 230 138;
   --tag-green-bg: 14 74 58; --tag-green-fg: 167 243 208;
-  --tag-brand-bg: 54 46 108; --tag-brand-fg: 221 214 254;
-  --tag-gray-bg: 52 49 82; --tag-gray-fg: 214 211 240;
+  --tag-brand-bg: 27 39 82; --tag-brand-fg: 201 215 255;
+  --tag-gray-bg: 35 41 71; --tag-gray-fg: 214 219 238;
 }
 /* Старые прозрачные красные и серые подложки без пары для тёмной темы: подтягиваем к безопасным значениям */
 .dark .bg-red-100\/80 { background-color: rgb(var(--tag-red-bg)); }
@@ -81,29 +87,37 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-brand-50 text-ink antialiased;
+    @apply bg-brand-50 font-sans text-ink antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Inter Tight', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer components {
   /* Светлая карточка из дизайна: белая, тонкая рамка, крупное скругление */
+  /* Поверхность: тонкая рамка без тени, крупное скругление */
   .glass {
-    @apply border border-ink-line bg-surface shadow-glass;
+    @apply border border-ink-line bg-surface;
   }
   .card {
     @apply glass rounded-xl2 p-5;
   }
+  /* Основная кнопка: капсула, белая на тёмном фоне и чёрная на светлом */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition hover:-translate-y-px active:translate-y-0 disabled:translate-y-0 disabled:opacity-50;
+    background-color: rgb(var(--pri));
+    color: rgb(var(--on-pri));
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-brand-200 bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-brand-300 hover:text-brand-600 disabled:opacity-50;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-ink-line bg-ink/[0.04] px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink-faint disabled:opacity-50;
   }
   .input {
-    @apply w-full rounded-lg border border-brand-200 bg-surface px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20;
+    @apply min-h-[46px] w-full rounded-2xl border border-ink-line bg-surface px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-faint focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20;
   }
   .chip {
-    @apply inline-flex h-9 items-center rounded-lg border border-brand-200 bg-surface px-3.5 text-[13px] font-semibold text-ink transition hover:border-brand-300 hover:text-brand-600;
+    @apply inline-flex h-9 items-center rounded-full border border-ink-line bg-transparent px-3.5 text-[13px] font-semibold text-ink-soft transition hover:border-ink-faint hover:text-ink;
   }
   .tag {
     @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold;
@@ -115,13 +129,18 @@
   .tag-gray { background-color: rgb(var(--tag-gray-bg)); color: rgb(var(--tag-gray-fg)); }
   /* Строка списка, по которой можно кликнуть: рамка и стрелка «›» подсвечиваются при наведении и фокусе */
   .row-link {
-    @apply card flex items-center gap-3 transition hover:border-brand-300 hover:shadow-card focus-visible:border-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600/30;
+    @apply card flex items-center gap-3 transition hover:border-ink-faint focus-visible:border-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30;
   }
   .skeleton {
     @apply animate-pulse rounded-lg bg-ink-line;
   }
   .chip-on {
-    @apply border-brand-600 bg-brand-600 text-white hover:text-white;
+    border-color: rgb(var(--pri));
+    background-color: rgb(var(--pri));
+    color: rgb(var(--on-pri));
+  }
+  .chip-on:hover {
+    color: rgb(var(--on-pri));
   }
 }
 

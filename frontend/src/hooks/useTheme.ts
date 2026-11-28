@@ -6,9 +6,9 @@ const KEY = 'theme'
 function read(): ThemeMode {
   try {
     const v = localStorage.getItem(KEY)
-    return v === 'light' || v === 'dark' ? v : 'system'
+    return v === 'light' || v === 'system' ? v : 'dark'
   } catch {
-    return 'system'
+    return 'dark'
   }
 }
 
@@ -18,7 +18,7 @@ function apply(mode: ThemeMode) {
   document.documentElement.classList.toggle('dark', mode === 'dark' || (mode === 'system' && prefersDark()))
 }
 
-// Тема: светлая, тёмная или как в системе. Выбор хранится в localStorage (только удобство, не данные).
+// Тема: светлая, тёмная или как в системе; без выбора тёмная. Выбор хранится в localStorage (только удобство, не данные).
 export function useTheme() {
   const [mode, setModeState] = useState<ThemeMode>(read)
 
@@ -33,8 +33,7 @@ export function useTheme() {
 
   const setMode = useCallback((m: ThemeMode) => {
     try {
-      if (m === 'system') localStorage.removeItem(KEY)
-      else localStorage.setItem(KEY, m)
+      localStorage.setItem(KEY, m)
     } catch {
       /* без хранилища тема просто не запомнится */
     }

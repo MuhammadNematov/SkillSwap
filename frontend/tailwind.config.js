@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Тёмно-синий из логотипа
+        // Цвет логотипа: почти чёрный на светлом фоне, почти белый на тёмном
         navy: 'rgb(var(--navy) / <alpha-value>)',
-        // Фиолетовая палитра из макета
+        // Акцент «лазурь» (раньше фиолетовый): ссылки, активные пункты, фокус
         brand: {
           50: 'rgb(var(--brand-50) / <alpha-value>)',
           100: 'rgb(var(--brand-100) / <alpha-value>)',
@@ -18,7 +18,7 @@ export default {
           600: 'rgb(var(--brand-600) / <alpha-value>)',
           700: 'rgb(var(--brand-700) / <alpha-value>)',
           800: 'rgb(var(--brand-800) / <alpha-value>)',
-          900: '#17143d',
+          900: '#0A0C18',
         },
         surface: 'rgb(var(--surface) / <alpha-value>)',
         gold: { DEFAULT: '#C9A24B', light: '#F0D58A', dark: '#8A6A1E' },
@@ -30,19 +30,20 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
         serif: ['"Playfair Display"', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
       },
-      // Сдержанные скругления: кнопки и поля 8–10px, карточки 12px
+      // Мягкие скругления: поля 14px, плитки 16–20px, карточки 24px, кнопки капсулой (rounded-full)
       borderRadius: {
-        xl: '0.625rem',
-        '2xl': '0.75rem',
-        '3xl': '0.75rem',
-        xl2: '0.75rem',
+        xl: '0.875rem',
+        '2xl': '1rem',
+        '3xl': '1.25rem',
+        xl2: '1.5rem',
       },
       boxShadow: {
-        card: '0 1px 3px rgba(23, 20, 61, 0.08)',
-        glass: '0 1px 2px rgba(23, 20, 61, 0.04)',
+        card: '0 10px 30px rgba(10, 12, 24, 0.08)',
+        glass: 'none',
       },
     },
   },
