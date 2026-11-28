@@ -41,6 +41,7 @@ dotnet user-secrets set "ForwardedHeaders:ForwardLimit" "2" >/dev/null
 echo
 echo "Сайт доступен из интернета: $URL"
 [[ "$OLD" != "$URL" ]] && echo "Frontend:BaseUrl был «$OLD», стал «$URL»: перезапустите бэкенд, чтобы ссылки в письмах вели сюда."
-echo "Видеозвонки через туннель работают только в той же сети, что и Mac (видео идёт не через туннель)."
+echo "Видео: с локальным LiveKit звонок работает только в той же сети, что и Mac; с LiveKit Cloud — откуда угодно,"
+echo "но обновите URL webhook в LiveKit Cloud: $URL/api/v1/webhooks/livekit"
 echo "Ctrl+C — закрыть туннель."
 wait $PID
