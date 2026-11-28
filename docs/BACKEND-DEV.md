@@ -679,7 +679,7 @@ Refresh-токен ротируется при каждом обновлении
 **Как открыть комнату.**
 1. Урок `Scheduled` (подтверждён), окно: от старта − 10 минут до старта + 75 минут. Кнопка «Войти» нужна, пока `now ∈ [startAt − 10 мин, startAt + 75 мин)`; эти границы есть в `GET /me/dashboard` (`canJoinFrom`, `canJoinUntil` у ближайшего урока) и в ответе токена (`roomClosesAt`).
 2. `POST /sessions/{id}/join-token` → `{ token, url, roomName, expiresAt, startAt, plannedEndAt, roomClosesAt }`. Подключиться клиентом LiveKit: `room.connect(url, token)`. Обрыв связи и токен уже истёк — запросить токен заново (пока окно открыто) и переподключиться.
-3. **`url` берётся из настроек бэкенда** (`LiveKit:Url`): на боевом сервере `wss://…`. В Development фронтенд это поле не использует и строит адрес сам: `wss://{адрес страницы}/livekit` через прокси Vite (подробно в разделе про проверку с другого устройства по HTTPS).
+3. **`url` берётся из настроек бэкенда** (`LiveKit:Url`): на боевом сервере `wss://…`. В Development с локальным LiveKit (адрес на `localhost`, `127.0.0.1` или в локальной сети) фронтенд это поле не использует и строит адрес сам: `wss://{адрес страницы}/livekit` через прокси Vite (подробно в разделе про проверку с другого устройства по HTTPS). Внешний адрес (LiveKit Cloud) берётся как есть и в Development (`frontend/src/utils/livekitUrl.ts`).
 4. «Осталось 5 минут» на 40-й минуте показывает фронтенд сам по таймеру от `plannedEndAt − 5 минут`.
 
 **Что видеть в интерфейсе.**
@@ -828,7 +828,26 @@ WebSocket) и файлы хранилища (`/skillswap/…` → `localhost:390
 
 Ограничения: сайт открыт, пока Mac не спит и всё запущено; **видеозвонок** через туннель работает только в той же сети, что и Mac
 (сигнальный канал `/livekit` идёт через туннель, а само видео — по UDP напрямую на `node_ip`). Для звонков из любой сети нужен LiveKit с TURN на сервере
-или LiveKit Cloud (раздел 16.2 ТЗ). Дев-инструменты `/dev/*` через туннель недоступны (404, даже с подделанным `X-Forwarded-For`), кнопки дев-панели там не сработают; они работают только на самом Mac (`https://localhost:5173`).
+или LiveKit Cloud (раздел 16.2 ТЗ, ниже). Дев-инструменты `/dev/*` через туннель недоступны (404, даже с подделанным `X-Forwarded-For`), кнопки дев-панели там не сработают; они работают только на самом Mac (`https://localhost:5173`).
+
+### Видео из любой сети: LiveKit Cloud (Development)
+
+LiveKit Cloud — готовый LiveKit с TURN (бесплатный план с лимитом минут). Код не меняется: бэкенд отдаёт адрес Cloud в `url` ответа `join-token`, фронтенд подключается к нему напрямую.
+
+1. **cloud.livekit.io:** проект → «Ключи API» (Settings → Keys): адрес `wss://<проект>.livekit.cloud`, API Key и API Secret (секрет показывают один раз).
+2. **Бэкенд** (user-secrets в `backend/src/SkillSwap.Api`; секрет вводить самому, не в чат и не в файлы):
+   ```
+   dotnet user-secrets set "LiveKit:Url" "wss://<проект>.livekit.cloud"
+   dotnet user-secrets set "LiveKit:ApiKey" "<API Key>"
+   dotnet user-secrets set "LiveKit:ApiSecret" "<API Secret>"
+   dotnet user-secrets remove "LiveKit:ApiUrl"     # иначе серверные вызовы уйдут в локальный localhost:7880
+   ```
+   Перезапустить бэкенд. `~/.skillswap/set-lan-ip.sh` снова ставит `LiveKit:ApiUrl` на локальный LiveKit: с Cloud его не запускать (или потом удалить `ApiUrl`).
+3. **Webhook** (Settings → Webhooks): URL `https://<адрес туннеля>/api/v1/webhooks/livekit`, ключ подписи — тот же API Key. Без него звонок работает,
+   но присутствие и итог урока не считаются. **Адрес быстрого туннеля меняется при каждом запуске** `scripts/dev-tunnel.sh` — URL webhook нужно обновить.
+4. **Проверка:** `join-token` возвращает `url` = `wss://<проект>.livekit.cloud`; после входа в комнату в `LiveKitWebhookEvents` появляются `room_started` и `participant_joined` с `ProcessedAt`.
+
+Вернуться к локальному LiveKit: `dotnet user-secrets set "LiveKit:Url" "ws://localhost:7880"`, `LiveKit:ApiKey` = `devkey`, `LiveKit:ApiSecret` = `LIVEKIT_API_SECRET` из `backend/.env`, `LiveKit:ApiUrl` = `http://localhost:7880`.
 
 ## Отзывы (этап 6, шаг 1): контракт для фронтенда
 
