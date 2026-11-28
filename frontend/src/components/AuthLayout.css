@@ -1,0 +1,32 @@
+/* Правая панель входа и регистрации: ночь, свет цвета текущей пары, бегущие навыки и одна карточка подбора (components/AuthLayout.tsx).
+   Панель всегда тёмная (это «витрина»), левая часть следует теме. */
+.ap-vis { position: relative; overflow: hidden; border-radius: 32px; background: #0a0c18; color: #f4f6ff; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(28px, 4vw, 56px); isolation: isolate; border: 1px solid rgba(255, 255, 255, .08); }
+.ap-vis::before { content: ''; position: absolute; inset: -20%; z-index: -2; background: radial-gradient(42% 38% at 22% 78%, color-mix(in oklab, var(--ap-c) 62%, transparent), transparent 70%), radial-gradient(34% 34% at 86% 14%, color-mix(in oklab, var(--ap-c) 32%, transparent), transparent 70%); filter: blur(36px); opacity: .85; transition: background 1s; }
+.ap-vis::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 4px 4px; mask-image: linear-gradient(180deg, #000 40%, transparent); }
+.ap-lanes { position: absolute; inset: 0; z-index: -1; display: flex; flex-direction: column; justify-content: space-evenly; opacity: .06; pointer-events: none; mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent); }
+.ap-lane { display: flex; gap: 40px; white-space: nowrap; width: max-content; font: 700 clamp(30px, 3.4vw, 52px)/1 'Inter Tight', sans-serif; letter-spacing: -.02em; animation: ap-lane 60s linear infinite; }
+.ap-lane.r { animation-direction: reverse; animation-duration: 72s; }
+@keyframes ap-lane { to { transform: translateX(-50%); } }
+.ap-card { align-self: flex-end; width: min(360px, 100%); padding: 18px; border-radius: 24px; background: rgba(20, 24, 46, .55); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); animation: ap-bob 7s ease-in-out infinite; }
+@keyframes ap-bob { 50% { transform: translateY(-10px); } }
+.ap-card .hd { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8a91ae; margin-bottom: 6px; }
+.ap-card .ok { display: flex; align-items: center; gap: 6px; color: #b7bdd6; }
+.ap-card .ok i { width: 8px; height: 8px; border-radius: 50%; background: var(--ap-c); transition: background .6s; }
+.ap-p { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; }
+.ap-p + .ap-p { border-top: 1px dashed rgba(255, 255, 255, .14); }
+.ap-p small { display: block; font-size: 13px; color: #8a91ae; }
+.ap-p strong { font-weight: 600; color: #fff; }
+.ap-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 15px 'Inter Tight', sans-serif; color: #0a0c18; background: var(--ap-c); transition: background .6s; }
+.ap-av.b { background: #fff; }
+.ap-ft { margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 13px; color: #b7bdd6; display: flex; align-items: center; gap: 8px; }
+.ap-ft svg { color: var(--ap-c); flex: none; transition: color .6s; }
+.ap-fade { transition: opacity .35s, filter .35s, transform .35s; }
+.ap-fade.out { opacity: 0; filter: blur(6px); transform: translateY(-8px); }
+.ap-big { font: 800 clamp(40px, 4.4vw, 68px)/.98 'Inter Tight', sans-serif; letter-spacing: -.045em; margin: 0; }
+.ap-big span { display: block; }
+.ap-big b { color: var(--ap-c); transition: color .6s; }
+.ap-text { margin-top: 18px; color: rgba(244, 246, 255, .72); max-width: 30em; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .ap-lane, .ap-card { animation: none; }
+  .ap-fade { transition: none; }
+}

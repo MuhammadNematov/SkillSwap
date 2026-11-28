@@ -11,88 +11,9 @@
     "loadMore": "Show more"
   },
   "landing": {
-    "title1": "Exchange knowledge.",
-    "title2": "Grow together.",
-    "subtitle": "A platform for mutual learning where everyone can teach and learn.",
     "openApp": "Open the app",
-    "nav": {
-      "home": "Home",
-      "features": "Features",
-      "about": "About",
-      "faq": "FAQ",
-      "subjects": "Subjects"
-    },
     "cta": {
-      "start": "Start for free",
-      "more": "Learn more"
-    },
-    "hero": {
-      "teach": "Can teach",
-      "learn": "Wants to learn"
-    },
-    "facts": {
-      "languages": {
-        "value": "3",
-        "label": "interface languages"
-      },
-      "lesson": {
-        "value": "45 min",
-        "label": "one lesson in a video call"
-      },
-      "free": {
-        "value": "Free",
-        "label": "mutual exchange, no money"
-      }
-    },
-    "how": {
-      "title": "How it works",
-      "s1": {
-        "title": "Create a profile",
-        "text": "List what you can teach and what you want to learn"
-      },
-      "s2": {
-        "title": "Find a partner",
-        "text": "Matching by mutual skills, language and time zone"
-      },
-      "s3": {
-        "title": "Start learning",
-        "text": "Agree on a time in chat and meet for a video lesson"
-      }
-    },
-    "features": {
-      "title": "Everything you need, in one place",
-      "f1": {
-        "title": "Smart matching",
-        "text": "Full and partial matches by skills, language and time zone"
-      },
-      "f2": {
-        "title": "Chat and video calls",
-        "text": "Text, voice messages, files and a 45-minute video lesson with no extra software"
-      },
-      "f3": {
-        "title": "Lesson balance",
-        "text": "A counter shows who taught how many lessons, so the exchange stays fair"
-      },
-      "f4": {
-        "title": "Honest reviews",
-        "text": "Blind mutual reviews and dispute resolution by a moderator"
-      },
-      "f5": {
-        "title": "Lesson calendar",
-        "text": "All lessons in one place, shown in your own time zone"
-      },
-      "f6": {
-        "title": "Files and voice",
-        "text": "Send materials and voice messages right in the exchange chat"
-      },
-      "f7": {
-        "title": "Notifications",
-        "text": "Requests, new messages and lesson reminders arrive instantly"
-      },
-      "f8": {
-        "title": "Home with to-dos",
-        "text": "Your next lesson and everything waiting for your answer on one screen"
-      }
+      "start": "Start for free"
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -114,9 +35,6 @@
       }
     },
     "badge": "Knowledge for knowledge",
-    "book": {
-      "tagline": "School of swapping"
-    },
     "subjects": {
       "title": "What you can learn",
       "subtitle": "Not only IT: on SkillSwap people teach and learn in any field where there is something to share.",
@@ -215,67 +133,6 @@
         ]
       }
     },
-    "after": {
-      "title": "What happens after you sign up",
-      "a1": {
-        "title": "Tell us about you",
-        "text": "List what you can teach and want to learn, and pick your languages."
-      },
-      "a2": {
-        "title": "Get your matches",
-        "text": "We show people who know what you need and want to learn what you know."
-      },
-      "a3": {
-        "title": "Send a request",
-        "text": "Choose a partner, propose an exchange and agree on lesson times."
-      },
-      "a4": {
-        "title": "Learn on video",
-        "text": "Chat, 45-minute lessons and reviews after the exchange: all in your browser."
-      }
-    },
-    "skip": "Skip",
-    "stats": {
-      "s1": {
-        "value": "45 min",
-        "label": "one video lesson, no extra software"
-      },
-      "s2": {
-        "value": "30 / 60",
-        "label": "days per exchange, extendable once"
-      },
-      "s3": {
-        "value": "3",
-        "label": "interface languages: Tajik, Russian, English"
-      },
-      "s4": {
-        "value": "16+",
-        "label": "open from age 16, with extra protection for 16–17"
-      }
-    },
-    "audience": {
-      "title": "Who SkillSwap is for",
-      "teacher": {
-        "title": "If you can teach",
-        "text": "Everyone has something to show others: from code and design to chess and languages.",
-        "points": [
-          "Describe your skills and experience",
-          "Choose your language and lesson times",
-          "Earn reviews and a growing rating",
-          "Teach people who know what you need"
-        ]
-      },
-      "learner": {
-        "title": "If you want to learn",
-        "text": "Instead of pricey courses, real conversation with someone who has walked this path.",
-        "points": [
-          "Find a mentor for the skill you need",
-          "Learn at your own pace, one on one",
-          "Study in your own language",
-          "Swap knowledge without paying"
-        ]
-      }
-    },
     "journey": {
       "title": "The exchange from start to finish",
       "subtitle": "Six simple steps: from your profile to a review.",
@@ -323,12 +180,6 @@
         "title": "Blocking and reports",
         "text": "You can block a person so they can no longer message you."
       }
-    },
-    "heroFacts": {
-      "free": "Free, no payments",
-      "video": "1-on-1 video lessons",
-      "mutual": "Equal knowledge swap",
-      "safe": "Moderation and honest reviews"
     },
     "nav2": {
       "why": "Why us",
@@ -1711,48 +1562,11 @@
   },
   "authPromo": {
     "footer": "© 2026 SkillSwap",
-    "eyebrow": "FREE · ONE-ON-ONE · FOR EVERYONE",
-    "title": "Teach what you know. Learn what you love.",
-    "text": "Find a partner, agree on a swap and grow together: no fees, just knowledge.",
-    "match": "Full match",
-    "sessionTitle": "Figma auto layout",
-    "sessionTime": "Tomorrow · 6:30 PM with Sarah",
-    "quote": "“I reached B1 German in four months and taught 30 hours of Python along the way.”",
-    "how": "How it works",
-    "step1Title": "Pick your skills",
-    "step1Text": "Say what you can teach and what you want to learn. We match you with partners for a mutual swap.",
-    "step2Title": "Agree on an exchange",
-    "step2Text": "Send a request, plan in chat and schedule lessons at a time that suits you both.",
-    "step3Title": "Learn on video",
-    "step3Text": "Lessons run in a video room right on the site. Afterwards you leave each other honest reviews.",
-    "tag_free": "Free",
-    "tag_video": "Video lessons in the browser",
-    "tag_safe": "Moderation and safety",
-    "tag_languages": "Русский · English · Тоҷикӣ",
-    "floaters": [
-      "Math",
-      "Design",
-      "SMM",
-      "Python",
-      "English",
-      "Photography",
-      "Music",
-      "Business",
-      "Physics",
-      "Figma",
-      "Excel",
-      "Journalism",
-      "Chemistry",
-      "Video editing",
-      "History",
-      "Chess",
-      "Drawing",
-      "Marketing",
-      "C#",
-      "SQL",
-      "German",
-      "Biology"
-    ]
+    "panelLabel": "Match",
+    "panelMatched": "match",
+    "panelTeaches": "teaches",
+    "panelLesson": "First lesson today at 7:00 PM",
+    "panelText": "One-on-one knowledge exchange. Video lessons right in the browser, no money."
   },
   "cases": {
     "title": "Cases",

@@ -178,7 +178,7 @@ export default function Select({
         aria-label={ariaLabel}
         onClick={toggle}
         onKeyDown={onKeyDown}
-        className="flex w-full items-center justify-between gap-2 rounded-xl border border-ink-line bg-brand-50 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-200"
+        className="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-full border border-ink-line bg-ink/[0.04] px-4 py-2 text-sm font-medium text-ink transition hover:border-ink-faint focus:outline-none focus:ring-2 focus:ring-brand-500/30"
       >
         <span className="truncate">{current?.label}</span>
         <Icon name="chevronDown" className={`h-4 w-4 shrink-0 text-brand-600 transition ${open ? 'rotate-180' : ''}`} />
@@ -186,7 +186,7 @@ export default function Select({
 
       {open && withSearch && <div className="fixed inset-0 z-40 bg-black/40 sm:hidden" aria-hidden onClick={() => close(false)} />}
       {open && (
-        <div className={`z-50 flex flex-col overflow-hidden border border-ink-line bg-surface p-1 shadow-glass ${panelPlace}`}>
+        <div className={`z-50 flex flex-col overflow-hidden border border-ink-line bg-surface p-1 shadow-card ${panelPlace}`}>
           {withSearch && (
             <>
               <div className="flex items-center justify-between px-3 pb-1 pt-2 sm:hidden">

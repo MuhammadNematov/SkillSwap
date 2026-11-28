@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
       onChange={(code) => i18n.changeLanguage(code)}
       ariaLabel={t('common.language')}
       align="right"
-      className="w-28 sm:w-36"
+      className="w-[124px] sm:w-36"
       />
     </div>
   )
