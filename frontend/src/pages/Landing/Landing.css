@@ -5,7 +5,7 @@
 .lp {
   --bg: #f4f5fa; --bg2: #ffffff; --ink: #0a0c18; --ink2: #3b4160; --ink3: #596080; --line: rgba(10, 12, 24, .12);
   --glass: rgba(255, 255, 255, .72); --pri: #0a0c18; --on-pri: #ffffff; --ghost: rgba(10, 12, 24, .04); --ghost-b: rgba(10, 12, 24, .35);
-  --hdr: rgba(255, 255, 255, .55); --hdr-on: rgba(255, 255, 255, .88); --hdr-b: rgba(10, 12, 24, .08); --menu: rgba(255, 255, 255, .97);
+  --hdr: rgba(255, 255, 255, .42); --hdr-on: rgba(255, 255, 255, .66); --hdr-b: rgba(10, 12, 24, .08); --menu: rgba(255, 255, 255, .97);
   --dot: rgba(10, 12, 24, .06); --glow-o: .5; --lane-o: .045; --word: color-mix(in oklab, var(--c) 70%, #0a0c18); --glyph: rgba(10, 12, 24, .06);
   --bar: rgba(10, 12, 24, .15); --rule: #ffffff; --rule-ic: #0e9f6e; --av-b: #0a0c18; --av-b-ink: #ffffff; --shadow: rgba(10, 12, 24, .08);
   --c: #3d7bff; --c2: #8c6bff;
@@ -15,7 +15,7 @@
 .dark .lp {
   --bg: #0a0c18; --bg2: #10142a; --ink: #f4f6ff; --ink2: #b7bdd6; --ink3: #8a91ae; --line: rgba(255, 255, 255, .12);
   --glass: rgba(20, 24, 46, .55); --pri: #ffffff; --on-pri: #0a0c18; --ghost: rgba(255, 255, 255, .06); --ghost-b: rgba(255, 255, 255, .35);
-  --hdr: rgba(14, 17, 34, .35); --hdr-on: rgba(14, 17, 34, .72); --hdr-b: rgba(255, 255, 255, .1); --menu: rgba(14, 17, 34, .94);
+  --hdr: rgba(10, 12, 24, .28); --hdr-on: rgba(10, 12, 24, .55); --hdr-b: rgba(255, 255, 255, .08); --menu: rgba(14, 17, 34, .94);
   --dot: rgba(255, 255, 255, .05); --glow-o: .75; --lane-o: .05; --word: var(--c); --glyph: rgba(255, 255, 255, .07);
   --bar: rgba(255, 255, 255, .18); --rule: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); --rule-ic: #2ee6a6;
   --av-b: #ffffff; --av-b-ink: #0a0c18; --shadow: rgba(0, 0, 0, .35);
@@ -31,10 +31,10 @@
 .lp .lp-btn-g { background: var(--ghost); color: var(--ink); border-color: var(--line); }
 .lp .lp-btn-g:hover { border-color: var(--ghost-b); }
 
-/* стеклянная шапка */
-.lp-hdr { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; pointer-events: none; }
-.lp-bar { position: relative; pointer-events: auto; max-width: 1240px; margin: 0 auto; width: calc(100% - 2 * max(4vw, 16px)); display: flex; align-items: center; gap: 22px; padding: 8px 8px 8px 16px; border-radius: 999px; background: var(--hdr); border: 1px solid var(--hdr-b); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); transition: background .3s, box-shadow .3s; }
-.lp-hdr.on .lp-bar { background: var(--hdr-on); box-shadow: 0 10px 40px var(--shadow); }
+/* стеклянная шапка на всю ширину: содержимое под ней видно размытым; края содержимого совпадают с колонкой страницы */
+.lp-hdr { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
+.lp-bar { position: relative; display: flex; align-items: center; gap: 22px; min-height: 68px; padding: 10px calc(max(0px, (100% - 1240px) / 2) + max(4vw, 16px)); background: var(--hdr); border-bottom: 1px solid var(--hdr-b); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); transition: background .3s, box-shadow .3s; }
+.lp-hdr.on .lp-bar { background: var(--hdr-on); box-shadow: 0 8px 30px var(--shadow); }
 .lp-nav { display: flex; gap: 22px; flex: 1; }
 .lp-nav a { text-decoration: none; color: var(--ink2); font-size: 15px; transition: color .2s; }
 .lp-nav a:hover { color: var(--ink); }
@@ -43,7 +43,7 @@
 .lp-act .lp-btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
 .lp-act .lp-btn.ic { width: 40px; padding: 0; }
 .lp-burger { display: none !important; }
-.lp-hdr.open .lp-nav { display: flex; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; gap: 4px; padding: 12px; border-radius: 24px; background: var(--menu); border: 1px solid var(--hdr-b); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.lp-hdr.open .lp-nav { display: flex; position: absolute; top: calc(100% + 8px); left: max(4vw, 16px); right: max(4vw, 16px); flex-direction: column; gap: 4px; padding: 12px; border-radius: 24px; background: var(--menu); border: 1px solid var(--hdr-b); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .lp-hdr.open .lp-nav a { padding: 12px 14px; font-size: 17px; }
 .lp-hdr.open .lp-nav .mob { display: block; }
 
@@ -223,7 +223,7 @@
   .lp-swap { grid-template-columns: minmax(0, 1fr); }
   .lp-swap .arr { transform: rotate(90deg); }
 }
-@media (max-width: 440px) { .lp-logo-name { display: none; } .lp-bar { padding-left: 10px; } }
+@media (max-width: 440px) { .lp-logo-name { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .lp *, .lp *::before, .lp *::after { animation: none !important; transition: none !important; }
   .lp-js .lp-rv { opacity: 1; transform: none; }
