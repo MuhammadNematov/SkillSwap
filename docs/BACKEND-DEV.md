@@ -805,6 +805,31 @@ WebSocket) и файлы хранилища (`/skillswap/…` → `localhost:390
 Вернуться к обычной локальной работе: убрать `DEV_HTTPS_*` из `frontend/.env`, удалить четыре user-secrets выше
 (`dotnet user-secrets remove …`), вернуть `livekit.yaml`.
 
+### Доступ из интернета: Cloudflare Tunnel (только Development)
+
+Чтобы открыть сайт с Mac по адресу из интернета (телефон на мобильном интернете, друг в другом городе), без своего сервера, домена и проброса портов
+(у Starlink их нет: CGNAT), используется быстрый туннель Cloudflare. Программа `cloudflared` на Mac сама подключается к Cloudflare и получает адрес
+`https://<слова>.trycloudflare.com` с настоящим сертификатом. Аккаунт не нужен, но адрес **новый при каждом запуске** (постоянный требует аккаунта и своего домена в Cloudflare).
+
+1. **Установка** (один раз): официальная сборка с GitHub Cloudflare, без Homebrew:
+   ```
+   mkdir -p ~/.skillswap/bin && cd ~/.skillswap/bin
+   curl -fL -o cloudflared.tgz https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-darwin-arm64.tgz
+   tar -xzf cloudflared.tgz && rm cloudflared.tgz && chmod +x cloudflared
+   ```
+2. **Запуск:** база, Docker, бэкенд и `npm run dev` как обычно, затем из корня репозитория `bash scripts/dev-tunnel.sh`. Скрипт печатает адрес,
+   записывает его в `Frontend:BaseUrl` (ссылки в письмах) и ставит `ForwardedHeaders:ForwardLimit=2`. **После нового адреса перезапустить бэкенд.**
+3. **Vite** пускает адреса `*.trycloudflare.com` (`server.allowedHosts` в `vite.config.ts`); для своего домена: `DEV_ALLOWED_HOSTS=.example.com` в `frontend/.env`.
+
+Почему `ForwardLimit=2`: цепочка «браузер → Cloudflare → cloudflared → Vite → бэкенд». `cloudflared` передаёт адрес посетителя в `X-Forwarded-For`, Vite дописывает
+адрес `cloudflared` (`127.0.0.1`). С лимитом 1 бэкенд взял бы правую запись `127.0.0.1` и считал бы каждого посетителя туннеля локальным: открыл бы ему `/dev/*`
+(вход без пароля, сидеры) и посчитал бы всех одним адресом в лимитах. С лимитом 2 и доверием только loopback бэкенд берёт адрес посетителя. Для обычной работы
+по Wi-Fi это безопасно: адрес из сети не loopback, поэтому разбор цепочки на нём останавливается и подделать адрес левее нельзя.
+
+Ограничения: сайт открыт, пока Mac не спит и всё запущено; **видеозвонок** через туннель работает только в той же сети, что и Mac
+(сигнальный канал `/livekit` идёт через туннель, а само видео — по UDP напрямую на `node_ip`). Для звонков из любой сети нужен LiveKit с TURN на сервере
+или LiveKit Cloud (раздел 16.2 ТЗ). Дев-инструменты `/dev/*` через туннель недоступны (404, даже с подделанным `X-Forwarded-For`), кнопки дев-панели там не сработают; они работают только на самом Mac (`https://localhost:5173`).
+
 ## Отзывы (этап 6, шаг 1): контракт для фронтенда
 
 Тег **Reviews**. Отзывы слепые и взаимные (раздел 8.1 ТЗ). Только обычные аккаунты (служебному 403 `regular_account_required`), чужой обмен 404 `exchange_not_found`.
