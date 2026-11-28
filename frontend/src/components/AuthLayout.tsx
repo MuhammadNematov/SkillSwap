@@ -22,7 +22,7 @@ export default function AuthLayout({ title, subtitle, children }: Props) {
       <section className="relative flex min-h-0 flex-1 basis-[480px] flex-col overflow-hidden rounded-2xl border border-ink-line bg-surface px-4 py-5 sm:px-12 sm:py-6">
         <div className="flex items-center justify-between">
           <Link to="/" className="shrink-0">
-            <Logo className="h-7 sm:h-8" />
+            <Logo className="h-7 w-7 sm:h-8 sm:w-8" />
           </Link>
           <LanguageSwitcher />
         </div>

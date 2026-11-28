@@ -172,3 +172,10 @@
 @keyframes swap-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes swap-dash { to { stroke-dashoffset: -28; } }
 @media (prefers-reduced-motion: reduce) { [style*="swap-float"], [style*="swap-dash"] { animation: none !important; } }
+
+/* Логотип: плитки меняются местами (components/Logo.tsx, animated) */
+.logo-swap-a { animation: logo-swap-a 4s cubic-bezier(.6,0,.2,1) infinite; }
+.logo-swap-b { animation: logo-swap-b 4s cubic-bezier(.6,0,.2,1) infinite; }
+@keyframes logo-swap-a { 0%, 30% { transform: translate(0, 0); } 50%, 80% { transform: translate(42px, 42px); } 100% { transform: translate(0, 0); } }
+@keyframes logo-swap-b { 0%, 30% { transform: translate(0, 0); } 50%, 80% { transform: translate(-42px, -42px); } 100% { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) { .logo-swap-a, .logo-swap-b { animation: none; } }

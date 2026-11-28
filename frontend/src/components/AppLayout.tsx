@@ -100,7 +100,7 @@ export default function AppLayout() {
       >
         <div className="flex h-[76px] items-center justify-between px-6">
           <Link to="/app">
-            <Logo className="h-8" />
+            <Logo className="h-8 w-8" />
           </Link>
           <button className="lg:hidden" aria-label={t('shell.close')} onClick={() => setMenuOpen(false)}>
             <Icon name="x" />

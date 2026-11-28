@@ -99,7 +99,7 @@ export default function StaffLayout() {
       >
         <div className="flex h-[76px] items-center justify-between px-6">
           <Link to={base}>
-            <Logo className="h-8" />
+            <Logo className="h-8 w-8" />
           </Link>
           <button className="rounded-lg p-1 lg:hidden" aria-label={t('shell.close')} onClick={() => setMenuOpen(false)}>
             <Icon name="x" />
