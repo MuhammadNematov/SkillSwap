@@ -121,8 +121,9 @@ export default function Landing() {
     let ticking = false
     const onScroll = () => {
       ticking = false
-      hdrRef.current?.classList.toggle('on', window.scrollY > 24)
       const hero = heroRef.current
+      // Стекло нужно, только когда под шапку заезжает содержимое: на залипающем первом экране шапка прозрачная и сливается с ним
+      hdrRef.current?.classList.toggle('on', hero ? hero.getBoundingClientRect().bottom < 80 : window.scrollY > 24)
       if (hero) {
         const total = hero.offsetHeight - window.innerHeight
         const prog = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total))
