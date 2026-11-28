@@ -1,3 +1,5 @@
+@property --c { syntax: '<color>'; inherits: true; initial-value: #3d7bff; }
+@property --c2 { syntax: '<color>'; inherits: true; initial-value: #8c6bff; }
 /* Главная до входа: тёмная ночь со светом пары навыков (основная тема) и та же идея днём.
    Цвета темы в переменных .lp / .dark .lp; --c (цвет текущей пары) ставит страница. Тексты и разметка: index.tsx. */
 .lp {
@@ -8,6 +10,7 @@
   --bar: rgba(10, 12, 24, .15); --rule: #ffffff; --rule-ic: #0e9f6e; --av-b: #0a0c18; --av-b-ink: #ffffff; --shadow: rgba(10, 12, 24, .08);
   --c: #3d7bff; --c2: #8c6bff;
   background: var(--bg); color: var(--ink); min-height: 100vh; overflow-x: clip; font-size: 16px; line-height: 1.55;
+  transition: --c .9s ease, --c2 .9s ease;
 }
 .dark .lp {
   --bg: #0a0c18; --bg2: #10142a; --ink: #f4f6ff; --ink2: #b7bdd6; --ink3: #8a91ae; --line: rgba(255, 255, 255, .12);
@@ -47,7 +50,7 @@
 /* первый экран, залипающий */
 .lp-hero { position: relative; height: 520vh; }
 .lp-stage { position: sticky; top: 0; height: 100svh; min-height: 600px; overflow: hidden; display: grid; }
-.lp-glow { position: absolute; inset: -20%; background: radial-gradient(40% 45% at 30% 55%, color-mix(in oklab, var(--c) 70%, transparent), transparent 70%), radial-gradient(35% 40% at 78% 30%, color-mix(in oklab, var(--c2) 45%, transparent), transparent 70%); filter: blur(30px); opacity: var(--glow-o); transition: background 1s; }
+.lp-glow { position: absolute; inset: -20%; will-change: opacity; background: radial-gradient(40% 45% at 30% 55%, color-mix(in oklab, var(--c) 70%, transparent), transparent 70%), radial-gradient(35% 40% at 78% 30%, color-mix(in oklab, var(--c2) 45%, transparent), transparent 70%); filter: blur(30px); opacity: var(--glow-o); transition: background 1s; }
 .lp-grain { position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 4px 4px; mask-image: linear-gradient(180deg, #000 30%, transparent); }
 .lp-lanes { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-evenly; opacity: var(--lane-o); pointer-events: none; mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
 .lp-lane { display: flex; gap: 44px; white-space: nowrap; font: 700 clamp(28px, 4vw, 56px)/1 'Inter Tight', sans-serif; letter-spacing: -.02em; width: max-content; animation: lp-lane 60s linear infinite; }
@@ -67,11 +70,9 @@
 .lp-big { font-size: clamp(48px, 8.2vw, 132px); line-height: .95; font-weight: 800; letter-spacing: -.045em; }
 .lp-big .row { display: flex; align-items: baseline; gap: .22em; white-space: nowrap; }
 .lp-big .lead { color: var(--ink2); font-weight: 600; }
-.lp-w { position: relative; display: inline-grid; color: var(--word); transition: color .6s; }
+.lp-w { position: relative; display: inline-grid; color: var(--word); transition: color .6s; padding-block: .12em .2em; margin-block: -.12em -.2em; -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 90%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 90%, transparent); }
 .lp-w.b { color: var(--ink); }
-.lp-w span { grid-area: 1 / 1; transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .4s, filter .4s; }
-.lp-w span.out { transform: translateY(-55%); opacity: 0; filter: blur(8px); }
-.lp-w span.pre { transform: translateY(55%); opacity: 0; filter: blur(8px); }
+.lp-w span { grid-area: 1 / 1; will-change: transform, opacity, filter; }
 .lp-side { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; border-top: 1px solid var(--line); padding-top: 24px; }
 .lp-side p { margin: 0; font-size: 18px; color: var(--ink2); max-width: 32em; flex: 1 1 360px; }
 .lp-go { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }

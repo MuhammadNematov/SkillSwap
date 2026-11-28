@@ -36,28 +36,27 @@ const RULE_ICONS = [
   <g key="4"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></g>,
 ]
 
-// Слово, которое меняется со «съездом» вверх и размытием
-function SwapWord({ text, className }: { text: string; className: string }) {
-  const [cur, setCur] = useState(text)
-  const [prev, setPrev] = useState<string | null>(null)
-  const [entering, setEntering] = useState(false)
-  useEffect(() => {
-    if (text === cur) return
-    setPrev(cur)
-    setCur(text)
-    setEntering(true)
-    let r2 = 0
-    const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setEntering(false)) })
-    const tm = window.setTimeout(() => setPrev(null), 600)
-    return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); window.clearTimeout(tm) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text])
+// Слова пары лежат стопкой в одной ячейке; положение каждого задаёт прокрутка (scrubWords): текущее стоит на месте,
+// соседние уезжают вверх или выплывают снизу, тая и размываясь. Ширина строки равна самому длинному слову, поэтому ничего не прыгает.
+function ScrubWords({ words, className }: { words: string[]; className: string }) {
   return (
     <span className={className}>
-      {prev !== null && <span className="out" aria-hidden="true">{prev}</span>}
-      <span className={entering ? 'pre' : undefined}>{cur}</span>
+      {words.map((w, i) => (
+        <span key={i} data-wi={i} aria-hidden={i === 0 ? undefined : true} style={i === 0 ? undefined : { opacity: 0 }}>
+          {w}
+        </span>
+      ))}
     </span>
   )
+}
+
+// Плавный ход между парами: большую часть пути пара стоит, переход в середине отрезка по smoothstep
+function easedPosition(prog: number, count: number) {
+  const raw = Math.min(count - 1, Math.max(0, prog * (count - 1)))
+  const i = Math.floor(raw)
+  const f = raw - i
+  const g = f < 0.28 ? 0 : f > 0.72 ? 1 : ((f - 0.28) / 0.44) ** 2 * (3 - 2 * ((f - 0.28) / 0.44))
+  return Math.min(count - 1, i + g)
 }
 
 export default function Landing() {
@@ -127,7 +126,16 @@ export default function Landing() {
       if (hero) {
         const total = hero.offsetHeight - window.innerHeight
         const prog = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total))
-        setIdx(Math.min(pairs.length - 1, Math.floor(prog * pairs.length)))
+        const pos = reduce ? Math.round(prog * (pairs.length - 1)) : easedPosition(prog, pairs.length)
+        setIdx(Math.round(pos))
+        hero.querySelectorAll<HTMLElement>('[data-wi]').forEach((el) => {
+          const d = Number(el.dataset.wi) - pos
+          const a = Math.abs(d)
+          el.style.transform = `translate3d(0, ${(d * 70).toFixed(2)}%, 0)`
+          el.style.opacity = String(Math.max(0, 1 - a * 1.8))
+          el.style.filter = a < 0.02 ? '' : `blur(${Math.min(10, a * 10).toFixed(1)}px)`
+          el.setAttribute('aria-hidden', a < 0.5 ? 'false' : 'true')
+        })
       }
       const steps = stepsRef.current
       if (steps) {
@@ -152,7 +160,7 @@ export default function Landing() {
     const loop = () => {
       cur += (target - cur) * 0.085
       if (Math.abs(target - cur) < 0.5) { cur = target; running = false }
-      window.scrollTo(0, cur)
+      window.scrollTo({ top: cur, behavior: 'instant' as ScrollBehavior })
       if (running) requestAnimationFrame(loop)
     }
     const go = (y: number) => {
@@ -274,8 +282,8 @@ export default function Landing() {
                 <span className="lp-live"><i />{t('landing.hero2.match')}</span>
               </div>
               <h1 className="lp-big">
-                <span className="row"><span className="lead">{t('landing.hero2.know')}</span><SwapWord className="lp-w" text={pair.a} /></span>
-                <span className="row"><span className="lead">{t('landing.hero2.want')}</span><SwapWord className="lp-w b" text={pair.b} /></span>
+                <span className="row"><span className="lead">{t('landing.hero2.know')}</span><ScrubWords className="lp-w" words={pairs.map((x) => x.a)} /></span>
+                <span className="row"><span className="lead">{t('landing.hero2.want')}</span><ScrubWords className="lp-w b" words={pairs.map((x) => x.b)} /></span>
               </h1>
               <div className="lp-side">
                 <p>{t('landing.hero2.text')}</p>
