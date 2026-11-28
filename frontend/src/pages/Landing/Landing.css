@@ -33,8 +33,10 @@
 
 /* стеклянная шапка на всю ширину: содержимое под ней видно размытым; края содержимого совпадают с колонкой страницы */
 .lp-hdr { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
-.lp-bar { position: relative; display: flex; align-items: center; gap: 22px; min-height: 68px; padding: 10px calc(max(0px, (100% - 1240px) / 2) + max(4vw, 16px)); background: var(--hdr); border-bottom: 1px solid var(--hdr-b); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); transition: background .3s, box-shadow .3s; }
-.lp-hdr.on .lp-bar { background: var(--hdr-on); box-shadow: 0 8px 30px var(--shadow); }
+.lp-bar { position: relative; display: flex; align-items: center; gap: 22px; min-height: 68px; padding: 10px calc(max(0px, (100% - 1240px) / 2) + max(4vw, 16px)); background: transparent; border-bottom: 1px solid transparent; transition: background .35s, border-color .35s, box-shadow .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s; }
+/* Вверху страницы шапка сливается с первым экраном; стекло появляется, когда начинаешь листать */
+.lp-hdr.on .lp-bar { background: var(--hdr-on); border-bottom-color: var(--hdr-b); box-shadow: 0 8px 30px var(--shadow); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
+.lp-hdr.open .lp-bar { background: var(--hdr-on); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); }
 .lp-nav { display: flex; gap: 22px; flex: 1; }
 .lp-nav a { text-decoration: none; color: var(--ink2); font-size: 15px; transition: color .2s; }
 .lp-nav a:hover { color: var(--ink); }
