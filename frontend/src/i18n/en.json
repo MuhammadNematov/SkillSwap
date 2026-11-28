@@ -329,7 +329,139 @@
       "video": "1-on-1 video lessons",
       "mutual": "Equal knowledge swap",
       "safe": "Moderation and honest reviews"
-    }
+    },
+    "nav2": {
+      "why": "Why us",
+      "how": "How it works",
+      "skills": "Skills",
+      "faq": "FAQ"
+    },
+    "hero2": {
+      "know": "I know",
+      "want": "I want",
+      "text": "We find someone who needs your skill and has what you need. One-on-one video lessons right in the browser. No money: you pay with knowledge.",
+      "how": "How it works",
+      "scroll": "scroll down",
+      "match": "match",
+      "swap": "in exchange for"
+    },
+    "pairs": [
+      {
+        "a": "Python",
+        "b": "English",
+        "na": "Alisher",
+        "nb": "Madina"
+      },
+      {
+        "a": "Figma",
+        "b": "SMM",
+        "na": "Anya",
+        "nb": "Timur"
+      },
+      {
+        "a": "math",
+        "b": "Excel",
+        "na": "Sabina",
+        "nb": "Daniel"
+      },
+      {
+        "a": "JavaScript",
+        "b": "video editing",
+        "na": "Farrukh",
+        "nb": "Lola"
+      },
+      {
+        "a": "chess",
+        "b": "design",
+        "na": "Rustam",
+        "nb": "Nilufar"
+      }
+    ],
+    "why": {
+      "title": "Learning from people beats courses",
+      "lede": "You explain what you are good at and get the same in return. Everything an exchange needs is already inside."
+    },
+    "tiles": {
+      "t1": {
+        "unit": "min",
+        "title": "Video lesson in the browser",
+        "text": "No extra apps. Timer, chat and files next to the video, and the lesson is counted automatically."
+      },
+      "t2": {
+        "title": "money",
+        "text": "Only knowledge is exchanged; money transfers between people are forbidden."
+      },
+      "t3": {
+        "title": "One on one",
+        "text": "Your pace and your questions."
+      },
+      "t4": {
+        "title": "days per exchange",
+        "text": "Can be extended once."
+      },
+      "t5": {
+        "title": "years",
+        "text": "Extra protection applies to users aged 16–17."
+      },
+      "t6": {
+        "title": "Three interface languages",
+        "text": "Study in whichever language suits you both."
+      }
+    },
+    "how2": {
+      "title": "How an exchange works",
+      "lede": "Six steps from profile to review. Each step shows what to do next."
+    },
+    "demo": {
+      "title": "Build your exchange",
+      "lede": "Pick what you can teach and what you want to learn. This is what matching looks like after sign-up.",
+      "have": "I can teach",
+      "want": "I want to learn",
+      "youTeach": "You teach",
+      "theyTeach": "You learn",
+      "request": "Request",
+      "meta": "Teaches: {{want}}. Wants: {{have}}. Rating {{rating}}",
+      "sample": "Names and ratings here are examples.",
+      "skills": [
+        "Python",
+        "English",
+        "Figma",
+        "Math",
+        "SMM",
+        "Excel",
+        "Guitar",
+        "Photography"
+      ],
+      "people": [
+        "Alisher",
+        "Madina",
+        "Anya",
+        "Sabina",
+        "Timur",
+        "Daniel",
+        "Rustam",
+        "Lola"
+      ]
+    },
+    "skills2": {
+      "title": "Not just IT",
+      "lede": "People teach anything they can explain to someone else in 45 minutes."
+    },
+    "rules2": "Fair rules",
+    "final": {
+      "title": "Tell us what you know. We will find who is waiting for exactly that.",
+      "text": "Profile, matches, a request and your first lesson. Free.",
+      "create": "Create account",
+      "have": "I have an account"
+    },
+    "menu": "Menu",
+    "toTop": "SkillSwap, back to top",
+    "footLangs": "Тоҷикӣ, русский, English",
+    "langs": [
+      "Тоҷикӣ",
+      "Русский",
+      "English"
+    ]
   },
   "auth": {
     "login": "Log in",
