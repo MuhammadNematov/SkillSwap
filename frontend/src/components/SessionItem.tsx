@@ -22,7 +22,7 @@ const TONE: Partial<Record<SessionStatus, string>> = {
 export function SessionStatusChip({ status }: { status: SessionStatus }) {
   const { t } = useTranslation()
   return (
-    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${TONE[status] ?? 'bg-slate-100/80 text-slate-600'}`}>
+    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${TONE[status] ?? 'bg-slate-100/80 text-ink-soft'}`}>
       {t(`session.status.${status}`)}
     </span>
   )
@@ -53,15 +53,15 @@ export default function SessionItem({ session, onCancel, showPartner }: Props) {
   return (
     <li className="rounded-xl border border-ink-line bg-brand-50 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-semibold text-slate-900">
+        <div className="flex items-center gap-2 font-semibold text-ink">
           <Icon name="calendar" className="h-4 w-4 text-brand-600" />
           {formatDateTime(session.startAt, lang)}
         </div>
         <SessionStatusChip status={session.status} />
       </div>
 
-      <div className="mt-1.5 space-y-0.5 text-sm text-slate-500">
-        {session.topic && <div className="text-slate-700">{session.topic}</div>}
+      <div className="mt-1.5 space-y-0.5 text-sm text-ink-soft">
+        {session.topic && <div className="text-ink-soft">{session.topic}</div>}
         <div>
           {showPartner && `${session.partnerName} · `}
           {t('session.teacher', { name: session.teacherIsMe ? t('session.you') : session.partnerName })}
@@ -76,8 +76,8 @@ export default function SessionItem({ session, onCancel, showPartner }: Props) {
           <div className="text-xs text-amber-700">{session.noShowIsMe ? t('session.noShowMe') : t('session.noShowPartner', { name: session.partnerName })}</div>
         )}
         {session.status === 'Missed' && <div className="text-xs text-amber-700">{t('session.missedNote')}</div>}
-        {session.status === 'Completed' && !!session.lateJoinMinutes && <div className="text-xs text-slate-400">{t('session.lateJoin', { min: session.lateJoinMinutes })}</div>}
-        <div className="text-xs text-slate-400">
+        {session.status === 'Completed' && !!session.lateJoinMinutes && <div className="text-xs text-ink-soft">{t('session.lateJoin', { min: session.lateJoinMinutes })}</div>}
+        <div className="text-xs text-ink-soft">
           {t('session.partnerLocal', {
             time: `${formatInZone(session.startAt, session.partnerTimeZone, lang)} (${utcOffsetLabel(session.partnerTimeZone)})`,
           })}
@@ -126,7 +126,7 @@ export default function SessionItem({ session, onCancel, showPartner }: Props) {
         )}
         {session.status === 'Unconfirmed' &&
           (session.confirmedByMe ? (
-            <span className="text-sm text-slate-500">{t('session.waitingConfirm')}</span>
+            <span className="text-sm text-ink-soft">{t('session.waitingConfirm')}</span>
           ) : (
             <button className="btn-primary px-4 py-2" disabled={happened.isPending} onClick={() => happened.mutate(session.id)}>
               {t('session.happened')}

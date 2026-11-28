@@ -89,10 +89,10 @@ export default function Register() {
     return (
       <AuthLayout title={confirmed ? t('confirmEmail.title') : t('registerPage.successTitle')}>
         {confirmed ? (
-          <p className="text-sm text-slate-600">{t('confirmEmail.success')}</p>
+          <p className="text-sm text-ink-soft">{t('confirmEmail.success')}</p>
         ) : (
           <>
-            <p className="mb-5 text-sm text-slate-600">{t('registerPage.successText', { email: doneEmail })}</p>
+            <p className="mb-5 text-sm text-ink-soft">{t('registerPage.successText', { email: doneEmail })}</p>
             {USE_MOCKS && <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{t('registerPage.mockMail')}</p>}
             <ConfirmEmailCode email={doneEmail} onConfirmed={() => setConfirmed(true)} />
           </>
@@ -186,7 +186,7 @@ export default function Register() {
         </FormField>
 
         <div className="space-y-3 pt-1">
-          <label className="flex items-start gap-3 text-sm text-slate-600">
+          <label className="flex items-start gap-3 text-sm text-ink-soft">
             <input
               type="checkbox"
               className="mt-0.5 h-4 w-4 accent-brand-600"
@@ -198,7 +198,7 @@ export default function Register() {
             <p className="text-xs text-red-600">{t(errors.acceptTerms.message)}</p>
           )}
 
-          <label className="flex items-start gap-3 text-sm text-slate-600">
+          <label className="flex items-start gap-3 text-sm text-ink-soft">
             <input
               type="checkbox"
               className="mt-0.5 h-4 w-4 accent-brand-600"
@@ -219,7 +219,7 @@ export default function Register() {
           {isSubmitting ? t('common.loading') : t('registerPage.submit')}
         </button>
 
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-center text-sm text-ink-soft">
           {t('registerPage.haveAccount')}{' '}
           <Link to="/login" className="font-medium text-brand-600 hover:underline">
             {t('auth.login')}

@@ -14,12 +14,12 @@ export default function FormField({ label, error, hint, children }: Props) {
   const { t } = useTranslation()
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-slate-700">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-ink-soft">{label}</span>
       {children}
       {error?.message ? (
         <span className="mt-1 block text-xs text-red-600">{t(error.message)}</span>
       ) : hint ? (
-        <span className="mt-1 block text-xs text-slate-400">{hint}</span>
+        <span className="mt-1 block text-xs text-ink-soft">{hint}</span>
       ) : null}
     </label>
   )

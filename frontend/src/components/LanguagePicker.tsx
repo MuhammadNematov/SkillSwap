@@ -71,7 +71,7 @@ export default function LanguagePicker({ options, value, onChange, max = 10 }: P
   return (
     <div className="space-y-3">
       {value.length === 0 ? (
-        <p className="text-sm text-slate-400">{t('languagePicker.none')}</p>
+        <p className="text-sm text-ink-soft">{t('languagePicker.none')}</p>
       ) : (
         <ul className="flex flex-wrap gap-2" aria-label={t('onboarding.languages')}>
           {value.map((code) => (
@@ -90,13 +90,13 @@ export default function LanguagePicker({ options, value, onChange, max = 10 }: P
         </ul>
       )}
 
-      <p className={`text-xs ${full ? 'font-medium text-amber-700' : 'text-slate-400'}`} aria-live="polite">
+      <p className={`text-xs ${full ? 'font-medium text-amber-700' : 'text-ink-soft'}`} aria-live="polite">
         {full ? t('languagePicker.limitReached', { max }) : t('languagePicker.counter', { count: value.length, max })}
       </p>
 
       {popular.length > 0 && (
         <div>
-          <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">{t('languagePicker.popular')}</div>
+          <div className="mb-1.5 text-[13px] font-semibold text-ink-soft">{t('languagePicker.popular')}</div>
           <div className="flex flex-wrap gap-2">
             {popular.map((code) => (
               <button
@@ -144,7 +144,7 @@ export default function LanguagePicker({ options, value, onChange, max = 10 }: P
             className="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto rounded-xl border border-ink-line bg-surface p-1 shadow-glass"
           >
             {results.length === 0 ? (
-              <li className="px-3 py-2.5 text-sm text-slate-500">{t('languagePicker.noResults')}</li>
+              <li className="px-3 py-2.5 text-sm text-ink-soft">{t('languagePicker.noResults')}</li>
             ) : (
               results.map((o, i) => (
                 <li
@@ -157,13 +157,13 @@ export default function LanguagePicker({ options, value, onChange, max = 10 }: P
                     e.preventDefault() // иначе поле теряет фокус раньше клика и список закрывается
                     add(o.code)
                   }}
-                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm ${i === active ? 'bg-brand-100 text-brand-800' : 'text-slate-700'}`}
+                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm ${i === active ? 'bg-brand-100 text-brand-800' : 'text-ink-soft'}`}
                 >
                   <span className="min-w-0 truncate">
                     {pickName(o.names, lang)}
-                    {lang !== 'en' && o.names.en && <span className="ml-2 text-xs text-slate-400">{o.names.en}</span>}
+                    {lang !== 'en' && o.names.en && <span className="ml-2 text-xs text-ink-soft">{o.names.en}</span>}
                   </span>
-                  <span className="shrink-0 text-xs uppercase text-slate-400">{o.code}</span>
+                  <span className="shrink-0 text-xs uppercase text-ink-soft">{o.code}</span>
                 </li>
               ))
             )}

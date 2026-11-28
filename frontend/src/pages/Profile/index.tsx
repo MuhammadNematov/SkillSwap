@@ -22,17 +22,17 @@ function SkillList({ title, skills }: { title: string; skills: UserSkill[] }) {
   const { t } = useTranslation()
   return (
     <div>
-      <h3 className="mb-3 font-bold text-slate-900">{title}</h3>
+      <h3 className="mb-3 font-bold text-ink">{title}</h3>
       <ul className="space-y-2">
         {skills.map((s) => (
           <li key={s.skillId} className="rounded-xl border border-ink-line bg-brand-50 px-4 py-3">
             <div className="flex items-center justify-between gap-3">
-              <span className="font-semibold text-slate-900">{s.name}</span>
+              <span className="font-semibold text-ink">{s.name}</span>
               <span className="rounded-full bg-brand-100/80 px-2.5 py-0.5 text-xs font-medium text-brand-700">
                 {t(`levels.${s.level}`)}
               </span>
             </div>
-            {s.description && <p className="mt-1 text-sm text-slate-500">{s.description}</p>}
+            {s.description && <p className="mt-1 text-sm text-ink-soft">{s.description}</p>}
           </li>
         ))}
       </ul>
@@ -102,7 +102,7 @@ export default function Profile() {
             )}
           </div>
 
-          <h1 className="mt-3 text-2xl font-bold text-slate-900">{user.name}</h1>
+          <h1 className="mt-3 text-2xl font-bold text-ink">{user.name}</h1>
           <div className="mt-1">
             <RatingBadge ratingAvg={user.ratingAvg} ratingCount={user.ratingCount} />
           </div>
@@ -115,7 +115,7 @@ export default function Profile() {
             ].map((s) => (
               <div key={s.label} className="rounded-xl border border-ink-line bg-brand-50 px-3 py-3 text-center">
                 <div className="text-xl font-bold text-brand-700">{s.value}</div>
-                <div className="text-xs text-slate-500">{s.label}</div>
+                <div className="text-xs text-ink-soft">{s.label}</div>
               </div>
             ))}
           </div>
@@ -130,7 +130,7 @@ export default function Profile() {
             className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
               tab === tb.key
                 ? 'border-brand-600 bg-brand-600 text-white'
-                : 'border-ink-line bg-brand-50 text-slate-600 hover:bg-surface'
+                : 'border-ink-line bg-brand-50 text-ink-soft hover:bg-surface'
             }`}
           >
             {tb.label}
@@ -140,15 +140,15 @@ export default function Profile() {
 
       {tab === 'about' && (
         <section className="card space-y-5">
-          <p className="text-slate-700">{user.bio || <span className="text-slate-400">{t('profile.noBio')}</span>}</p>
+          <p className="text-ink-soft">{user.bio || <span className="text-ink-soft">{t('profile.noBio')}</span>}</p>
           <dl className="grid gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-xs text-slate-400">{t('profile.languages')}</dt>
-              <dd className="mt-1 font-medium text-slate-800">{languageLabels.join(', ')}</dd>
+              <dt className="text-xs text-ink-soft">{t('profile.languages')}</dt>
+              <dd className="mt-1 font-medium text-ink">{languageLabels.join(', ')}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-400">{t('profile.timeZone')}</dt>
-              <dd className="mt-1 font-medium text-slate-800">
+              <dt className="text-xs text-ink-soft">{t('profile.timeZone')}</dt>
+              <dd className="mt-1 font-medium text-ink">
                 {user.timeZone} ({utcOffsetLabel(user.timeZone)})
               </dd>
             </div>
@@ -179,7 +179,7 @@ export default function Profile() {
       {blocking && (
         <Modal title={t('block.title', { name: user.name })} onClose={() => setBlocking(false)}>
           <div className="space-y-4">
-            <p className="text-sm text-slate-600">{t('block.text')}</p>
+            <p className="text-sm text-ink-soft">{t('block.text')}</p>
             {block.isError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{errorMessage(t, block.error)}</p>}
             <div className="flex justify-end gap-3">
               <button className="btn-secondary" onClick={() => setBlocking(false)}>

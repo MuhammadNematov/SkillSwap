@@ -27,11 +27,11 @@ function SessionCard({ s, busy, onRevoke }: { s: AuthSessionInfo; busy: boolean;
           <span className="text-[15px] font-bold leading-tight text-ink sm:text-base">{s.deviceName ?? t('settings.unknownDevice')}</span>
           {s.isCurrent && <span className="rounded-full bg-brand-100/80 px-2 py-0.5 text-xs font-medium text-brand-700">{t('settings.thisDevice')}</span>}
         </div>
-        <p className="mt-0.5 break-words text-xs text-slate-400">{ip ? `${ip} · ${active}` : active}</p>
+        <p className="mt-0.5 break-words text-xs text-ink-soft">{ip ? `${ip} · ${active}` : active}</p>
       </div>
       {!s.isCurrent && (
         <button
-          className="shrink-0 rounded-lg px-2 py-1.5 text-sm text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+          className="shrink-0 rounded-lg px-2 py-1.5 text-sm text-ink-soft transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
           disabled={busy}
           onClick={onRevoke}
         >
@@ -58,7 +58,7 @@ export default function SessionsSection() {
 
   return (
     <section className="card space-y-3">
-      <h2 className="font-bold text-slate-900">{t('settings.sessions')}</h2>
+      <h2 className="font-bold text-ink">{t('settings.sessions')}</h2>
       {error && <p className={errorBox}>{errorMessage(t, error)}</p>}
       {isLoading ? (
         <Spinner />
@@ -74,7 +74,7 @@ export default function SessionsSection() {
           {hasOthers && (
             <div className="flex justify-end">
               <button
-                className="rounded-lg px-2 py-1.5 text-sm text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                className="rounded-lg px-2 py-1.5 text-sm text-ink-soft transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                 disabled={revokeOthers.isPending || revoke.isPending}
                 onClick={() => revokeOthers.mutate()}
               >

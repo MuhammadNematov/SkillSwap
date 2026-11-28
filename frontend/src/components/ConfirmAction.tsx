@@ -50,13 +50,13 @@ export default function ConfirmAction({ title, submitLabel, children, extraValid
         }}
       >
         {children}
-        <div className="rounded-xl bg-brand-50 p-3 text-xs text-slate-600">{t('confirm.hint')}</div>
+        <div className="rounded-xl bg-brand-50 p-3 text-xs text-ink-soft">{t('confirm.hint')}</div>
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-700">{t('confirm.password')}</span>
+          <span className="mb-1 block text-sm font-medium text-ink-soft">{t('confirm.password')}</span>
           <input className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-700">{recovery ? t('confirm.recoveryCode') : t('confirm.code')}</span>
+          <span className="mb-1 block text-sm font-medium text-ink-soft">{recovery ? t('confirm.recoveryCode') : t('confirm.code')}</span>
           <input
             className="input tracking-widest"
             autoComplete="one-time-code"
@@ -65,7 +65,7 @@ export default function ConfirmAction({ title, submitLabel, children, extraValid
             onChange={(e) => setCode(e.target.value)}
           />
         </label>
-        <label className="flex items-center gap-2 text-sm text-slate-600">
+        <label className="flex items-center gap-2 text-sm text-ink-soft">
           <input
             type="checkbox"
             checked={recovery}

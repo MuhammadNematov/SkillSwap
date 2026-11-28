@@ -178,7 +178,7 @@ export default function Login() {
             </FormField>
           ) : (
             <div>
-              <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('twoFactor.code')}</span>
+              <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('twoFactor.code')}</span>
               <CodeInput key={totpAttempt} value={totp} onChange={setTotp} onComplete={(v) => void submitTotp(v)} autoFocus disabled={totpBusy} invalid={!!serverError} ariaLabel={t('twoFactor.code')} />
             </div>
           )}
@@ -204,7 +204,7 @@ export default function Login() {
             </button>
             <button
               type="button"
-              className="text-slate-500 hover:underline"
+              className="text-ink-soft hover:underline"
               onClick={() => {
                 setStep('credentials')
                 setUseRecovery(false)
@@ -276,7 +276,7 @@ export default function Login() {
           </Link>
         </p>
 
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-center text-sm text-ink-soft">
           {t('loginPage.noAccount')}{' '}
           <Link to="/register" className="font-medium text-brand-600 hover:underline">
             {t('auth.register')}

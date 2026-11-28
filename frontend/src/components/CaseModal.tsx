@@ -84,9 +84,9 @@ export default function CaseModal({ exchangeId, partnerName, fixed, fromCall, on
         )}
 
         <fieldset className="space-y-1.5">
-          <legend className="mb-1 text-sm font-medium text-slate-700">{t('cases.category')}</legend>
+          <legend className="mb-1 text-sm font-medium text-ink-soft">{t('cases.category')}</legend>
           {CATEGORIES[type as CaseType].map((c) => (
-            <label key={c} className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <label key={c} className="flex cursor-pointer items-center gap-2 text-sm text-ink-soft">
               <input type="radio" name="category" checked={category === c} onChange={() => setCategory(c)} />
               {t(`cases.categories.${c}`)}
             </label>
@@ -102,14 +102,14 @@ export default function CaseModal({ exchangeId, partnerName, fixed, fromCall, on
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
-          <div className="mt-1 text-right text-xs text-slate-400">{description.trim().length}/2000</div>
+          <div className="mt-1 text-right text-xs text-ink-soft">{description.trim().length}/2000</div>
         </div>
 
         {withEvidence && evidence.length > 0 && (
           <div>
-            <div className="mb-1 flex items-center justify-between text-sm font-medium text-slate-700">
+            <div className="mb-1 flex items-center justify-between text-sm font-medium text-ink-soft">
               <span>{t('cases.evidence')}</span>
-              <span className="text-xs font-normal text-slate-400">
+              <span className="text-xs font-normal text-ink-soft">
                 {picked.length}/{MAX_EVIDENCE}
               </span>
             </div>
@@ -119,10 +119,10 @@ export default function CaseModal({ exchangeId, partnerName, fixed, fromCall, on
                   <label className="flex cursor-pointer items-start gap-2 rounded px-1 py-1 text-xs hover:bg-brand-50">
                     <input type="checkbox" className="mt-0.5" checked={picked.includes(m.id)} onChange={() => toggle(m.id)} />
                     <span className="min-w-0 flex-1">
-                      <span className="text-slate-400">
+                      <span className="text-ink-soft">
                         {m.senderIsMe ? t('session.you') : partnerName}, {formatDateTime(m.createdAt, lang)}
                       </span>
-                      <span className="block break-words text-slate-700">{m.deleted ? t('chat.deleted') : m.text}</span>
+                      <span className="block break-words text-ink-soft">{m.deleted ? t('chat.deleted') : m.text}</span>
                     </span>
                   </label>
                 </li>
@@ -131,7 +131,7 @@ export default function CaseModal({ exchangeId, partnerName, fixed, fromCall, on
           </div>
         )}
 
-        <p className="text-xs text-slate-500">{t('cases.privacyHint')}</p>
+        <p className="text-xs text-ink-soft">{t('cases.privacyHint')}</p>
         {(formError || send.isError) && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{formError ?? errorMessage(t, send.error)}</p>}
         <div className="flex justify-end gap-3">
           <button className="btn-secondary" onClick={onClose}>

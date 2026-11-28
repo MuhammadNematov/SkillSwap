@@ -30,7 +30,7 @@ export default function ChatReader({ caseId }: { caseId: string }) {
         </button>
       )}
       {items.length === 0 ? (
-        <p className="text-sm text-slate-500">{t('moderation.chat.empty')}</p>
+        <p className="text-sm text-ink-soft">{t('moderation.chat.empty')}</p>
       ) : (
         <ul className="space-y-2">
           {items.map((m) => (

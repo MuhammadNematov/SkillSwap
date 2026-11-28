@@ -70,7 +70,7 @@ export default function StaffInvitation() {
   if (done)
     return (
       <AuthLayout title={t('staffInvite.doneTitle')}>
-        <p className="text-sm text-slate-600">{t('staffInvite.doneText')}</p>
+        <p className="text-sm text-ink-soft">{t('staffInvite.doneText')}</p>
         <Link to="/login" className="btn-primary mt-6 w-full">
           {t('registerPage.toLogin')}
         </Link>
@@ -105,8 +105,8 @@ export default function StaffInvitation() {
             })}
           />
         </FormField>
-        <p className="text-xs text-slate-500">{t('staffInvite.twoFaNote')}</p>
-        <p className="text-xs text-slate-500">{t('staffInvite.invitedBy', { name: info.data!.invitedByName })}</p>
+        <p className="text-xs text-ink-soft">{t('staffInvite.twoFaNote')}</p>
+        <p className="text-xs text-ink-soft">{t('staffInvite.invitedBy', { name: info.data!.invitedByName })}</p>
         {serverError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{serverError}</p>}
         <button className="btn-primary w-full" disabled={isSubmitting}>
           {isSubmitting ? t('common.loading') : t('staffInvite.submit')}

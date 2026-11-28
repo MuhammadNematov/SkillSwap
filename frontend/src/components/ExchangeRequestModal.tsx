@@ -71,7 +71,7 @@ export default function ExchangeRequestModal({ partner, partnerSkills, matchType
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('request.iTeach')}</span>
+            <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('request.iTeach')}</span>
             <Controller
               control={control}
               name="fromSkill"
@@ -81,7 +81,7 @@ export default function ExchangeRequestModal({ partner, partnerSkills, matchType
             />
           </div>
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('request.iLearn')}</span>
+            <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('request.iLearn')}</span>
             <Controller
               control={control}
               name="toSkill"
@@ -93,7 +93,7 @@ export default function ExchangeRequestModal({ partner, partnerSkills, matchType
         </div>
 
         <fieldset>
-          <legend className="mb-1.5 text-sm font-medium text-slate-700">{t('request.duration')}</legend>
+          <legend className="mb-1.5 text-sm font-medium text-ink-soft">{t('request.duration')}</legend>
           <div className="flex gap-3">
             {(['30', '60'] as const).map((d) => (
               <label

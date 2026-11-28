@@ -67,7 +67,7 @@ function CategoriesTab() {
   return (
     <section className="card space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="font-bold text-slate-900">{t('admin.tab_categories')}</h2>
+        <h2 className="font-bold text-ink">{t('admin.tab_categories')}</h2>
         <button className="btn-primary px-4 py-2" onClick={() => setEditing('new')}>
           + {t('admin.add')}
         </button>
@@ -77,10 +77,10 @@ function CategoriesTab() {
         {data.map((c) => (
           <li key={c.id} className={`flex flex-wrap items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5 ${c.isActive ? '' : 'opacity-60'}`}>
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-semibold text-slate-900">
-                {c.nameRu} <span className="font-normal text-slate-400">· {c.nameEn} · {c.nameTg}</span>
+              <div className="text-sm font-semibold text-ink">
+                {c.nameRu} <span className="font-normal text-ink-soft">· {c.nameEn} · {c.nameTg}</span>
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-ink-soft">
                 {t('admin.order')}: {c.sortOrder} · {t('admin.skillCount', { count: c.skillCount })}
               </div>
             </div>
@@ -123,7 +123,7 @@ function CategoryModal({ category, onClose }: { category: AdminCategory | null; 
   })
   const field = (key: 'nameRu' | 'nameEn' | 'nameTg', label: string) => (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-slate-700">{label}</span>
+      <span className="mb-1 block text-sm font-medium text-ink-soft">{label}</span>
       <input className="input" maxLength={100} value={f[key]} onChange={(e) => setF({ ...f, [key]: e.target.value })} />
     </label>
   )
@@ -142,7 +142,7 @@ function CategoryModal({ category, onClose }: { category: AdminCategory | null; 
         {field('nameEn', t('admin.nameEn'))}
         {field('nameTg', t('admin.nameTg'))}
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-700">{t('admin.order')}</span>
+          <span className="mb-1 block text-sm font-medium text-ink-soft">{t('admin.order')}</span>
           <input className="input" type="number" value={f.sortOrder} onChange={(e) => setF({ ...f, sortOrder: e.target.value })} />
         </label>
         {save.isError && <p className={errorBox}>{errorMessage(t, save.error)}</p>}
@@ -228,16 +228,16 @@ function SkillsTab() {
       {list.isLoading ? (
         <SkeletonList rows={3} label={t('common.loading')} />
       ) : (list.data?.items ?? []).length === 0 ? (
-        <p className="text-sm text-slate-500">{t('onboarding.nothingFound')}</p>
+        <p className="text-sm text-ink-soft">{t('onboarding.nothingFound')}</p>
       ) : (
         <ul className="space-y-2">
           {list.data!.items.map((s) => (
             <li key={s.id} className={`flex flex-wrap items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5 ${s.isActive ? '' : 'opacity-60'}`}>
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold text-slate-900">
-                  {s.nameRu} <span className="font-normal text-slate-400">· {s.nameEn} · {s.nameTg}</span>
+                <div className="text-sm font-semibold text-ink">
+                  {s.nameRu} <span className="font-normal text-ink-soft">· {s.nameEn} · {s.nameTg}</span>
                 </div>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-ink-soft">
                   {catName(s.categoryId)}
                   {s.synonyms.length > 0 && ` · ${s.synonyms.join(', ')}`}
                 </div>
@@ -256,7 +256,7 @@ function SkillsTab() {
         </ul>
       )}
 
-      <div className="flex items-center justify-between text-sm text-slate-500">
+      <div className="flex items-center justify-between text-sm text-ink-soft">
         <span>{t('admin.total', { count: total })}</span>
         <div className="flex gap-2">
           <button className="btn-secondary px-3 py-1.5" disabled={page <= 1} onClick={() => setPage(page - 1)}>
@@ -303,7 +303,7 @@ function SkillModal({ skill, categories, onClose }: { skill: AdminSkill | null; 
   })
   const field = (key: 'nameRu' | 'nameEn' | 'nameTg', label: string) => (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-slate-700">{label}</span>
+      <span className="mb-1 block text-sm font-medium text-ink-soft">{label}</span>
       <input className="input" maxLength={100} value={f[key]} onChange={(e) => setF({ ...f, [key]: e.target.value })} />
     </label>
   )
@@ -328,7 +328,7 @@ function SkillModal({ skill, categories, onClose }: { skill: AdminSkill | null; 
         {field('nameEn', t('admin.nameEn'))}
         {field('nameTg', t('admin.nameTg'))}
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-700">{t('admin.synonyms')}</span>
+          <span className="mb-1 block text-sm font-medium text-ink-soft">{t('admin.synonyms')}</span>
           <input className="input" value={f.synonyms} placeholder={t('admin.synonymsHint')} onChange={(e) => setF({ ...f, synonyms: e.target.value })} />
         </label>
         {save.isError && <p className={errorBox}>{errorMessage(t, save.error)}</p>}

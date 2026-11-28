@@ -24,7 +24,7 @@ export default function CancelSessionModal({ session, onClose }: { session: Less
 
   return (
     <Modal title={t('session.cancelTitle')} onClose={onClose}>
-      <p className="text-sm text-slate-700">{t('session.cancelText', { when })}</p>
+      <p className="text-sm text-ink-soft">{t('session.cancelText', { when })}</p>
       {isLate && (
         <p className="mt-3 rounded-lg bg-amber-50/80 px-3 py-2 text-sm text-amber-800">{t('session.lateCancelWarning')}</p>
       )}

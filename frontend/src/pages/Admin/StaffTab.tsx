@@ -126,20 +126,20 @@ export default function StaffTab() {
       )}
 
       <div className="space-y-2">
-        <h3 className="font-bold text-slate-900">{t('staff.invitations')}</h3>
+        <h3 className="font-bold text-ink">{t('staff.invitations')}</h3>
         {invitations.isLoading ? (
           <SkeletonList rows={3} label={t('common.loading')} />
         ) : invitations.isError ? (
           <p className={errorBox}>{errorMessage(t, invitations.error)}</p>
         ) : (invitations.data ?? []).length === 0 ? (
-          <p className="text-sm text-slate-500">{t('staff.noInvitations')}</p>
+          <p className="text-sm text-ink-soft">{t('staff.noInvitations')}</p>
         ) : (
           <ul className="space-y-2">
             {invitations.data!.map((i) => (
               <li key={i.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5">
                 <div className="min-w-0 flex-1 basis-56 break-words">
-                  <div className="break-all text-sm font-semibold text-slate-900">{i.email}</div>
-                  <div className="text-xs text-slate-400">
+                  <div className="break-all text-sm font-semibold text-ink">{i.email}</div>
+                  <div className="text-xs text-ink-soft">
                     {t(`staff.role_${i.targetRole}`)} · {t(`staff.inv_${i.status}`)} · {t('staff.invitedBy', { name: i.invitedBy.name })} · {t('staff.until', { date: dt(i.expiresAt) })}
                     {i.resendCount > 0 && ` · ${t('staff.resendCount', { count: i.resendCount })}`}
                   </div>
@@ -162,7 +162,7 @@ export default function StaffTab() {
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="flex-1 font-bold text-slate-900">{t('staff.moderators')}</h3>
+          <h3 className="flex-1 font-bold text-ink">{t('staff.moderators')}</h3>
           <button type="button" className={`chip ${!showRemoved ? 'chip-on' : ''}`} onClick={() => setShowRemoved(false)}>
             {t('staff.active')}
           </button>
@@ -175,19 +175,19 @@ export default function StaffTab() {
         ) : moderators.isError ? (
           <p className={errorBox}>{errorMessage(t, moderators.error)}</p>
         ) : (moderators.data ?? []).length === 0 ? (
-          <p className="text-sm text-slate-500">{t('staff.noModerators')}</p>
+          <p className="text-sm text-ink-soft">{t('staff.noModerators')}</p>
         ) : (
           <ul className="space-y-2">
             {moderators.data!.map((m) => (
               <li key={m.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5">
                 <div className="min-w-0 flex-1 basis-56 break-words">
-                  <div className="text-sm font-semibold text-slate-900">{m.name}</div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-sm font-semibold text-ink">{m.name}</div>
+                  <div className="text-xs text-ink-soft">
                     {m.email ?? '—'}
                     {m.personalLinked && ` · ${t('staff.linked')}`}
                   </div>
                   {!m.removed && (
-                    <div className="mt-0.5 text-xs text-slate-500">
+                    <div className="mt-0.5 text-xs text-ink-soft">
                       {t('staff.load', { a: m.load.inProgress, b: m.load.waitingResponse, c: m.load.appealReview, d: m.load.resolvedLast30Days })}
                     </div>
                   )}
@@ -205,20 +205,20 @@ export default function StaffTab() {
 
       {isSuper && (
         <div className="space-y-2">
-          <h3 className="font-bold text-slate-900">{t('staff.admins')}</h3>
+          <h3 className="font-bold text-ink">{t('staff.admins')}</h3>
           {admins.isLoading ? (
             <SkeletonList rows={3} label={t('common.loading')} />
           ) : admins.isError ? (
             <p className={errorBox}>{errorMessage(t, admins.error)}</p>
           ) : (admins.data ?? []).length === 0 ? (
-            <p className="text-sm text-slate-500">{t('staff.noAdmins')}</p>
+            <p className="text-sm text-ink-soft">{t('staff.noAdmins')}</p>
           ) : (
             <ul className="space-y-2">
               {admins.data!.map((a) => (
                 <li key={a.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5">
                   <div className="min-w-0 flex-1 basis-56 break-words">
-                    <div className="text-sm font-semibold text-slate-900">{a.name}</div>
-                    <div className="text-xs text-slate-400">
+                    <div className="text-sm font-semibold text-ink">{a.name}</div>
+                    <div className="text-xs text-ink-soft">
                       {a.email ?? '—'}
                       {a.personalLinked && ` · ${t('staff.linked')}`}
                     </div>
@@ -245,18 +245,18 @@ export default function StaffTab() {
           onClose={close}
         >
           {action.kind === 'invite' && (
-            <p className="text-sm text-slate-600">{t('staff.confirmInvite', { email: email.trim(), role: t(`staff.role_${role}`) })}</p>
+            <p className="text-sm text-ink-soft">{t('staff.confirmInvite', { email: email.trim(), role: t(`staff.role_${role}`) })}</p>
           )}
-          {(action.kind === 'revoke' || action.kind === 'resend') && <p className="break-all text-sm text-slate-600">{action.inv.email}</p>}
+          {(action.kind === 'revoke' || action.kind === 'resend') && <p className="break-all text-sm text-ink-soft">{action.inv.email}</p>}
           {(action.kind === 'remove' || action.kind === 'removeAdmin') && (
             <>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-ink-soft">
                 {action.kind === 'remove' ? t('staff.removeWarning', { name: action.mod.name }) : t('staff.removeAdminWarning', { name: action.admin.name })}
               </p>
               <label className="block">
-                <span className="mb-1 block text-sm font-medium text-slate-700">{t('staff.reason')}</span>
+                <span className="mb-1 block text-sm font-medium text-ink-soft">{t('staff.reason')}</span>
                 <textarea className="input min-h-[80px]" maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
-                <span className="text-xs text-slate-400">{t('staff.reasonHint')}</span>
+                <span className="text-xs text-ink-soft">{t('staff.reasonHint')}</span>
               </label>
             </>
           )}

@@ -19,7 +19,7 @@ export default function StarRating({ value, onChange, label }: Props) {
           aria-checked={n === value}
           aria-label={`${n}`}
           onClick={() => onChange?.(n)}
-          className={`rounded p-0.5 ${n <= value ? 'text-amber-400' : 'text-slate-300'} ${onChange ? 'hover:text-amber-500' : 'cursor-default'}`}
+          className={`rounded p-0.5 ${n <= value ? 'text-amber-400' : 'text-ink-faint'} ${onChange ? 'hover:text-amber-500' : 'cursor-default'}`}
         >
           <Icon name="star" className={`h-6 w-6 ${n <= value ? 'fill-current' : ''}`} />
         </button>

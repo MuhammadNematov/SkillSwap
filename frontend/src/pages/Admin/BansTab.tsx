@@ -32,14 +32,14 @@ export function BanCard({ ban }: { ban: BanRequest }) {
   return (
     <div className="card space-y-2">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-bold text-slate-900">{ban.userName}</span>
+        <span className="font-bold text-ink">{ban.userName}</span>
         <Tag tone={TONE[ban.status]}>{t(`admin.bans.status.${ban.status}`)}</Tag>
-        <span className="text-xs text-slate-400">{formatDateTime(ban.createdAt, lang)}</span>
+        <span className="text-xs text-ink-soft">{formatDateTime(ban.createdAt, lang)}</span>
       </div>
       <div>
-        <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('admin.bans.reason')}</div>
-        <p className="mt-0.5 whitespace-pre-wrap break-words text-sm text-slate-800">{ban.reason}</p>
-        {!ban.requestedById && <p className="mt-0.5 text-xs text-slate-500">{t('admin.bans.system')}</p>}
+        <div className="text-[13px] font-semibold text-ink-soft">{t('admin.bans.reason')}</div>
+        <p className="mt-0.5 whitespace-pre-wrap break-words text-sm text-ink">{ban.reason}</p>
+        {!ban.requestedById && <p className="mt-0.5 text-xs text-ink-soft">{t('admin.bans.system')}</p>}
       </div>
       {ban.caseId && (
         <Link to={`/admin/cases/${ban.caseId}`} className="text-sm font-medium text-brand-600 hover:underline">
@@ -58,7 +58,7 @@ export function BanCard({ ban }: { ban: BanRequest }) {
       )}
       {confirm && (
         <div className="space-y-2 rounded-xl border border-ink-line bg-brand-50 p-3">
-          <p className="text-sm text-slate-700">{confirm === 'approve' ? t('admin.bans.approveHint') : t('admin.bans.rejectHint')}</p>
+          <p className="text-sm text-ink-soft">{confirm === 'approve' ? t('admin.bans.approveHint') : t('admin.bans.rejectHint')}</p>
           {decide.error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{errorMessage(t, decide.error)}</p>}
           <div className="flex gap-2">
             <button

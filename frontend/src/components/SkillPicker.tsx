@@ -50,7 +50,7 @@ export default function SkillPicker({ excludeIds, onPick, onClose }: Props) {
       <Modal title={t('onboarding.suggestTitle')} onClose={onClose}>
         {suggest.isSuccess ? (
           <div className="space-y-4">
-            <p className="text-sm text-slate-700">{t('onboarding.suggestSent')}</p>
+            <p className="text-sm text-ink-soft">{t('onboarding.suggestSent')}</p>
             <button className="btn-primary w-full" onClick={onClose}>
               {t('onboarding.ok')}
             </button>
@@ -123,13 +123,13 @@ export default function SkillPicker({ excludeIds, onPick, onClose }: Props) {
         {catalog.isLoading ? (
           <Spinner />
         ) : items.length === 0 ? (
-          <p className="text-sm text-slate-500">{t('onboarding.nothingFound')}</p>
+          <p className="text-sm text-ink-soft">{t('onboarding.nothingFound')}</p>
         ) : (
           <ul className="max-h-64 space-y-1.5 overflow-y-auto">
             {items.map((s) => (
               <li key={s.id}>
                 <button
-                  className="w-full rounded-xl bg-brand-50 px-3 py-2 text-left text-sm font-medium text-slate-800 transition hover:bg-brand-100/70"
+                  className="w-full rounded-xl bg-brand-50 px-3 py-2 text-left text-sm font-medium text-ink transition hover:bg-brand-100/70"
                   onClick={() => onPick(s)}
                 >
                   {pickName(s.names, lang)}

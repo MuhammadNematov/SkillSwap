@@ -99,7 +99,7 @@ export default function Notifications({ area = 'app' }: { area?: NotificationsAr
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('notifications.title')}</h1>
+        <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t('notifications.title')}</h1>
         {unread > 0 && (
           <button className="btn-secondary px-4 py-2" disabled={readAll.isPending} onClick={() => readAll.mutate()}>
             {t('notifications.readAll')}
@@ -111,7 +111,7 @@ export default function Notifications({ area = 'app' }: { area?: NotificationsAr
       {area === 'app' && <NotificationSettingsCard />}
 
       {data.length === 0 ? (
-        <div className="card text-sm text-slate-500">{t('notifications.empty')}</div>
+        <div className="card text-sm text-ink-soft">{t('notifications.empty')}</div>
       ) : (
         <ul className="space-y-2">
           {data.map((n) => (
@@ -122,10 +122,10 @@ export default function Notifications({ area = 'app' }: { area?: NotificationsAr
               >
                 <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${n.isRead ? 'bg-transparent' : 'bg-brand-600'}`} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-sm text-slate-800">
+                  <div className="text-sm text-ink">
                     {t([`notifications.types.${typeKey(n)}`, 'notifications.types.default'], params(n))}
                   </div>
-                  <div className="mt-0.5 text-xs text-slate-400">{formatDateTime(n.createdAt, lang)}</div>
+                  <div className="mt-0.5 text-xs text-ink-soft">{formatDateTime(n.createdAt, lang)}</div>
                 </div>
               </button>
             </li>

@@ -73,24 +73,24 @@ export default function TelegramSection() {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h2 className="text-lg font-bold text-slate-900">Telegram</h2>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${connected ? 'bg-emerald-100/80 text-emerald-700' : 'bg-slate-100/80 text-slate-600'}`} data-testid="telegram-state">
+            <h2 className="text-lg font-bold text-ink">Telegram</h2>
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${connected ? 'bg-emerald-100/80 text-emerald-700' : 'bg-slate-100/80 text-ink-soft'}`} data-testid="telegram-state">
               {connected ? t('telegram.on') : t('telegram.off')}
             </span>
           </div>
-          <p className="mt-1 text-sm text-slate-500">{connected ? t('telegram.connected', { bot }) : t('telegram.hint')}</p>
+          <p className="mt-1 text-sm text-ink-soft">{connected ? t('telegram.connected', { bot }) : t('telegram.hint')}</p>
         </div>
       </div>
 
       {(connect.error || disconnect.error || status.error) && <p className={errorBox}>{errorMessage(t, connect.error ?? disconnect.error ?? status.error)}</p>}
 
       {pending && !connected && (
-        <div className="space-y-2 rounded-xl border border-ink-line bg-brand-50 p-3 text-sm text-slate-700" data-testid="telegram-pending">
+        <div className="space-y-2 rounded-xl border border-ink-line bg-brand-50 p-3 text-sm text-ink-soft" data-testid="telegram-pending">
           <p>{t('telegram.waiting', { bot })}</p>
           <a className="inline-block font-semibold text-brand-600 hover:underline" href={pending.url} target="_blank" rel="noreferrer">
             {t('telegram.openAgain')}
           </a>
-          <p className="text-xs text-slate-400">{t('telegram.expires')}</p>
+          <p className="text-xs text-ink-soft">{t('telegram.expires')}</p>
         </div>
       )}
 

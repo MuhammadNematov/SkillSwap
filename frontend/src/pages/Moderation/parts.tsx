@@ -31,15 +31,15 @@ export function ChatMessageRow({ m, author }: { m: ModMessage; author: string })
 
   return (
     <li className={`rounded-xl border px-3 py-2 ${m.isEvidence ? 'border-amber-300 bg-amber-50/10' : 'border-ink-line bg-brand-50'}`}>
-      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-        <span className="font-semibold text-slate-800">{author}</span>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
+        <span className="font-semibold text-ink">{author}</span>
         <span>{formatDateTime(m.createdAt, lang)}</span>
         {m.isEvidence && <Tag tone="amber">{t('moderation.chat.evidence')}</Tag>}
         {m.deletedAt && <Tag tone="red">{t('moderation.chat.deleted', { time: formatDateTime(m.deletedAt, lang) })}</Tag>}
         {m.editedAt && !m.deletedAt && <span>{t('moderation.chat.edited')}</span>}
         {m.paymentWarning && <Tag tone="amber">{t('moderation.chat.paymentWarning')}</Tag>}
       </div>
-      <p className={`mt-1 whitespace-pre-wrap break-words text-sm ${m.deletedAt ? 'text-slate-500' : 'text-slate-800'}`}>{body || '—'}</p>
+      <p className={`mt-1 whitespace-pre-wrap break-words text-sm ${m.deletedAt ? 'text-ink-soft' : 'text-ink'}`}>{body || '—'}</p>
       {m.revisions.length > 0 && (
         <div className="mt-1">
           <button className="text-xs font-medium text-brand-600 hover:underline" onClick={() => setOpen((v) => !v)}>
@@ -48,8 +48,8 @@ export function ChatMessageRow({ m, author }: { m: ModMessage; author: string })
           {open && (
             <ul className="mt-1 space-y-1 border-l-2 border-ink-line pl-3">
               {m.revisions.map((r, i) => (
-                <li key={i} className="text-xs text-slate-500">
-                  <span className="text-slate-400">{formatDateTime(r.changedAt, lang)}: </span>
+                <li key={i} className="text-xs text-ink-soft">
+                  <span className="text-ink-soft">{formatDateTime(r.changedAt, lang)}: </span>
                   {r.text}
                 </li>
               ))}
@@ -77,18 +77,18 @@ export function ReviewSummary({ review: r }: { review: ModReview }) {
   ]
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-slate-600">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-ink-soft">
         {rows.map(([k, v]) => (
           <span key={k}>
-            {t(`reviews.criteria.${k}`)}: <b className="text-slate-900">{v}</b>
+            {t(`reviews.criteria.${k}`)}: <b className="text-ink">{v}</b>
           </span>
         ))}
         <span>
-          {t('moderation.reviewAverage')}: <b className="text-slate-900">{r.average.toFixed(1)}</b>
+          {t('moderation.reviewAverage')}: <b className="text-ink">{r.average.toFixed(1)}</b>
         </span>
         <Tag tone="gray">{t(`reviews.status.${r.status}`)}</Tag>
       </div>
-      <p className="whitespace-pre-wrap break-words text-sm text-slate-800">{r.text}</p>
+      <p className="whitespace-pre-wrap break-words text-sm text-ink">{r.text}</p>
     </div>
   )
 }
@@ -102,11 +102,11 @@ export function ExplanationItems({ items, people }: { items: Explanation[]; peop
     <ul className="space-y-2">
       {items.map((x) => (
         <li key={x.id} className={`rounded-xl border px-3 py-2 text-sm ${x.kind === 'Question' ? 'border-brand-200 bg-brand-50' : 'border-ink-line'}`}>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-ink-soft">
             {x.kind === 'Question' ? t('moderation.questionTo', { name: name(x.recipientId) }) : t('moderation.answerFrom', { name: name(x.senderId) })} · {formatDateTime(x.createdAt, lang)}
             {x.kind === 'Question' && !x.answered && <span className="ml-2 font-semibold text-amber-700">{t('moderation.noAnswerYet')}</span>}
           </div>
-          <p className="mt-1 whitespace-pre-wrap break-words text-slate-800">{x.text}</p>
+          <p className="mt-1 whitespace-pre-wrap break-words text-ink">{x.text}</p>
         </li>
       ))}
     </ul>

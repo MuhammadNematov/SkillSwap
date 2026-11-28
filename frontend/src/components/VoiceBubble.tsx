@@ -109,7 +109,7 @@ export default function VoiceBubble({ attachmentId, durationSec = 0, mine }: { a
 
   const pct = durationSec ? Math.min(100, (pos / durationSec) * 100) : 0
   return (
-    <div className={`flex w-60 max-w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm ${mine ? 'bg-brand-600 text-white' : 'bg-surface text-slate-800'}`}>
+    <div className={`flex w-60 max-w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm ${mine ? 'bg-brand-600 text-white' : 'bg-surface text-ink'}`}>
       <button
         type="button"
         onClick={toggle}

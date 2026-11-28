@@ -40,7 +40,7 @@ export default function ForgotPassword() {
   if (sent) {
     return (
       <AuthLayout title={t('forgot.sentTitle')}>
-        <p className="text-sm text-slate-600">{t('forgot.sentText', { email: sent })}</p>
+        <p className="text-sm text-ink-soft">{t('forgot.sentText', { email: sent })}</p>
         <Link to="/login" className="btn-primary mt-6 w-full">
           {t('registerPage.toLogin')}
         </Link>

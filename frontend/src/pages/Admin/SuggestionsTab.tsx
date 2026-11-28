@@ -95,7 +95,7 @@ function ApproveModal({ s, onDone, onClose }: { s: Suggestion; onDone: () => voi
   const valid = names.tg.trim() !== '' && names.ru.trim() !== '' && names.en.trim() !== ''
   const field = (code: 'tg' | 'ru' | 'en', label: string) => (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-slate-700">{label}</span>
+      <span className="mb-1 block text-sm font-medium text-ink-soft">{label}</span>
       <input className="input" maxLength={100} value={names[code]} onChange={(e) => setNames({ ...names, [code]: e.target.value })} />
     </label>
   )
@@ -117,17 +117,17 @@ function ApproveModal({ s, onDone, onClose }: { s: Suggestion; onDone: () => voi
         onDone()
       }}
     >
-      <p className="text-sm text-slate-600">{t('suggestions.approveHint', { name: s.name })}</p>
+      <p className="text-sm text-ink-soft">{t('suggestions.approveHint', { name: s.name })}</p>
       {field('ru', t('admin.nameRu'))}
       {field('en', t('admin.nameEn'))}
       {field('tg', t('admin.nameTg'))}
       <label className="block">
-        <span className="mb-1 block text-sm font-medium text-slate-700">{t('admin.synonyms')}</span>
+        <span className="mb-1 block text-sm font-medium text-ink-soft">{t('admin.synonyms')}</span>
         <input className="input" value={synonyms} onChange={(e) => setSynonyms(e.target.value)} />
-        <span className="text-xs text-slate-400">{t('admin.synonymsHint')}</span>
+        <span className="text-xs text-ink-soft">{t('admin.synonymsHint')}</span>
       </label>
       <div>
-        <span className="mb-1 block text-sm font-medium text-slate-700">{t('onboarding.category')}</span>
+        <span className="mb-1 block text-sm font-medium text-ink-soft">{t('onboarding.category')}</span>
         <Select
           value={categoryId}
           ariaLabel={t('onboarding.category')}
@@ -174,19 +174,19 @@ function MergeModal({ s, preselected, onDone, onClose }: { s: Suggestion; presel
         onDone()
       }}
     >
-      <p className="text-sm text-slate-600">{t('suggestions.mergeHint', { name: s.name })}</p>
+      <p className="text-sm text-ink-soft">{t('suggestions.mergeHint', { name: s.name })}</p>
       <input className="input" placeholder={t('suggestions.searchSkill')} value={q} onChange={(e) => setQ(e.target.value)} />
       {skills.isError ? (
         <p className={errorBox}>{errorMessage(t, skills.error)}</p>
       ) : options.length === 0 ? (
-        skills.isLoading ? <SkeletonList rows={3} label={t('common.loading')} /> : <p className="text-sm text-slate-500">{t('onboarding.nothingFound')}</p>
+        skills.isLoading ? <SkeletonList rows={3} label={t('common.loading')} /> : <p className="text-sm text-ink-soft">{t('onboarding.nothingFound')}</p>
       ) : (
         <div>
-          <span className="mb-1 block text-sm font-medium text-slate-700">{t('suggestions.chooseSkill')}</span>
+          <span className="mb-1 block text-sm font-medium text-ink-soft">{t('suggestions.chooseSkill')}</span>
           <Select value={chosen} ariaLabel={t('suggestions.chooseSkill')} searchPlaceholder={t('onboarding.searchSkill')} onChange={setPicked} options={options} />
         </div>
       )}
-      <label className="flex items-center gap-2 text-sm text-slate-600">
+      <label className="flex items-center gap-2 text-sm text-ink-soft">
         <input type="checkbox" checked={addAsSynonym} onChange={(e) => setAddAsSynonym(e.target.checked)} />
         {t('suggestions.addSynonym')}
       </label>
@@ -209,9 +209,9 @@ function RejectModal({ s, onDone, onClose }: { s: Suggestion; onDone: () => void
         onDone()
       }}
     >
-      <p className="text-sm text-slate-600">{t('suggestions.rejectHint', { name: s.name })}</p>
+      <p className="text-sm text-ink-soft">{t('suggestions.rejectHint', { name: s.name })}</p>
       <label className="block">
-        <span className="mb-1 block text-sm font-medium text-slate-700">{t('suggestions.rejectReason')}</span>
+        <span className="mb-1 block text-sm font-medium text-ink-soft">{t('suggestions.rejectReason')}</span>
         <textarea className="input min-h-[80px]" maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
       </label>
     </ActionModal>
@@ -227,13 +227,13 @@ function SuggestionCard({ s, onAction }: { s: Suggestion; onAction: (a: Action) 
   return (
     <div className="card space-y-2">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="break-words text-base font-bold text-slate-900">{s.name}</span>
+        <span className="break-words text-base font-bold text-ink">{s.name}</span>
         <Tag tone={TONE[s.status]}>{t(`suggestions.status_${s.status}`)}</Tag>
         {pending && s.sameNameCount > 1 && (
           <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-medium text-brand-700">{t('suggestions.sameName', { count: s.sameNameCount - 1 })}</span>
         )}
       </div>
-      <div className="text-xs text-slate-400">
+      <div className="text-xs text-ink-soft">
         {t('suggestions.author', { name: s.userName })} · {t('suggestions.category', { name: s.categoryNameEn })} · {dt(s.createdAt)}
         {s.resolvedAt && ` · ${t('suggestions.resolvedAt', { date: dt(s.resolvedAt) })}`}
       </div>
@@ -241,15 +241,15 @@ function SuggestionCard({ s, onAction }: { s: Suggestion; onAction: (a: Action) 
       {pending && (
         <>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('suggestions.similar')}</div>
+            <div className="text-[13px] font-semibold text-ink-soft">{t('suggestions.similar')}</div>
             {s.similar.length === 0 ? (
-              <p className="mt-0.5 text-sm text-slate-500">{t('suggestions.noSimilar')}</p>
+              <p className="mt-0.5 text-sm text-ink-soft">{t('suggestions.noSimilar')}</p>
             ) : (
               <ul className="mt-1 space-y-1">
                 {s.similar.map((k) => (
                   <li key={k.id} className="flex flex-wrap items-center gap-3 rounded-lg bg-brand-50 px-3 py-1.5 text-sm">
-                    <span className={`min-w-0 flex-1 ${k.isActive ? 'text-slate-800' : 'text-slate-400'}`}>
-                      {k.nameRu} <span className="text-slate-400">· {k.nameEn} · {k.nameTg}</span>
+                    <span className={`min-w-0 flex-1 ${k.isActive ? 'text-ink' : 'text-ink-soft'}`}>
+                      {k.nameRu} <span className="text-ink-soft">· {k.nameEn} · {k.nameTg}</span>
                       {!k.isActive && ` ${t('suggestions.inactive')}`}
                     </span>
                     {k.isActive && (
@@ -363,7 +363,7 @@ export default function SuggestionsTab() {
         </div>
       )}
 
-      <div className="flex items-center justify-between text-sm text-slate-500">
+      <div className="flex items-center justify-between text-sm text-ink-soft">
         <span>{t('admin.total', { count: total })}</span>
         <div className="flex gap-2">
           <button className="btn-secondary px-3 py-1.5" disabled={page <= 1} onClick={() => setPage(page - 1)}>

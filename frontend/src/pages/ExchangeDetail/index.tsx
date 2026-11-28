@@ -55,7 +55,7 @@ export default function ExchangeDetail() {
 
   return (
     <div className="space-y-5">
-      <Link to="/app/exchanges" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-brand-700">
+      <Link to="/app/exchanges" className="inline-flex items-center gap-1 text-sm text-ink-soft hover:text-brand-700">
         <Icon name="arrowRight" className="h-4 w-4 rotate-180" />
         {t('exchange.back')}
       </Link>
@@ -64,12 +64,12 @@ export default function ExchangeDetail() {
         <div className="flex flex-wrap items-center gap-4 p-5">
           <Avatar name={exchange.partner.name} src={exchange.partner.avatarUrl} className="h-16 w-16" />
           <div className="min-w-0 flex-1">
-            <Link to={`/app/users/${exchange.partner.id}`} className="text-2xl font-extrabold text-slate-900 hover:text-brand-700">
+            <Link to={`/app/users/${exchange.partner.id}`} className="text-2xl font-extrabold text-ink hover:text-brand-700">
               {exchange.partner.name}
             </Link>
-            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-slate-600">
+            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-ink-soft">
               <SkillChip name={exchange.mySkill} />
-              <Icon name="swap" className="h-4 w-4 text-slate-400" />
+              <Icon name="swap" className="h-4 w-4 text-ink-soft" />
               <SkillChip name={exchange.partnerSkill} tone="green" />
             </div>
           </div>
@@ -82,19 +82,19 @@ export default function ExchangeDetail() {
         {/* Счёт уроков и срок обмена: самое важное сразу под именем партнёра */}
         <div className="grid gap-px border-t border-ink-line bg-ink-line md:grid-cols-5">
           <div className="bg-brand-50 p-5 md:col-span-3">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <div className="flex items-center justify-between text-[13px] font-semibold text-ink-soft">
               <span>{t('exchange.balance')}</span>
-              <span className="normal-case tracking-normal text-slate-400">{t('exchange.balanceHint')}</span>
+              <span className="normal-case tracking-normal text-ink-soft">{t('exchange.balanceHint')}</span>
             </div>
             <div className="mt-3 flex items-center justify-center gap-5 sm:gap-8">
               <div className="text-center">
                 <div className="text-5xl font-extrabold leading-none text-brand-700 sm:text-6xl">{exchange.myLessons}</div>
-                <div className="mt-1.5 text-sm font-semibold text-slate-600">{t('exchange.you')}</div>
+                <div className="mt-1.5 text-sm font-semibold text-ink-soft">{t('exchange.you')}</div>
               </div>
-              <div className="text-3xl font-bold text-slate-300">:</div>
+              <div className="text-3xl font-bold text-ink-faint">:</div>
               <div className="text-center">
                 <div className="text-5xl font-extrabold leading-none text-emerald-600 sm:text-6xl">{exchange.partnerLessons}</div>
-                <div className="mt-1.5 max-w-[140px] truncate text-sm font-semibold text-slate-600">{exchange.partner.name}</div>
+                <div className="mt-1.5 max-w-[140px] truncate text-sm font-semibold text-ink-soft">{exchange.partner.name}</div>
               </div>
             </div>
             <div className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-slate-200/70">
@@ -104,12 +104,12 @@ export default function ExchangeDetail() {
             {imbalance && <p className="mt-3 rounded-lg bg-amber-50/80 px-3 py-2 text-sm text-amber-800">{t('exchange.balanceWarning')}</p>}
           </div>
           <div className="flex flex-col justify-center bg-brand-50 p-5 md:col-span-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">{t('exchange.term')}</div>
+            <div className="text-[13px] font-semibold text-ink-soft">{t('exchange.term')}</div>
             <div className="mt-2 flex items-end justify-between">
-              <span className="text-4xl font-extrabold leading-none text-slate-900">{daysLeft}</span>
-              <span className="text-sm font-semibold text-slate-500">{Math.round(percent)}%</span>
+              <span className="text-4xl font-extrabold leading-none text-ink">{daysLeft}</span>
+              <span className="text-sm font-semibold text-ink-soft">{Math.round(percent)}%</span>
             </div>
-            <p className="mt-1 text-sm text-slate-500">{t('exchange.daysLeft', { count: daysLeft })}</p>
+            <p className="mt-1 text-sm text-ink-soft">{t('exchange.daysLeft', { count: daysLeft })}</p>
             <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-200/70">
               <div className="h-full bg-brand-600 transition-all" style={{ width: `${percent}%` }} />
             </div>
@@ -121,7 +121,7 @@ export default function ExchangeDetail() {
         <div className="space-y-5 lg:col-span-2">
           <section className="card">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-bold text-slate-900">{t('exchange.plan')}</h2>
+              <h2 className="font-bold text-ink">{t('exchange.plan')}</h2>
               {active && (
                 <button className="btn-secondary px-3 py-1.5" onClick={() => setProposing(true)}>
                   {t('exchange.proposeLesson')}
@@ -129,7 +129,7 @@ export default function ExchangeDetail() {
               )}
             </div>
             {sessions.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-500">{t('exchange.noSessions')}</p>
+              <p className="mt-3 text-sm text-ink-soft">{t('exchange.noSessions')}</p>
             ) : (
               <ul className="mt-3 space-y-3">
                 {sessions.map((s) => (
@@ -140,8 +140,8 @@ export default function ExchangeDetail() {
           </section>
 
           {exchange.status === 'Aborted' && (
-            <section className="card text-sm text-slate-600">
-              <div className="font-semibold text-slate-800">
+            <section className="card text-sm text-ink-soft">
+              <div className="font-semibold text-ink">
                 {exchange.abortedForNoShow ? t(exchange.abortedBy === 'partner' ? 'exchange.abortedNoShowOther' : 'exchange.abortedNoShowMe') : t(`exchange.abortedBy_${exchange.abortedBy ?? 'system'}`)}
               </div>
               {exchange.abortReason && (
@@ -154,13 +154,13 @@ export default function ExchangeDetail() {
             <section className="card space-y-3">
               {actionError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{errorMessage(t, actionError)}</p>}
               {exchange.completedByMe ? (
-                <p className="text-sm text-slate-500">{t('exchange.waitingPartner')}</p>
+                <p className="text-sm text-ink-soft">{t('exchange.waitingPartner')}</p>
               ) : (
                 <button className="btn-primary w-full" disabled={complete.isPending} onClick={() => complete.mutate(exchange.id)}>
                   {t('exchange.complete')}
                 </button>
               )}
-              {exchange.myExtensionAccepted && !exchange.isExtended && <p className="text-sm text-slate-500">{t('exchange.extendWaiting')}</p>}
+              {exchange.myExtensionAccepted && !exchange.isExtended && <p className="text-sm text-ink-soft">{t('exchange.extendWaiting')}</p>}
               {exchange.partnerExtensionAccepted && !exchange.myExtensionAccepted && !exchange.isExtended && (
                 <p className="text-sm text-brand-700">{t('exchange.extendProposed')}</p>
               )}

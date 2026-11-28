@@ -45,7 +45,7 @@ export default function StaffLink() {
   if (result)
     return (
       <AuthLayout title={t('staffLink.title')}>
-        <p className="text-sm text-slate-600">{t(result === 'confirmed' ? 'staffLink.confirmed' : 'staffLink.declined')}</p>
+        <p className="text-sm text-ink-soft">{t(result === 'confirmed' ? 'staffLink.confirmed' : 'staffLink.declined')}</p>
         {toApp}
       </AuthLayout>
     )
@@ -53,8 +53,8 @@ export default function StaffLink() {
   const lang = i18n.resolvedLanguage ?? 'ru'
   return (
     <AuthLayout title={t('staffLink.title')} subtitle={t('staffLink.intro', { name: info.data!.staffName, role: t(`staff.role_${info.data!.staffRole}`) })}>
-      <p className="text-sm text-slate-600">{t('staffLink.why')}</p>
-      <p className="mt-3 text-xs text-slate-500">{t('staffLink.expires', { date: formatDateTime(info.data!.expiresAt, lang) })}</p>
+      <p className="text-sm text-ink-soft">{t('staffLink.why')}</p>
+      <p className="mt-3 text-xs text-ink-soft">{t('staffLink.expires', { date: formatDateTime(info.data!.expiresAt, lang) })}</p>
       {decide.isError && <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{errorMessage(t, decide.error)}</p>}
       <div className="mt-6 flex gap-3">
         <button className="btn-primary flex-1" disabled={decide.isPending} onClick={() => decide.mutate('confirmed')}>

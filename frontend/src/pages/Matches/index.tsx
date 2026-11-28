@@ -83,7 +83,7 @@ export default function Matches() {
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t('matches.title')}</h1>
-      {q && <p className="text-sm text-slate-500">{t('matches.searchResults', { q })}</p>}
+      {q && <p className="text-sm text-ink-soft">{t('matches.searchResults', { q })}</p>}
 
       {justSent && (
         <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-3 text-sm text-emerald-800 backdrop-blur">
@@ -95,7 +95,7 @@ export default function Matches() {
       <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
         <aside className="card h-fit space-y-4 lg:sticky lg:top-24">
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('matches.filters.skill')}</span>
+            <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('matches.filters.skill')}</span>
             <Select
               value={filters.skill}
               onChange={set('skill')}
@@ -105,11 +105,11 @@ export default function Matches() {
             />
           </div>
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('matches.filters.language')}</span>
+            <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('matches.filters.language')}</span>
             <LanguageSelect value={filters.lang} onChange={set('lang')} ariaLabel={t('matches.filters.language')} options={languages} anyLabel={t('matches.filters.any')} />
           </div>
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('matches.filters.level')}</span>
+            <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('matches.filters.level')}</span>
             <Select
               value={filters.level}
               onChange={set('level')}
@@ -118,7 +118,7 @@ export default function Matches() {
             />
           </div>
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('matches.filters.rating')}</span>
+            <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('matches.filters.rating')}</span>
             <Select
               value={filters.minRating}
               onChange={set('minRating')}
@@ -142,7 +142,7 @@ export default function Matches() {
                 className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
                   tab === tb.key
                     ? 'border-brand-600 bg-brand-600 text-white'
-                    : 'border-ink-line bg-brand-50 text-slate-600 hover:bg-surface'
+                    : 'border-ink-line bg-brand-50 text-ink-soft hover:bg-surface'
                 }`}
               >
                 {tb.label}
@@ -151,7 +151,7 @@ export default function Matches() {
           </div>
 
           {visible.length === 0 ? (
-            <div className="card text-center text-sm text-slate-500">{isFetching ? t('common.loading') : t('matches.empty')}</div>
+            <div className="card text-center text-sm text-ink-soft">{isFetching ? t('common.loading') : t('matches.empty')}</div>
           ) : (
             <div className={`space-y-4 ${isFetching ? 'opacity-70' : ''}`}>
               {visible.map((m) => {

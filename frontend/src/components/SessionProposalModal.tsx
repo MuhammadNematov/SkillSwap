@@ -67,7 +67,7 @@ export default function SessionProposalModal({
         </div>
 
         <div>
-          <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('session.whoTeaches')}</span>
+          <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('session.whoTeaches')}</span>
           <Controller
             control={control}
             name="teacher"

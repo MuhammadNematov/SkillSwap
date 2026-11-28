@@ -43,9 +43,9 @@ export default function Messages() {
   return (
     <div className="flex h-[calc(100vh-7.5rem)] min-h-[480px] overflow-hidden rounded-2xl border border-ink-line bg-surface sm:h-[calc(100vh-10rem)]">
       <aside className={`${id ? 'hidden md:flex' : 'flex'} w-full shrink-0 flex-col border-r border-ink-line md:w-80 lg:w-96`}>
-        <h1 className="px-4 py-3 text-lg font-bold text-slate-900">{t('messages.title')}</h1>
+        <h1 className="px-4 py-3 text-lg font-bold text-ink">{t('messages.title')}</h1>
         {data.length === 0 ? (
-          <p className="px-4 text-sm text-slate-500">{t('messages.empty')}</p>
+          <p className="px-4 text-sm text-ink-soft">{t('messages.empty')}</p>
         ) : (
           <ul className="min-h-0 flex-1 overflow-y-auto">
             {data.map((c) => (
@@ -59,18 +59,18 @@ export default function Messages() {
                       <Avatar name={c.exchange.partner.name} src={c.exchange.partner.avatarUrl} className="h-12 w-12 shrink-0" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className={`truncate font-semibold ${isActive ? 'text-white' : 'text-slate-900'}`}>{c.exchange.partner.name}</span>
-                          {c.last && <span className={`shrink-0 text-xs ${isActive ? 'text-white/80' : 'text-slate-400'}`}>{stamp(c.last.createdAt)}</span>}
+                          <span className={`truncate font-semibold ${isActive ? 'text-white' : 'text-ink'}`}>{c.exchange.partner.name}</span>
+                          {c.last && <span className={`shrink-0 text-xs ${isActive ? 'text-white/80' : 'text-ink-soft'}`}>{stamp(c.last.createdAt)}</span>}
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className={`min-w-0 flex-1 truncate text-sm ${isActive ? 'text-white/90' : 'text-slate-500'}`}>{preview(c)}</div>
+                          <div className={`min-w-0 flex-1 truncate text-sm ${isActive ? 'text-white/90' : 'text-ink-soft'}`}>{preview(c)}</div>
                           {!!c.exchange.unreadMessages && (
                             <span className={`min-w-5 shrink-0 rounded-full px-1.5 text-center text-xs font-semibold leading-5 ${isActive ? 'bg-white text-brand-700' : 'bg-brand-600 text-white'}`}>
                               {c.exchange.unreadMessages}
                             </span>
                           )}
                         </div>
-                        <div className={`truncate text-xs ${isActive ? 'text-white/70' : 'text-slate-400'}`}>
+                        <div className={`truncate text-xs ${isActive ? 'text-white/70' : 'text-ink-soft'}`}>
                           {c.exchange.mySkill} ↔ {c.exchange.partnerSkill}
                         </div>
                       </div>
@@ -87,7 +87,7 @@ export default function Messages() {
         {id ? (
           <ChatPane key={id} id={id} />
         ) : (
-          <div className="m-auto text-center text-sm text-slate-400">
+          <div className="m-auto text-center text-sm text-ink-soft">
             <Icon name="message" className="mx-auto mb-2 h-10 w-10" />
             {t('messages.pick')}
           </div>
@@ -105,13 +105,13 @@ function ChatPane({ id }: { id: string }) {
   return (
     <>
       <header className="flex items-center gap-3 border-b border-ink-line px-3 py-2.5">
-        <Link to="/app/messages" className="rounded-lg p-1.5 text-slate-500 hover:bg-brand-50 md:hidden" aria-label={t('exchange.back')}>
+        <Link to="/app/messages" className="rounded-lg p-1.5 text-ink-soft hover:bg-brand-50 md:hidden" aria-label={t('exchange.back')}>
           <Icon name="arrowRight" className="h-5 w-5 rotate-180" />
         </Link>
         <Avatar name={exchange.partner.name} src={exchange.partner.avatarUrl} className="h-10 w-10" />
         <div className="min-w-0 flex-1">
-          <div className="truncate font-bold text-slate-900">{exchange.partner.name}</div>
-          <div className="truncate text-xs text-slate-400">
+          <div className="truncate font-bold text-ink">{exchange.partner.name}</div>
+          <div className="truncate text-xs text-ink-soft">
             {exchange.mySkill} ↔ {exchange.partnerSkill}
           </div>
         </div>

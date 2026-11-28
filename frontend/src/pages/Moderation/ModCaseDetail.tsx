@@ -39,7 +39,7 @@ function useRefresh(id: string) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="card space-y-3">
-      <h2 className="font-bold text-slate-900">{title}</h2>
+      <h2 className="font-bold text-ink">{title}</h2>
       {children}
     </section>
   )
@@ -78,7 +78,7 @@ function AskForm({ c, done }: { c: ModCase; done: () => void }) {
   const ok = text.trim().length >= 1 && text.trim().length <= 2000
   return (
     <Section title={t('moderation.ask.title')}>
-      <p className="text-sm text-slate-500">{t('moderation.ask.hint')}</p>
+      <p className="text-sm text-ink-soft">{t('moderation.ask.hint')}</p>
       <div className="flex flex-wrap gap-2">
         {(['Both', 'Opener', 'Against'] as const).map((r) => (
           <button key={r} type="button" className={`chip ${recipient === r ? 'chip-on' : ''}`} onClick={() => setRecipient(r)}>
@@ -102,7 +102,7 @@ function StopWaitingForm({ c, done }: { c: ModCase; done: () => void }) {
   const ok = reason.trim().length >= 20 && reason.trim().length <= 2000
   return (
     <Section title={t('moderation.stop.title')}>
-      <p className="text-sm text-slate-500">{t('moderation.stop.hint')}</p>
+      <p className="text-sm text-ink-soft">{t('moderation.stop.hint')}</p>
       <textarea className={area} maxLength={2000} placeholder={t('moderation.reasonPlaceholder')} value={reason} onChange={(e) => setReason(e.target.value)} />
       {stop.error && <p className={errBox}>{errorMessage(t, stop.error)}</p>}
       <button className="btn-secondary" disabled={!ok || stop.isPending} onClick={() => stop.mutate({ id: c.id, reason: reason.trim() })}>
@@ -121,7 +121,7 @@ function FreezeBar({ c }: { c: ModCase }) {
   })
   return (
     <Section title={t('moderation.freeze.title')}>
-      <p className="text-sm text-slate-500">{t('moderation.freeze.hint')}</p>
+      <p className="text-sm text-ink-soft">{t('moderation.freeze.hint')}</p>
       <div className="flex flex-wrap gap-2">
         <button className="btn-secondary" disabled={freeze.isPending} onClick={() => { setNotice(null); freeze.mutate({ id: c.id, frozen: true }) }}>
           {t('moderation.freeze.do')}
@@ -148,7 +148,7 @@ function ResolveForm({ c, done }: { c: ModCase; done: () => void }) {
     <Section title={t('moderation.resolve.title')}>
       <fieldset className="space-y-1.5">
         {DECISIONS[c.type].map((d) => (
-          <label key={d} className="flex cursor-pointer items-start gap-2 text-sm text-slate-700">
+          <label key={d} className="flex cursor-pointer items-start gap-2 text-sm text-ink-soft">
             <input
               type="radio"
               name="decision"
@@ -160,21 +160,21 @@ function ResolveForm({ c, done }: { c: ModCase; done: () => void }) {
               }}
             />
             <span>
-              <span className="font-medium text-slate-900">{t(`cases.decision.${d}`)}</span>
-              <span className="block text-xs text-slate-500">{t(`moderation.decisionHint.${d}`)}</span>
+              <span className="font-medium text-ink">{t(`cases.decision.${d}`)}</span>
+              <span className="block text-xs text-ink-soft">{t(`moderation.decisionHint.${d}`)}</span>
             </span>
           </label>
         ))}
       </fieldset>
       {canWarn && (
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-soft">
           <input type="checkbox" checked={alsoWarned} onChange={(e) => setAlsoWarned(e.target.checked)} />
           {t('moderation.resolve.alsoWarn')}
         </label>
       )}
       <div>
         <textarea className={area} maxLength={2000} placeholder={t('moderation.resolve.reasonPlaceholder')} value={reason} onChange={(e) => setReason(e.target.value)} />
-        <p className="mt-1 text-xs text-slate-400">{t('moderation.reasonLength')}</p>
+        <p className="mt-1 text-xs text-ink-soft">{t('moderation.reasonLength')}</p>
       </div>
       {resolve.error && <p className={errBox}>{errorMessage(t, resolve.error)}</p>}
       <button
@@ -199,38 +199,38 @@ function AppealBlock({ c, done }: { c: ModCase; done: () => void }) {
   const canConclude = c.isAppealReviewer && c.status === 'AppealReview' && !a.reviewerConclusion
   return (
     <Section title={t('cases.appealTitle')}>
-      <div className="text-xs text-slate-500">{t('moderation.appeal.filed', { time: formatDateTime(a.filedAt, lang) })}</div>
+      <div className="text-xs text-ink-soft">{t('moderation.appeal.filed', { time: formatDateTime(a.filedAt, lang) })}</div>
       <div>
-        <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('moderation.appeal.reason')}</div>
-        <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">{a.reason}</p>
+        <div className="text-[13px] font-semibold text-ink-soft">{t('moderation.appeal.reason')}</div>
+        <p className="mt-1 whitespace-pre-wrap break-words text-sm text-ink">{a.reason}</p>
       </div>
       {c.decision && (
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('moderation.appeal.original')}</div>
-          <p className="mt-1 text-sm text-slate-800">
+          <div className="text-[13px] font-semibold text-ink-soft">{t('moderation.appeal.original')}</div>
+          <p className="mt-1 text-sm text-ink">
             <b>{t(`cases.decision.${c.decision}`)}</b>
-            {c.alsoWarned && <span className="text-slate-500"> · {t('moderation.resolve.alsoWarn')}</span>}
+            {c.alsoWarned && <span className="text-ink-soft"> · {t('moderation.resolve.alsoWarn')}</span>}
           </p>
-          {c.decisionReason && <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-600">{c.decisionReason}</p>}
+          {c.decisionReason && <p className="mt-1 whitespace-pre-wrap break-words text-sm text-ink-soft">{c.decisionReason}</p>}
         </div>
       )}
       {a.reviewerConclusion && (
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('moderation.appeal.conclusion')}</div>
-          <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">{a.reviewerConclusion}</p>
+          <div className="text-[13px] font-semibold text-ink-soft">{t('moderation.appeal.conclusion')}</div>
+          <p className="mt-1 whitespace-pre-wrap break-words text-sm text-ink">{a.reviewerConclusion}</p>
         </div>
       )}
       {a.outcome && (
-        <p className="text-sm font-semibold text-slate-900">
+        <p className="text-sm font-semibold text-ink">
           {t(`cases.appealOutcome.${a.outcome}`)}
           {a.outcome === 'Changed' && a.finalDecision ? `: ${t(`cases.decision.${a.finalDecision}`)}` : ''}
         </p>
       )}
       {canConclude && (
         <div className="space-y-2 border-t border-ink-line pt-3">
-          <p className="text-sm text-slate-500">{t('moderation.appeal.conclusionHint')}</p>
+          <p className="text-sm text-ink-soft">{t('moderation.appeal.conclusionHint')}</p>
           <textarea className={area} maxLength={4000} placeholder={t('moderation.appeal.conclusionPlaceholder')} value={text} onChange={(e) => setText(e.target.value)} />
-          <p className="text-xs text-slate-400">{t('moderation.appeal.conclusionLength')}</p>
+          <p className="text-xs text-ink-soft">{t('moderation.appeal.conclusionLength')}</p>
           {send.error && <p className={errBox}>{errorMessage(t, send.error)}</p>}
           <button className="btn-primary" disabled={!ok || send.isPending} onClick={() => send.mutate({ id: c.id, conclusion: text.trim() })}>
             {send.isPending ? t('common.loading') : t('moderation.appeal.send')}
@@ -264,24 +264,24 @@ export default function ModCaseDetail() {
 
       <section className="card space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-xl font-bold text-slate-900">{t(`cases.type.${c.type}`)}</h1>
+          <h1 className="text-xl font-bold text-ink">{t(`cases.type.${c.type}`)}</h1>
           <CaseStatusChip status={c.status} />
           <CaseBadges priority={c.priority} overdue={c.isOverdue} fromCall={c.fromCall} />
         </div>
-        <div className="text-sm text-slate-600">{t(`cases.categories.${c.category}`)}</div>
-        <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-600">
+        <div className="text-sm text-ink-soft">{t(`cases.categories.${c.category}`)}</div>
+        <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-soft">
           <span>
-            {t('moderation.openedBy')}: <b className="text-slate-900">{c.openedBy.name}</b>
+            {t('moderation.openedBy')}: <b className="text-ink">{c.openedBy.name}</b>
           </span>
           <span>
-            {t('moderation.against')}: <b className="text-slate-900">{c.against.name}</b>
+            {t('moderation.against')}: <b className="text-ink">{c.against.name}</b>
           </span>
           <span>{formatDateTime(c.createdAt, lang)}</span>
         </div>
-        <p className="whitespace-pre-wrap break-words rounded-xl bg-brand-50 px-3 py-2 text-sm text-slate-800">{c.description}</p>
+        <p className="whitespace-pre-wrap break-words rounded-xl bg-brand-50 px-3 py-2 text-sm text-ink">{c.description}</p>
         {c.status === 'Open' && !c.isMine && (
           <div className="space-y-2">
-            <p className="text-xs text-slate-500">{t('moderation.takeHint')}</p>
+            <p className="text-xs text-ink-soft">{t('moderation.takeHint')}</p>
             {take.error && <p className={errBox}>{errorMessage(t, take.error)}</p>}
             <button className="btn-primary" disabled={take.isPending} onClick={() => take.mutate(c.id)}>
               {take.isPending ? t('common.loading') : t('moderation.take')}
@@ -290,9 +290,9 @@ export default function ModCaseDetail() {
         )}
         {c.decision && !c.appeal && (
           <div className="rounded-xl border border-ink-line px-3 py-2 text-sm">
-            <b className="text-slate-900">{t(`cases.decision.${c.decision}`)}</b>
-            {c.alsoWarned && <span className="text-slate-500"> · {t('moderation.resolve.alsoWarn')}</span>}
-            {c.decisionReason && <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{c.decisionReason}</p>}
+            <b className="text-ink">{t(`cases.decision.${c.decision}`)}</b>
+            {c.alsoWarned && <span className="text-ink-soft"> · {t('moderation.resolve.alsoWarn')}</span>}
+            {c.decisionReason && <p className="mt-1 whitespace-pre-wrap break-words text-ink-soft">{c.decisionReason}</p>}
           </div>
         )}
       </section>
@@ -305,11 +305,11 @@ export default function ModCaseDetail() {
       {working && c.status === 'InProgress' && <AskForm c={c} done={refresh} />}
       {working && c.type !== 'ReviewDispute' && <FreezeBar c={c} />}
       {working && c.status === 'InProgress' && <ResolveForm c={c} done={refresh} />}
-      {working && c.status === 'WaitingResponse' && <p className="text-sm text-slate-500">{t('moderation.resolveBlocked')}</p>}
+      {working && c.status === 'WaitingResponse' && <p className="text-sm text-ink-soft">{t('moderation.resolveBlocked')}</p>}
 
       {(working || reviewing) && c.hasChatAccess && (
         <Section title={t('moderation.chat.title')}>
-          <p className="text-xs text-slate-500">{t('moderation.chat.audit')}</p>
+          <p className="text-xs text-ink-soft">{t('moderation.chat.audit')}</p>
           <ChatReader caseId={c.id} />
         </Section>
       )}

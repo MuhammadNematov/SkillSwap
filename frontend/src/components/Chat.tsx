@@ -172,7 +172,7 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
     if (!session) return null
     const canAnswer = session.status === 'Proposed' && !session.proposedByMe && !readOnly
     return (
-      <div className="w-72 max-w-full rounded-xl border border-ink-line bg-surface p-3 text-left text-slate-800 shadow-sm">
+      <div className="w-72 max-w-full rounded-xl border border-ink-line bg-surface p-3 text-left text-ink shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-1.5 text-xs font-semibold text-brand-700">
             <Icon name="calendar" className="h-4 w-4" />
@@ -181,8 +181,8 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
           <SessionStatusChip status={session.status} />
         </div>
         <div className="mt-2 font-semibold">{formatDateTime(session.startAt, lang)}</div>
-        {session.topic && <div className="text-sm text-slate-600">{session.topic}</div>}
-        <div className="text-xs text-slate-400">
+        {session.topic && <div className="text-sm text-ink-soft">{session.topic}</div>}
+        <div className="text-xs text-ink-soft">
           {t('session.teacher', { name: session.teacherIsMe ? t('session.you') : session.partnerName })}
         </div>
         {canAnswer && (
@@ -215,7 +215,7 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
   function renderMessage(m: ChatMessage) {
     if (m.type === 'System') {
       return (
-        <div key={m.id} className="my-2 text-center text-xs text-slate-400">
+        <div key={m.id} className="my-2 text-center text-xs text-ink-soft">
           {m.text}
         </div>
       )
@@ -229,7 +229,7 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
       body = (
         <button
           type="button"
-          className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-left text-sm hover:opacity-90 ${mine ? 'bg-brand-600 text-white' : 'bg-surface text-slate-800'}`}
+          className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-left text-sm hover:opacity-90 ${mine ? 'bg-brand-600 text-white' : 'bg-surface text-ink'}`}
           onClick={() => openAttachment(m.attachmentId)}
         >
           <Icon name="file" className="h-4 w-4 shrink-0" />
@@ -242,7 +242,7 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
       )
     } else {
       body = (
-        <div className={`whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm ${mine ? 'rounded-br-md bg-brand-600 text-white' : 'rounded-bl-md bg-surface text-slate-800'}`}>
+        <div className={`whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm ${mine ? 'rounded-br-md bg-brand-600 text-white' : 'rounded-bl-md bg-surface text-ink'}`}>
           {m.deleted ? <em className="opacity-70">{t('chat.deleted')}</em> : m.text}
         </div>
       )
@@ -253,7 +253,7 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
       <div key={m.id} className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}>
         <div className="max-w-[85%]">{body}</div>
         {m.paymentWarning && <p className="mt-1 max-w-[85%] rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs text-amber-800">{t('chat.paymentWarning')}</p>}
-        <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 px-1 text-[11px] text-slate-400">
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 px-1 text-[11px] text-ink-soft">
           {formatTime(m.createdAt, lang)}
           {m.editedAt && !m.deleted && <span>· {t('chat.edited')}</span>}
           {mine && m.readAt ? <span>· {t('chat.read')}</span> : null}
@@ -282,17 +282,17 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
     <div className={`card flex flex-col p-0 ${fill ? 'h-full min-h-0' : 'h-[560px]'}`}>
       <div ref={listRef} className="flex-1 space-y-2 overflow-y-auto p-4">
         {messages.length === 0 ? (
-          <p className="pt-10 text-center text-sm text-slate-400">{t('chat.empty')}</p>
+          <p className="pt-10 text-center text-sm text-ink-soft">{t('chat.empty')}</p>
         ) : (
           messages.map(renderMessage)
         )}
-        {typing && <p className="px-1 text-xs italic text-slate-400">{t('chat.typing')}</p>}
+        {typing && <p className="px-1 text-xs italic text-ink-soft">{t('chat.typing')}</p>}
       </div>
 
       {(error || fileError) && <p className="border-t border-ink-line px-4 py-2 text-xs text-red-600">{error ? errorMessage(t, error) : fileError}</p>}
 
       {editing && (
-        <div className="flex items-center justify-between gap-2 border-t border-ink-line bg-brand-50 px-4 py-2 text-xs text-slate-600">
+        <div className="flex items-center justify-between gap-2 border-t border-ink-line bg-brand-50 px-4 py-2 text-xs text-ink-soft">
           <span className="truncate">
             {t('chat.editing')}: {editing.text}
           </span>
@@ -310,7 +310,7 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
       )}
 
       {readOnly ? (
-        <div className="border-t border-ink-line px-4 py-3 text-center text-sm text-slate-500">{t('exchange.readOnly')}</div>
+        <div className="border-t border-ink-line px-4 py-3 text-center text-sm text-ink-soft">{t('exchange.readOnly')}</div>
       ) : (
         <form onSubmit={onSubmit} className="flex items-center gap-1 border-t border-ink-line p-2 sm:gap-2 sm:p-3">
           <input
@@ -326,7 +326,7 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
           />
           <button
             type="button"
-            className={`rounded-lg p-1.5 text-slate-500 hover:bg-brand-50 sm:p-2 ${recording ? 'hidden' : ''}`}
+            className={`rounded-lg p-1.5 text-ink-soft hover:bg-brand-50 sm:p-2 ${recording ? 'hidden' : ''}`}
             aria-label={t('chat.attach')}
             title={t('chat.attach')}
             onClick={() => fileRef.current?.click()}
@@ -335,7 +335,7 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
           </button>
           <button
             type="button"
-            className={`rounded-lg p-1.5 text-slate-500 hover:bg-brand-50 sm:p-2 ${recording ? 'hidden' : ''}`}
+            className={`rounded-lg p-1.5 text-ink-soft hover:bg-brand-50 sm:p-2 ${recording ? 'hidden' : ''}`}
             aria-label={t('chat.proposeLesson')}
             title={t('chat.proposeLesson')}
             onClick={() => setProposing(true)}

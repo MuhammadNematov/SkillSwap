@@ -157,7 +157,7 @@ export default function VoiceRecorder({
       <div className="grid flex-1 grid-cols-[1fr_auto_1fr] items-center gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-red-500" />
-          <span className="shrink-0 text-sm tabular-nums text-slate-700">{mmss(sec)}</span>
+          <span className="shrink-0 text-sm tabular-nums text-ink-soft">{mmss(sec)}</span>
           <canvas ref={canvas} width={216} height={32} className="h-8 w-[216px] min-w-0 max-w-full" aria-hidden />
           {quiet && <span className="hidden text-xs text-amber-700 md:inline">{t('chat.noSound')}</span>}
         </div>
@@ -174,7 +174,7 @@ export default function VoiceRecorder({
   }
 
   return (
-    <button type="button" disabled={disabled} className="rounded-lg p-2 text-slate-500 hover:bg-brand-50" aria-label={t('chat.record')} title={t('chat.record')} onClick={start}>
+    <button type="button" disabled={disabled} className="rounded-lg p-2 text-ink-soft hover:bg-brand-50" aria-label={t('chat.record')} title={t('chat.record')} onClick={start}>
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="9" y="3" width="6" height="12" rx="3" />
         <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />

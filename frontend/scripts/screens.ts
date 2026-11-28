@@ -532,7 +532,7 @@ async function checkCall() {
       // Проверка ошибки подключения: у преподавателя сначала «ломаем» видеосервер
       // Пока broken, сигнальный канал LiveKit обрывается; потом соединения идут к настоящему серверу
       let broken = role === 'teacher'
-      await ctx.routeWebSocket(/\/livekit\//, (ws) => {
+      await ctx.routeWebSocket(/\/livekit\/|\.livekit\.cloud/, (ws) => {
         if (broken) ws.close()
         else ws.connectToServer()
       })

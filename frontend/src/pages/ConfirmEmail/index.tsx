@@ -17,13 +17,13 @@ export default function ConfirmEmail() {
   return (
     <AuthLayout title={t('confirmEmail.title')}>
       {confirmed ? (
-        <p className="text-sm text-slate-600">{t('confirmEmail.success')}</p>
+        <p className="text-sm text-ink-soft">{t('confirmEmail.success')}</p>
       ) : (
         <>
           {oldLink && <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">{t('confirmEmail.oldLink')}</p>}
           {entered ? (
             <>
-              <p className="mb-5 text-sm text-slate-600">{t('confirmEmail.enterCode', { email })}</p>
+              <p className="mb-5 text-sm text-ink-soft">{t('confirmEmail.enterCode', { email })}</p>
               <ConfirmEmailCode email={email.trim()} onConfirmed={() => setConfirmed(true)} />
               <button type="button" className="mt-4 text-sm text-ink-soft hover:underline" onClick={() => setEntered(false)}>
                 {t('confirmEmail.changeEmail')}
@@ -38,7 +38,7 @@ export default function ConfirmEmail() {
               }}
             >
               <label className="block">
-                <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('loginPage.email')}</span>
+                <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('loginPage.email')}</span>
                 <input className="input" type="email" autoComplete="email" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
               </label>
               <button className="btn-primary h-12 w-full rounded-2xl text-[15px]" disabled={!email.trim()}>

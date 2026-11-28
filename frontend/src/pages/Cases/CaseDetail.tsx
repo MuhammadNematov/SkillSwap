@@ -48,23 +48,23 @@ export default function CaseDetail() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <Link to="/app/cases" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-brand-700">
+      <Link to="/app/cases" className="inline-flex items-center gap-1 text-sm text-ink-soft hover:text-brand-700">
         <Icon name="arrowRight" className="h-4 w-4 rotate-180" />
         {t('cases.back')}
       </Link>
 
       <section className="card space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-xl font-bold text-slate-900">{t(`cases.type.${c.type}`)}</h1>
+          <h1 className="text-xl font-bold text-ink">{t(`cases.type.${c.type}`)}</h1>
           <CaseStatusChip status={c.status} />
         </div>
-        <div className="text-sm text-slate-600">{t(`cases.categories.${c.category}`)}</div>
-        <div className="text-xs text-slate-400">
+        <div className="text-sm text-ink-soft">{t(`cases.categories.${c.category}`)}</div>
+        <div className="text-xs text-ink-soft">
           {c.myRole === 'Opener' ? t('cases.against', { name: c.against.name }) : t('cases.from', { name: c.openedBy.name })} · {formatDateTime(c.createdAt, lang)}
         </div>
         {c.fromCall && <div className="text-xs font-medium text-amber-700">{t('cases.fromCallBadge')}</div>}
-        <p className="whitespace-pre-wrap break-words text-sm text-slate-800">{c.description}</p>
-        <p className="rounded-lg bg-brand-50 px-3 py-2 text-xs text-slate-600">{t(`cases.statusHint.${c.status}`)}</p>
+        <p className="whitespace-pre-wrap break-words text-sm text-ink">{c.description}</p>
+        <p className="rounded-lg bg-brand-50 px-3 py-2 text-xs text-ink-soft">{t(`cases.statusHint.${c.status}`)}</p>
         <Link to={`/app/exchanges/${c.exchangeId}`} className="text-sm font-semibold text-brand-700 hover:underline">
           {t('cases.toExchange')}
         </Link>
@@ -78,16 +78,16 @@ export default function CaseDetail() {
 
       {showThread && items.length > 0 && (
         <section className="card space-y-3">
-          <h2 className="font-bold text-slate-900">{t('cases.explanations')}</h2>
+          <h2 className="font-bold text-ink">{t('cases.explanations')}</h2>
           {open && c.responseDeadlineAt && <p className="text-xs text-amber-700">{t('cases.answerBy', { date: formatDateTime(c.responseDeadlineAt, lang) })}</p>}
           <ul className="space-y-3">
             {items.map((x) => (
               <li key={x.id} className={`rounded-lg p-3 text-sm ${x.kind === 'Question' ? 'bg-brand-50' : 'border border-ink-line'}`}>
-                <div className="mb-1 flex items-center justify-between gap-2 text-xs text-slate-400">
+                <div className="mb-1 flex items-center justify-between gap-2 text-xs text-ink-soft">
                   <span>{x.kind === 'Question' ? t('cases.moderatorAsks') : t('cases.yourAnswer')}</span>
                   <span>{formatDateTime(x.createdAt, lang)}</span>
                 </div>
-                <p className="whitespace-pre-wrap break-words text-slate-800">{x.text}</p>
+                <p className="whitespace-pre-wrap break-words text-ink">{x.text}</p>
                 {mineQuestions(x) && !x.answered && open && (
                   <div className="mt-3 space-y-2">
                     <textarea
@@ -116,17 +116,17 @@ export default function CaseDetail() {
 
       {c.decision && (
         <section className="card space-y-2">
-          <h2 className="font-bold text-slate-900">{t('cases.decisionTitle')}</h2>
-          <div className="text-sm font-semibold text-slate-900">{t(`cases.decision.${c.decision}`)}</div>
+          <h2 className="font-bold text-ink">{t('cases.decisionTitle')}</h2>
+          <div className="text-sm font-semibold text-ink">{t(`cases.decision.${c.decision}`)}</div>
           {c.alsoWarned && <div className="text-xs text-amber-700">{t('cases.alsoWarned')}</div>}
-          {c.decisionReason && <p className="whitespace-pre-wrap break-words text-sm text-slate-700">{c.decisionReason}</p>}
-          {c.resolvedAt && <div className="text-xs text-slate-400">{formatDateTime(c.resolvedAt, lang)}</div>}
+          {c.decisionReason && <p className="whitespace-pre-wrap break-words text-sm text-ink-soft">{c.decisionReason}</p>}
+          {c.resolvedAt && <div className="text-xs text-ink-soft">{formatDateTime(c.resolvedAt, lang)}</div>}
           {c.canAppeal && (
             <div className="pt-2">
               <button className="btn-secondary" onClick={() => setAppealing(true)}>
                 {t('cases.appeal')}
               </button>
-              <p className="mt-1 text-xs text-slate-400">{t('cases.appealHint')}</p>
+              <p className="mt-1 text-xs text-ink-soft">{t('cases.appealHint')}</p>
             </div>
           )}
         </section>
@@ -134,9 +134,9 @@ export default function CaseDetail() {
 
       {c.appeal && (
         <section className="card space-y-2">
-          <h2 className="font-bold text-slate-900">{t('cases.appealTitle')}</h2>
-          <p className="whitespace-pre-wrap break-words text-sm text-slate-700">{c.appeal.reason}</p>
-          <div className="text-xs text-slate-500">
+          <h2 className="font-bold text-ink">{t('cases.appealTitle')}</h2>
+          <p className="whitespace-pre-wrap break-words text-sm text-ink-soft">{c.appeal.reason}</p>
+          <div className="text-xs text-ink-soft">
             {c.appeal.outcome
               ? `${t(`cases.appealOutcome.${c.appeal.outcome}`)}${c.appeal.finalDecision ? `: ${t(`cases.decision.${c.appeal.finalDecision}`)}` : ''}`
               : c.appeal.reviewInProgress
@@ -165,7 +165,7 @@ function AppealModal({ id, onClose, onDone }: { id: string; onClose: () => void;
   return (
     <Modal title={t('cases.appeal')} onClose={onClose}>
       <div className="space-y-4">
-        <p className="text-sm text-slate-600">{t('cases.appealText')}</p>
+        <p className="text-sm text-ink-soft">{t('cases.appealText')}</p>
         <textarea rows={5} maxLength={2000} className="input resize-none" placeholder={t('cases.appealPlaceholder')} value={reason} onChange={(e) => setReason(e.target.value)} />
         {(formError || send.isError) && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{formError ?? errorMessage(t, send.error)}</p>}
         <div className="flex justify-end gap-3">

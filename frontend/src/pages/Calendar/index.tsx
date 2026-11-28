@@ -54,12 +54,12 @@ export default function Calendar() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('calendar.title')}</h1>
+      <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t('calendar.title')}</h1>
 
       <section className="space-y-5">
-        <h2 className="font-bold text-slate-900">{t('calendar.upcoming')}</h2>
+        <h2 className="font-bold text-ink">{t('calendar.upcoming')}</h2>
         {days.length === 0 ? (
-          <div className="card text-sm text-slate-500">{t('calendar.none')}</div>
+          <div className="card text-sm text-ink-soft">{t('calendar.none')}</div>
         ) : (
           days.map((d) => (
             <div key={d.key}>
@@ -72,7 +72,7 @@ export default function Calendar() {
 
       {past.length > 0 && (
         <section className="space-y-3">
-          <h2 className="font-bold text-slate-900">{t('calendar.past')}</h2>
+          <h2 className="font-bold text-ink">{t('calendar.past')}</h2>
           <ul className="space-y-3 opacity-80">{past.map((s) => <li key={s.id}>{row(s)}</li>)}</ul>
         </section>
       )}

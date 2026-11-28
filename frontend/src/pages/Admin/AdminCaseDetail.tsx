@@ -26,7 +26,7 @@ const area = 'input min-h-[96px] resize-y'
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="card space-y-3">
-      <h2 className="font-bold text-slate-900">{title}</h2>
+      <h2 className="font-bold text-ink">{title}</h2>
       {children}
     </section>
   )
@@ -39,8 +39,8 @@ function AssignReviewer({ c, done }: { c: AdminCase; done: () => void }) {
   const assign = useMutation({ mutationFn: assignReviewer, onSuccess: done })
   return (
     <div className="space-y-2 border-t border-ink-line pt-3">
-      <div className="text-sm font-medium text-slate-800">{t('admin.appeal.pickReviewer')}</div>
-      <p className="text-xs text-slate-500">{t('admin.appeal.assignHint')}</p>
+      <div className="text-sm font-medium text-ink">{t('admin.appeal.pickReviewer')}</div>
+      <p className="text-xs text-ink-soft">{t('admin.appeal.assignHint')}</p>
       <select className="input" value={moderatorId} onChange={(e) => setModeratorId(e.target.value)}>
         <option value="">{t('admin.appeal.pickPlaceholder')}</option>
         {(mods.data ?? []).map((m) => (
@@ -69,10 +69,10 @@ function DecideAppeal({ c, done }: { c: AdminCase; done: () => void }) {
   const ok = !!outcome && (outcome !== 'Changed' || !!newDecision) && reason.trim().length >= 20 && reason.trim().length <= 2000
   return (
     <div className="space-y-3 border-t border-ink-line pt-3">
-      <div className="text-sm font-medium text-slate-800">{t('admin.appeal.decide')}</div>
+      <div className="text-sm font-medium text-ink">{t('admin.appeal.decide')}</div>
       <fieldset className="space-y-1.5">
         {(['Upheld', 'Overturned', 'Changed'] as const).map((o) => (
-          <label key={o} className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+          <label key={o} className="flex cursor-pointer items-center gap-2 text-sm text-ink-soft">
             <input
               type="radio"
               name="outcome"
@@ -91,7 +91,7 @@ function DecideAppeal({ c, done }: { c: AdminCase; done: () => void }) {
       </fieldset>
       {outcome === 'Changed' && (
         <div className="space-y-2">
-          <div className="text-xs text-slate-500">{t('admin.appeal.newDecision')}</div>
+          <div className="text-xs text-ink-soft">{t('admin.appeal.newDecision')}</div>
           <div className="flex flex-wrap gap-2">
             {options.map((d) => (
               <button
@@ -108,7 +108,7 @@ function DecideAppeal({ c, done }: { c: AdminCase; done: () => void }) {
             ))}
           </div>
           {canWarn && (
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-soft">
               <input type="checkbox" checked={alsoWarned} onChange={(e) => setAlsoWarned(e.target.checked)} />
               {t('admin.appeal.alsoWarn')}
             </label>
@@ -116,7 +116,7 @@ function DecideAppeal({ c, done }: { c: AdminCase; done: () => void }) {
         </div>
       )}
       <textarea className={area} maxLength={2000} placeholder={t('admin.appeal.reasonPlaceholder')} value={reason} onChange={(e) => setReason(e.target.value)} />
-      <p className="text-xs text-slate-400">{t('admin.appeal.rollbackNote')}</p>
+      <p className="text-xs text-ink-soft">{t('admin.appeal.rollbackNote')}</p>
       {decide.error && <p className={errBox}>{errorMessage(t, decide.error)}</p>}
       <button
         className="btn-primary"
@@ -159,49 +159,49 @@ export default function AdminCaseDetail() {
 
       <section className="card space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-xl font-bold text-slate-900">{t(`cases.type.${c.type}`)}</h1>
+          <h1 className="text-xl font-bold text-ink">{t(`cases.type.${c.type}`)}</h1>
           <CaseStatusChip status={c.status} />
           <CaseBadges priority={c.priority} overdue={c.isOverdue} fromCall={c.fromCall} />
         </div>
-        <div className="text-sm text-slate-600">{t(`cases.categories.${c.category}`)}</div>
-        <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-600">
+        <div className="text-sm text-ink-soft">{t(`cases.categories.${c.category}`)}</div>
+        <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-soft">
           <span>
-            {t('moderation.openedBy')}: <b className="text-slate-900">{c.openedBy.name}</b>
+            {t('moderation.openedBy')}: <b className="text-ink">{c.openedBy.name}</b>
           </span>
           <span>
-            {t('moderation.against')}: <b className="text-slate-900">{c.against.name}</b>
+            {t('moderation.against')}: <b className="text-ink">{c.against.name}</b>
           </span>
           <span>{formatDateTime(c.createdAt, lang)}</span>
           {c.status === 'Open' && <span>{t('admin.cases.dueAt', { time: formatDateTime(c.dueAt, lang) })}</span>}
           <span>{c.moderatorId ? t('admin.cases.moderator') : t('admin.cases.notTaken')}</span>
         </div>
-        <p className="whitespace-pre-wrap break-words rounded-xl bg-brand-50 px-3 py-2 text-sm text-slate-800">{c.description}</p>
+        <p className="whitespace-pre-wrap break-words rounded-xl bg-brand-50 px-3 py-2 text-sm text-ink">{c.description}</p>
         {c.decision && (
           <div className="rounded-xl border border-ink-line px-3 py-2 text-sm">
-            <b className="text-slate-900">{t(`cases.decision.${c.decision}`)}</b>
-            {c.alsoWarned && <span className="text-slate-500"> · {t('moderation.resolve.alsoWarn')}</span>}
-            {c.decisionReason && <p className="mt-1 whitespace-pre-wrap break-words text-slate-600">{c.decisionReason}</p>}
+            <b className="text-ink">{t(`cases.decision.${c.decision}`)}</b>
+            {c.alsoWarned && <span className="text-ink-soft"> · {t('moderation.resolve.alsoWarn')}</span>}
+            {c.decisionReason && <p className="mt-1 whitespace-pre-wrap break-words text-ink-soft">{c.decisionReason}</p>}
           </div>
         )}
       </section>
 
       {a && (
         <Section title={t('admin.appeal.title')}>
-          <div className="text-xs text-slate-500">{t('moderation.appeal.filed', { time: formatDateTime(a.filedAt, lang) })}</div>
+          <div className="text-xs text-ink-soft">{t('moderation.appeal.filed', { time: formatDateTime(a.filedAt, lang) })}</div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('moderation.appeal.reason')}</div>
-            <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">{a.reason}</p>
+            <div className="text-[13px] font-semibold text-ink-soft">{t('moderation.appeal.reason')}</div>
+            <p className="mt-1 whitespace-pre-wrap break-words text-sm text-ink">{a.reason}</p>
           </div>
           {a.reviewerConclusion ? (
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('moderation.appeal.conclusion')}</div>
-              <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">{a.reviewerConclusion}</p>
+              <div className="text-[13px] font-semibold text-ink-soft">{t('moderation.appeal.conclusion')}</div>
+              <p className="mt-1 whitespace-pre-wrap break-words text-sm text-ink">{a.reviewerConclusion}</p>
             </div>
           ) : c.status === 'AppealReview' ? (
             <p className="text-sm text-amber-700">{t('admin.appeal.reviewing')}</p>
           ) : null}
           {a.outcome && (
-            <p className="text-sm font-semibold text-slate-900">
+            <p className="text-sm font-semibold text-ink">
               {t(`cases.appealOutcome.${a.outcome}`)}
               {a.outcome === 'Changed' && a.finalDecision ? `: ${t(`cases.decision.${a.finalDecision}`)}` : ''}
             </p>
@@ -218,9 +218,9 @@ export default function AdminCaseDetail() {
       )}
 
       <Section title={t('admin.cases.materials')}>
-        <p className="text-xs text-slate-500">{t('admin.cases.evidenceHint')}</p>
+        <p className="text-xs text-ink-soft">{t('admin.cases.evidenceHint')}</p>
         {data.evidence.length === 0 ? (
-          <p className="text-sm text-slate-500">{t('admin.cases.noEvidence')}</p>
+          <p className="text-sm text-ink-soft">{t('admin.cases.noEvidence')}</p>
         ) : (
           <ul className="space-y-2">
             {data.evidence.map((m) => (
@@ -238,16 +238,16 @@ export default function AdminCaseDetail() {
 
       <Section title={t('admin.cases.warnings')}>
         {data.warnings.length === 0 ? (
-          <p className="text-sm text-slate-500">{t('admin.cases.noWarnings')}</p>
+          <p className="text-sm text-ink-soft">{t('admin.cases.noWarnings')}</p>
         ) : (
           <ul className="space-y-2">
             {data.warnings.map((w) => (
               <li key={w.id} className="rounded-xl border border-ink-line px-3 py-2 text-sm">
-                <div className="font-medium text-slate-900">
+                <div className="font-medium text-ink">
                   {t('admin.cases.warningTo', { name: authorName(w.userId, people, w.userId), date: formatDateTime(w.expiresAt, lang) })}
-                  {w.revokedAt && <span className="ml-2 text-xs text-slate-500">{t('admin.cases.warningRevoked')}</span>}
+                  {w.revokedAt && <span className="ml-2 text-xs text-ink-soft">{t('admin.cases.warningRevoked')}</span>}
                 </div>
-                <p className="mt-0.5 whitespace-pre-wrap break-words text-slate-600">{w.reason}</p>
+                <p className="mt-0.5 whitespace-pre-wrap break-words text-ink-soft">{w.reason}</p>
               </li>
             ))}
           </ul>
@@ -256,7 +256,7 @@ export default function AdminCaseDetail() {
 
       <Section title={t('admin.cases.bans')}>
         {data.banRequests.length === 0 ? (
-          <p className="text-sm text-slate-500">{t('admin.cases.noBans')}</p>
+          <p className="text-sm text-ink-soft">{t('admin.cases.noBans')}</p>
         ) : (
           <div className="space-y-3">
             {data.banRequests.map((b) => (

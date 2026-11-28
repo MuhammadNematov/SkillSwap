@@ -51,7 +51,7 @@ export default function ResetPassword() {
   if (done) {
     return (
       <AuthLayout title={t('reset.doneTitle')}>
-        <p className="text-sm text-slate-600">{t('reset.doneText')}</p>
+        <p className="text-sm text-ink-soft">{t('reset.doneText')}</p>
         <Link to="/login" className="btn-primary mt-6 w-full">
           {t('registerPage.toLogin')}
         </Link>

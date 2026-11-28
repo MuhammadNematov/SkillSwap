@@ -35,7 +35,7 @@ export default function RescheduleModal({ session, onClose }: { session: LessonS
   return (
     <Modal title={t('session.rescheduleTitle')} onClose={onClose}>
       <form onSubmit={handleSubmit((v) => mutation.mutate(v))} className="space-y-4" noValidate>
-        <p className="text-sm text-slate-700">{t('session.rescheduleText', { when: formatDateTime(session.startAt, i18n.resolvedLanguage ?? 'ru') })}</p>
+        <p className="text-sm text-ink-soft">{t('session.rescheduleText', { when: formatDateTime(session.startAt, i18n.resolvedLanguage ?? 'ru') })}</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField label={t('session.date')} error={errors.date}>
             <input type="date" min={todayIso()} className="input" {...register('date', { required: 'validation.required' })} />

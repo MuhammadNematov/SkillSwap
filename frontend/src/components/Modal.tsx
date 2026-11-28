@@ -30,8 +30,8 @@ export default function Modal({ title, onClose, children }: Props) {
       <div className="absolute inset-0 bg-slate-900/30" onClick={onClose} />
       <div className="card relative max-h-[90vh] w-full max-w-lg overflow-y-auto bg-surface p-6">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-xl font-bold text-slate-900">{title}</h2>
-          <button className="rounded-lg p-1.5 text-slate-500 hover:bg-brand-50" aria-label={t('shell.close')} onClick={onClose}>
+          <h2 className="text-xl font-bold text-ink">{title}</h2>
+          <button className="rounded-lg p-1.5 text-ink-soft hover:bg-brand-50" aria-label={t('shell.close')} onClick={onClose}>
             <Icon name="x" />
           </button>
         </div>

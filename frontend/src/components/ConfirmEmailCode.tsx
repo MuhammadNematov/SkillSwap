@@ -62,7 +62,7 @@ export default function ConfirmEmailCode({ email, onConfirmed }: Props) {
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       <div>
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('confirmEmail.code')}</span>
+        <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('confirmEmail.code')}</span>
         <CodeInput key={attempt} value={digits} onChange={setCode} onComplete={(v) => void submit(v)} autoFocus disabled={busy} invalid={!!error} ariaLabel={t('confirmEmail.code')} />
         <span className="mt-1.5 block text-xs text-ink-soft">{t('confirmEmail.codeHint')}</span>
       </div>

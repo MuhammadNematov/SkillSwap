@@ -42,8 +42,8 @@ export default function TwoFactorSetup({ twoFactorToken, onDone, onCancel }: Pro
     const text = result.recoveryCodes.join('\n')
     return (
       <div className="space-y-4">
-        <p className="text-sm text-slate-600">{t('twoFactor.recoveryInfo')}</p>
-        <ul className="grid grid-cols-2 gap-2 rounded-xl bg-brand-50 p-4 font-mono text-sm text-slate-800">
+        <p className="text-sm text-ink-soft">{t('twoFactor.recoveryInfo')}</p>
+        <ul className="grid grid-cols-2 gap-2 rounded-xl bg-brand-50 p-4 font-mono text-sm text-ink">
           {result.recoveryCodes.map((c) => (
             <li key={c}>{c}</li>
           ))}
@@ -51,7 +51,7 @@ export default function TwoFactorSetup({ twoFactorToken, onDone, onCancel }: Pro
         <button type="button" className="btn-secondary w-full" onClick={() => copy(text)}>
           {copied ? t('twoFactor.copied') : t('twoFactor.copyCodes')}
         </button>
-        <label className="flex items-start gap-2 text-sm text-slate-700">
+        <label className="flex items-start gap-2 text-sm text-ink-soft">
           <input type="checkbox" className="mt-0.5" checked={saved} onChange={(e) => setSaved(e.target.checked)} />
           {t('twoFactor.savedCodes')}
         </label>
@@ -78,10 +78,10 @@ export default function TwoFactorSetup({ twoFactorToken, onDone, onCancel }: Pro
         verify.mutate({ code: code.trim(), twoFactorToken })
       }}
     >
-      <p className="text-sm text-slate-600">{t('twoFactor.setupInfo')}</p>
+      <p className="text-sm text-ink-soft">{t('twoFactor.setupInfo')}</p>
       <div className="rounded-xl bg-brand-50 p-4">
-        <div className="text-xs text-slate-400">{t('twoFactor.key')}</div>
-        <div className="mt-1 break-all font-mono text-base font-semibold text-slate-900">{key}</div>
+        <div className="text-xs text-ink-soft">{t('twoFactor.key')}</div>
+        <div className="mt-1 break-all font-mono text-base font-semibold text-ink">{key}</div>
         <div className="mt-2 flex gap-4 text-sm">
           <button type="button" className="font-medium text-brand-600 hover:underline" onClick={() => copy(setup.data.sharedKey)}>
             {copied ? t('twoFactor.copied') : t('twoFactor.copyKey')}

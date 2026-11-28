@@ -19,14 +19,14 @@ const EXCHANGE_TONE: Record<ExchangeStatus, string> = {
   Active: 'bg-emerald-100/80 text-emerald-700',
   Frozen: 'bg-sky-100/80 text-sky-700',
   Completed: 'bg-brand-100/80 text-brand-700',
-  Aborted: 'bg-slate-100/80 text-slate-600',
+  Aborted: 'bg-slate-100/80 text-ink-soft',
 }
 const REQUEST_TONE: Record<RequestStatus, string> = {
   Pending: 'bg-amber-100/80 text-amber-700',
   Accepted: 'bg-emerald-100/80 text-emerald-700',
   Declined: 'bg-red-100/80 text-red-700',
-  Withdrawn: 'bg-slate-100/80 text-slate-600',
-  Expired: 'bg-slate-100/80 text-slate-600',
+  Withdrawn: 'bg-slate-100/80 text-ink-soft',
+  Expired: 'bg-slate-100/80 text-ink-soft',
 }
 
 const DAY = 86_400_000
@@ -70,10 +70,10 @@ export default function Exchanges() {
         <div className="flex items-start gap-3">
           <Avatar name={r.partner.name} src={r.partner.avatarUrl} className="h-12 w-12" />
           <div className="min-w-0 flex-1">
-            <Link to={`/app/users/${r.partner.id}`} className="font-bold text-slate-900 hover:text-brand-700">
+            <Link to={`/app/users/${r.partner.id}`} className="font-bold text-ink hover:text-brand-700">
               {r.partner.name}
             </Link>
-            <div className="text-xs text-slate-400">
+            <div className="text-xs text-ink-soft">
               {t('exchanges.expiresOn', { date: formatDateTime(r.expiresAt, lang) })} · {t(`request.days${r.durationDays}`)}
             </div>
           </div>
@@ -82,7 +82,7 @@ export default function Exchanges() {
           </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate-600">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-ink-soft">
           <span className="flex items-center gap-1.5">
             {t('exchanges.iTeach')}: {r.mySkill ? <SkillChip name={r.mySkill} /> : <em>{t('exchanges.inMessage')}</em>}
           </span>
@@ -100,7 +100,7 @@ export default function Exchanges() {
           </span>
         </div>
 
-        <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-sm text-slate-700">{r.message}</p>
+        <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-sm text-ink-soft">{r.message}</p>
 
         {pending && (
           <div className="mt-4 flex gap-2">
@@ -130,7 +130,7 @@ export default function Exchanges() {
       const list = exchanges.data ?? []
       if (list.length === 0) {
         return (
-          <div className="card text-sm text-slate-500">
+          <div className="card text-sm text-ink-soft">
             {t('exchanges.empty')}{' '}
             <Link to="/app/matches" className="font-medium text-brand-600 hover:underline">
               {t('exchanges.goToMatches')}
@@ -147,7 +147,7 @@ export default function Exchanges() {
                 <div className="flex items-center gap-3">
                   <Avatar name={e.partner.name} src={e.partner.avatarUrl} className="h-12 w-12" />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-bold text-slate-900">{e.partner.name}</div>
+                    <div className="truncate font-bold text-ink">{e.partner.name}</div>
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${EXCHANGE_TONE[e.status]}`}>
                       {t(`exchangeStatus.${e.status}`)}
                     </span>
@@ -158,7 +158,7 @@ export default function Exchanges() {
                     </div>
                   </div>
                 </div>
-                <div className="mt-3 space-y-1 text-sm text-slate-600">
+                <div className="mt-3 space-y-1 text-sm text-ink-soft">
                   <div>
                     {t('exchanges.iTeach')}: <b>{e.mySkill}</b>
                   </div>
@@ -167,7 +167,7 @@ export default function Exchanges() {
                   </div>
                 </div>
                 {e.status === 'Active' && (
-                  <div className="mt-3 text-xs text-slate-400">{t('exchanges.daysLeft', { count: daysLeft })}</div>
+                  <div className="mt-3 text-xs text-ink-soft">{t('exchanges.daysLeft', { count: daysLeft })}</div>
                 )}
               </Link>
             )
@@ -180,14 +180,14 @@ export default function Exchanges() {
     if (query.isLoading) return <Spinner />
     const list = query.data ?? []
     if (list.length === 0) {
-      return <div className="card text-sm text-slate-500">{t(tab === 'incoming' ? 'exchanges.emptyIncoming' : 'exchanges.emptyOutgoing')}</div>
+      return <div className="card text-sm text-ink-soft">{t(tab === 'incoming' ? 'exchanges.emptyIncoming' : 'exchanges.emptyOutgoing')}</div>
     }
     return <div className="grid gap-4 lg:grid-cols-2">{list.map(renderRequest)}</div>
   }
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('exchanges.title')}</h1>
+      <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t('exchanges.title')}</h1>
 
       <div className="flex flex-wrap gap-2">
         {tabs.map((tb) => (
@@ -197,7 +197,7 @@ export default function Exchanges() {
             className={`flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition ${
               tab === tb.key
                 ? 'border-brand-600 bg-brand-600 text-white'
-                : 'border-ink-line bg-brand-50 text-slate-600 hover:bg-surface'
+                : 'border-ink-line bg-brand-50 text-ink-soft hover:bg-surface'
             }`}
           >
             {tb.label}

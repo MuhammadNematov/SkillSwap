@@ -73,11 +73,11 @@ function ReasonModal({
   return (
     <Modal title={title} onClose={onClose}>
       <form className="space-y-3" onSubmit={submit}>
-        <div className="text-sm text-slate-600">{intro}</div>
+        <div className="text-sm text-ink-soft">{intro}</div>
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-700">{t('adminUsers.reason')}</span>
+          <span className="mb-1 block text-sm font-medium text-ink-soft">{t('adminUsers.reason')}</span>
           <textarea className="input min-h-[80px]" maxLength={500} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} />
-          <span className="text-xs text-slate-400">{t('adminUsers.reasonHint')}</span>
+          <span className="text-xs text-ink-soft">{t('adminUsers.reasonHint')}</span>
         </label>
         {error && <p className={errorBox}>{error}</p>}
         <div className="flex justify-end gap-3">
@@ -126,7 +126,7 @@ function UserDetail({ id, onBack }: { id: string; onBack: () => void }) {
 
   const d = card.data
   const u = d.user
-  const title = (text: string) => <h3 className="mb-2 font-bold text-slate-900">{text}</h3>
+  const title = (text: string) => <h3 className="mb-2 font-bold text-ink">{text}</h3>
 
   return (
     <section className="card space-y-5">
@@ -134,11 +134,11 @@ function UserDetail({ id, onBack }: { id: string; onBack: () => void }) {
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-bold text-slate-900">{u.name}</h2>
+            <h2 className="text-lg font-bold text-ink">{u.name}</h2>
             <StatusBadge status={u.status} />
           </div>
-          <div className="break-all text-sm text-slate-500">{u.email ?? '—'}</div>
-          <div className="mt-1 text-xs text-slate-400">
+          <div className="break-all text-sm text-ink-soft">{u.email ?? '—'}</div>
+          <div className="mt-1 text-xs text-ink-soft">
             {t('adminUsers.language')}: {d.uiLanguage} · {t('adminUsers.timeZone')}: {d.timeZone} · {t(d.emailConfirmed ? 'adminUsers.emailConfirmed' : 'adminUsers.emailNotConfirmed')} ·{' '}
             {t('adminUsers.activeExchanges', { count: d.activeExchanges })}
           </div>
@@ -158,14 +158,14 @@ function UserDetail({ id, onBack }: { id: string; onBack: () => void }) {
       <div>
         {title(t('adminUsers.warnings'))}
         {d.warnings.length === 0 ? (
-          <p className="text-sm text-slate-500">{t('adminUsers.noWarnings')}</p>
+          <p className="text-sm text-ink-soft">{t('adminUsers.noWarnings')}</p>
         ) : (
           <ul className="space-y-2">
             {d.warnings.map((w) => (
               <li key={w.id} className="flex flex-wrap items-start gap-3 rounded-xl bg-brand-50 px-3 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <p className="whitespace-pre-wrap break-words text-sm text-slate-800">{w.reason}</p>
-                  <div className="mt-0.5 text-xs text-slate-400">
+                  <p className="whitespace-pre-wrap break-words text-sm text-ink">{w.reason}</p>
+                  <div className="mt-0.5 text-xs text-ink-soft">
                     {dt(w.issuedAt)} ·{' '}
                     {w.revokedAt ? t('adminUsers.warningRevoked', { date: dt(w.revokedAt) }) : w.isActive ? t('adminUsers.warningActive', { date: dt(w.expiresAt) }) : t('adminUsers.warningExpired')}{' '}
                     ·{' '}
@@ -188,7 +188,7 @@ function UserDetail({ id, onBack }: { id: string; onBack: () => void }) {
       <div>
         {title(t('adminUsers.cases'))}
         {d.cases.length === 0 ? (
-          <p className="text-sm text-slate-500">{t('adminUsers.noCases')}</p>
+          <p className="text-sm text-ink-soft">{t('adminUsers.noCases')}</p>
         ) : (
           <ul className="space-y-1.5">
             {d.cases.map((c) => (
@@ -196,8 +196,8 @@ function UserDetail({ id, onBack }: { id: string; onBack: () => void }) {
                 <Link className="font-medium text-brand-600 hover:underline" to={`/admin/cases/${c.id}`}>
                   {t(`cases.type.${c.type}`, { defaultValue: c.type })}
                 </Link>
-                <span className="text-slate-600">{t(`adminUsers.caseRole_${c.role}`)}</span>
-                <span className="text-slate-400">
+                <span className="text-ink-soft">{t(`adminUsers.caseRole_${c.role}`)}</span>
+                <span className="text-ink-soft">
                   {t(`cases.status.${c.status}`, { defaultValue: c.status })} · {dt(c.createdAt)}
                 </span>
               </li>
@@ -209,16 +209,16 @@ function UserDetail({ id, onBack }: { id: string; onBack: () => void }) {
       <div>
         {title(t('adminUsers.bans'))}
         {d.banRequests.length === 0 ? (
-          <p className="text-sm text-slate-500">{t('adminUsers.noBans')}</p>
+          <p className="text-sm text-ink-soft">{t('adminUsers.noBans')}</p>
         ) : (
           <ul className="space-y-1.5">
             {d.banRequests.map((b) => (
               <li key={b.id} className="rounded-xl bg-brand-50 px-3 py-2 text-sm">
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-ink-soft">
                   {t(`admin.bans.status.${b.status}`)} · {dt(b.createdAt)}
                   {!b.requestedById && ` · ${t('admin.bans.system')}`}
                 </div>
-                <p className="mt-0.5 whitespace-pre-wrap break-words text-slate-800">{b.reason}</p>
+                <p className="mt-0.5 whitespace-pre-wrap break-words text-ink">{b.reason}</p>
               </li>
             ))}
           </ul>
@@ -228,18 +228,18 @@ function UserDetail({ id, onBack }: { id: string; onBack: () => void }) {
       <div>
         {title(t('adminUsers.history'))}
         {d.blockHistory.length === 0 ? (
-          <p className="text-sm text-slate-500">{t('adminUsers.noHistory')}</p>
+          <p className="text-sm text-ink-soft">{t('adminUsers.noHistory')}</p>
         ) : (
           <ul className="space-y-1.5">
             {d.blockHistory.map((e, i) => (
               <li key={i} className="rounded-xl bg-brand-50 px-3 py-2 text-sm">
-                <span className="font-medium text-slate-800">{t(`adminUsers.event_${e.action}`)}</span>
-                <span className="text-slate-400">
+                <span className="font-medium text-ink">{t(`adminUsers.event_${e.action}`)}</span>
+                <span className="text-ink-soft">
                   {' '}
                   · {dt(e.at)}
                   {e.source && ` · ${t(`adminUsers.source_${e.source}`)}`}
                 </span>
-                {e.reason && <p className="mt-0.5 whitespace-pre-wrap break-words text-slate-600">{e.reason}</p>}
+                {e.reason && <p className="mt-0.5 whitespace-pre-wrap break-words text-ink-soft">{e.reason}</p>}
               </li>
             ))}
           </ul>
@@ -287,18 +287,18 @@ function UserRow({ u, onOpen }: { u: AdminUserListItem; onOpen: () => void }) {
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-semibold text-slate-900">{u.name}</span>
+            <span className="text-sm font-semibold text-ink">{u.name}</span>
             <StatusBadge status={u.status} />
-            <span className="text-xs text-slate-400">{t(`adminUsers.age_${u.ageGroup}`)}</span>
+            <span className="text-xs text-ink-soft">{t(`adminUsers.age_${u.ageGroup}`)}</span>
           </div>
-          <div className="break-all text-xs text-slate-400">{u.email ?? '—'}</div>
+          <div className="break-all text-xs text-ink-soft">{u.email ?? '—'}</div>
         </div>
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-ink-soft">
           {u.ratingCount > 0 ? t('adminUsers.rating', { avg: u.ratingAvg.toFixed(1), count: u.ratingCount }) : t('adminUsers.noRating')}
           {u.activeWarnings > 0 && <span className="ml-3 font-medium text-amber-700">{t('adminUsers.warningsCount', { count: u.activeWarnings })}</span>}
           {u.openCases > 0 && <span className="ml-3 font-medium text-red-700">{t('adminUsers.openCases', { count: u.openCases })}</span>}
         </div>
-        <div className="w-full text-xs text-slate-400 sm:w-auto">
+        <div className="w-full text-xs text-ink-soft sm:w-auto">
           {u.lastActiveAt ? t('adminUsers.lastActive', { date: new Date(u.lastActiveAt).toLocaleDateString(lang) }) : t('adminUsers.neverActive')}
         </div>
         </div>
@@ -395,7 +395,7 @@ export default function UsersTab() {
         </ul>
       )}
 
-      <div className="flex items-center justify-between text-sm text-slate-500">
+      <div className="flex items-center justify-between text-sm text-ink-soft">
         <span>{t('admin.total', { count: total })}</span>
         <div className="flex gap-2">
           <button className="btn-secondary px-3 py-1.5" disabled={page <= 1} onClick={() => setPage(page - 1)}>

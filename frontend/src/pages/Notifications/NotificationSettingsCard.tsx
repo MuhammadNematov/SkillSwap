@@ -58,14 +58,14 @@ export default function NotificationSettingsCard() {
     <section className="card space-y-3" data-testid="notification-settings">
       <h2>
         <button type="button" className="flex w-full items-center justify-between gap-3 text-left" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          <span className="text-lg font-bold text-slate-900">{t('telegram.settingsTitle')}</span>
+          <span className="text-lg font-bold text-ink">{t('telegram.settingsTitle')}</span>
           <Icon name="chevronDown" className={`h-5 w-5 shrink-0 text-brand-600 transition ${open ? 'rotate-180' : ''}`} />
         </button>
       </h2>
       {open && (
         <>
         {telegramEnabled && !telegramConnected && (
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-ink-soft">
             {t('telegram.connectHint')}{' '}
             <Link to="/app/settings" className="font-semibold text-brand-600 hover:underline">
               {t('telegram.toSettings')}
@@ -76,7 +76,7 @@ export default function NotificationSettingsCard() {
       {save.error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{errorMessage(t, save.error)}</p>}
 
       <div role="table" aria-label={t('telegram.settingsTitle')}>
-        <div role="row" className={`grid ${columns} items-end gap-2 border-b border-ink-line pb-2 text-xs font-semibold uppercase tracking-wide text-slate-400`}>
+        <div role="row" className={`grid ${columns} items-end gap-2 border-b border-ink-line pb-2 text-[13px] font-semibold text-ink-soft`}>
           <span role="columnheader">{t('telegram.kind')}</span>
           <span role="columnheader" className="text-center">{t('telegram.email')}</span>
           {telegramEnabled && (
@@ -87,10 +87,10 @@ export default function NotificationSettingsCard() {
           const name = t(`telegram.category.${i.category}`)
           return (
             <div role="row" key={i.category} className={`grid ${columns} items-center gap-2 border-b border-ink-line py-3 last:border-0`}>
-              <span role="cell" className="text-sm text-slate-800">{name}</span>
+              <span role="cell" className="text-sm text-ink">{name}</span>
               <span role="cell" className="flex justify-center">
                 {i.email === null ? (
-                  <span className="text-slate-400" title={t('telegram.noEmail')} aria-label={t('telegram.noEmail')}>—</span>
+                  <span className="text-ink-soft" title={t('telegram.noEmail')} aria-label={t('telegram.noEmail')}>—</span>
                 ) : (
                   <Toggle checked={i.email} label={`${name}: ${t('telegram.email')}`} onChange={(email) => save.mutate({ category: i.category, email })} />
                 )}

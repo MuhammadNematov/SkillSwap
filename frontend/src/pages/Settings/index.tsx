@@ -25,7 +25,7 @@ export default function Settings() {
   const { t } = useTranslation()
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('settings.title')}</h1>
+      <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t('settings.title')}</h1>
       <ProfileSection />
       <TelegramSection />
       <TwoFactorSection />
@@ -107,7 +107,7 @@ function ProfileSection() {
 
   return (
     <section className="card space-y-4">
-      <h2 className="font-bold text-slate-900">{t('settings.profile')}</h2>
+      <h2 className="font-bold text-ink">{t('settings.profile')}</h2>
       <div className="flex flex-wrap items-center gap-4">
         <Avatar name={name || user?.name || '?'} src={me.data?.avatarUrl} className="h-20 w-20 text-2xl" />
         <div className="space-y-1.5">
@@ -129,7 +129,7 @@ function ProfileSection() {
           <button type="button" className="btn-secondary px-4 py-2" onClick={() => setEditingAvatar(true)}>
             {t('settings.avatarEdit')}
           </button>
-          <p className="text-xs text-slate-400">{t('settings.avatarHint')}</p>
+          <p className="text-xs text-ink-soft">{t('settings.avatarHint')}</p>
           {(avatarError || upload.isError || pickPreset.isError || remove.isError) && !editingAvatar && (
             <p className="text-xs text-red-600">{avatarError ?? errorMessage(t, upload.error ?? pickPreset.error ?? remove.error)}</p>
           )}
@@ -142,7 +142,7 @@ function ProfileSection() {
               {upload.isPending ? t('common.loading') : t('settings.avatarFromGallery')}
             </button>
             <div>
-              <div className="mb-2 text-sm font-medium text-slate-700">{t('settings.avatarPresets')}</div>
+              <div className="mb-2 text-sm font-medium text-ink-soft">{t('settings.avatarPresets')}</div>
               <div className="flex gap-4">
                 {AVATAR_PRESETS.map((p) => (
                   <button
@@ -153,7 +153,7 @@ function ProfileSection() {
                       setAvatarError(null)
                       pickPreset.mutate(p.url)
                     }}
-                    className="flex flex-col items-center gap-1.5 text-xs text-slate-500 disabled:opacity-50"
+                    className="flex flex-col items-center gap-1.5 text-xs text-ink-soft disabled:opacity-50"
                   >
                     <img src={p.url} alt="" className="h-20 w-20 rounded-full object-cover ring-2 ring-transparent transition hover:ring-brand-400" draggable={false} />
                     {t(`settings.avatarPreset.${p.key}`)}
@@ -166,7 +166,7 @@ function ProfileSection() {
                 {t('settings.avatarRemove')}
               </button>
             )}
-            <p className="text-xs text-slate-400">{t('settings.avatarHint')}</p>
+            <p className="text-xs text-ink-soft">{t('settings.avatarHint')}</p>
             {(avatarError || upload.isError || pickPreset.isError || remove.isError) && (
               <p className="text-xs text-red-600">{avatarError ?? errorMessage(t, upload.error ?? pickPreset.error ?? remove.error)}</p>
             )}
@@ -174,19 +174,19 @@ function ProfileSection() {
         </Modal>
       )}
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('registerPage.name')}</span>
+        <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('registerPage.name')}</span>
         <input className="input" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} />
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('settings.bio')}</span>
+        <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('settings.bio')}</span>
         <textarea className="input resize-none" rows={3} maxLength={1000} value={bio} onChange={(e) => setBio(e.target.value)} />
       </label>
       <div>
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('onboarding.languages')}</span>
+        <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('onboarding.languages')}</span>
         <LanguagePicker options={langs.data ?? []} value={languages} onChange={setLanguages} />
       </div>
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('onboarding.timeZone')}</span>
+        <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('onboarding.timeZone')}</span>
         <input className="input" list="settings-tz" value={timeZone} onChange={(e) => setTimeZone(e.target.value)} />
         <datalist id="settings-tz">
           {zones.map((z) => (
@@ -194,11 +194,11 @@ function ProfileSection() {
           ))}
         </datalist>
       </label>
-      <label className="flex items-start gap-2 text-sm text-slate-700">
+      <label className="flex items-start gap-2 text-sm text-ink-soft">
         <input type="checkbox" className="mt-0.5" checked={searchable} onChange={(e) => setSearchable(e.target.checked)} />
         <span>
           {t('settings.searchable')}
-          <span className="block text-xs text-slate-400">{t('settings.searchableHint')}</span>
+          <span className="block text-xs text-ink-soft">{t('settings.searchableHint')}</span>
         </span>
       </label>
       {(formError || save.isError) && <p className={errorBox}>{formError ?? errorMessage(t, save.error)}</p>}
@@ -222,12 +222,12 @@ function TwoFactorSection() {
   return (
     <section className="card space-y-3">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-bold text-slate-900">{t('settings.twoFactor')}</h2>
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${enabled ? 'bg-emerald-100/80 text-emerald-700' : 'bg-slate-100/80 text-slate-600'}`}>
+        <h2 className="font-bold text-ink">{t('settings.twoFactor')}</h2>
+        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${enabled ? 'bg-emerald-100/80 text-emerald-700' : 'bg-slate-100/80 text-ink-soft'}`}>
           {enabled ? t('settings.on') : t('settings.off')}
         </span>
       </div>
-      <p className="text-sm text-slate-500">{t('settings.twoFactorHint')}</p>
+      <p className="text-sm text-ink-soft">{t('settings.twoFactorHint')}</p>
 
       {enabling ? (
         <TwoFactorSetup
@@ -309,18 +309,18 @@ function BlocksSection() {
 
   return (
     <section className="card space-y-3">
-      <h2 className="font-bold text-slate-900">{t('block.listTitle')}</h2>
-      <p className="text-sm text-slate-500">{t('block.listHint')}</p>
+      <h2 className="font-bold text-ink">{t('block.listTitle')}</h2>
+      <p className="text-sm text-ink-soft">{t('block.listHint')}</p>
       {unblock.isError && <p className={errorBox}>{errorMessage(t, unblock.error)}</p>}
       {isLoading ? (
         <Spinner />
       ) : data.length === 0 ? (
-        <p className="text-sm text-slate-500">{t('block.empty')}</p>
+        <p className="text-sm text-ink-soft">{t('block.empty')}</p>
       ) : (
         <ul className="space-y-2">
           {data.map((b) => (
             <li key={b.userId} className="flex items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5">
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">{b.name}</span>
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{b.name}</span>
               <button className="text-sm font-medium text-brand-600 hover:underline" disabled={unblock.isPending} onClick={() => unblock.mutate(b.userId)}>
                 {t('block.unblock')}
               </button>
@@ -368,12 +368,12 @@ function AccountSection() {
 
   return (
     <section className="card space-y-4">
-      <h2 className="font-bold text-slate-900">{t('settings.account.title')}</h2>
+      <h2 className="font-bold text-ink">{t('settings.account.title')}</h2>
 
       <div className="space-y-2">
-        <div className="text-sm font-medium text-slate-700">{t('settings.account.exportTitle')}</div>
-        <p className="text-xs text-slate-400">{t('settings.account.exportHint')}</p>
-        {ex && <p className="text-sm text-slate-600">{t(`settings.account.status.${ex.status}`, { date: ex.expiresAt ? formatDateTime(ex.expiresAt, lang) : '' })}</p>}
+        <div className="text-sm font-medium text-ink-soft">{t('settings.account.exportTitle')}</div>
+        <p className="text-xs text-ink-soft">{t('settings.account.exportHint')}</p>
+        {ex && <p className="text-sm text-ink-soft">{t(`settings.account.status.${ex.status}`, { date: ex.expiresAt ? formatDateTime(ex.expiresAt, lang) : '' })}</p>}
         {request.isError && <p className={errorBox}>{errorMessage(t, request.error)}</p>}
         <button className="btn-secondary" disabled={request.isPending || busy} onClick={() => request.mutate()}>
           {request.isPending || busy ? t('common.loading') : t('settings.account.exportButton')}
@@ -382,7 +382,7 @@ function AccountSection() {
 
       <div className="space-y-2 border-t border-ink-line pt-4">
         <div className="text-sm font-medium text-red-700">{t('settings.account.deleteTitle')}</div>
-        <p className="text-xs text-slate-400">{t('settings.account.deleteHint')}</p>
+        <p className="text-xs text-ink-soft">{t('settings.account.deleteHint')}</p>
         <button className="rounded-xl border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50" onClick={() => setDeleting(true)}>
           {t('settings.account.deleteButton')}
         </button>
@@ -391,18 +391,18 @@ function AccountSection() {
       {deleting && (
         <Modal title={t('settings.account.deleteTitle')} onClose={() => setDeleting(false)}>
           <div className="space-y-4">
-            <p className="text-sm text-slate-700">{t('settings.account.deleteConfirm')}</p>
+            <p className="text-sm text-ink-soft">{t('settings.account.deleteConfirm')}</p>
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium text-slate-700">{t('settings.account.password')}</span>
+              <span className="mb-1.5 block text-sm font-medium text-ink-soft">{t('settings.account.password')}</span>
               <input type="password" className="input" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
             </label>
             {user?.twoFactorEnabled && (
               <div className="space-y-2">
                 <label className="block">
-                  <span className="mb-1.5 block text-sm font-medium text-slate-700">{recovery ? t('settings.account.recoveryCode') : t('settings.account.code')}</span>
+                  <span className="mb-1.5 block text-sm font-medium text-ink-soft">{recovery ? t('settings.account.recoveryCode') : t('settings.account.code')}</span>
                   <input className="input" inputMode={recovery ? 'text' : 'numeric'} value={code} onChange={(e) => setCode(e.target.value)} />
                 </label>
-                <label className="flex items-center gap-2 text-xs text-slate-500">
+                <label className="flex items-center gap-2 text-xs text-ink-soft">
                   <input type="checkbox" checked={recovery} onChange={(e) => setRecovery(e.target.checked)} />
                   {t('settings.account.useRecovery')}
                 </label>

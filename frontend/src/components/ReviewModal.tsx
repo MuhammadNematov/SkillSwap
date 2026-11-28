@@ -51,7 +51,7 @@ export default function ReviewModal({
       <div className="space-y-4">
         {CRITERIA.map((c) => (
           <div key={c} className="flex items-center justify-between gap-3">
-            <span className="text-sm font-medium text-slate-700">{t(`reviews.criteria.${c}`)}</span>
+            <span className="text-sm font-medium text-ink-soft">{t(`reviews.criteria.${c}`)}</span>
             <StarRating value={scores[c]} label={t(`reviews.criteria.${c}`)} onChange={(v) => setScores((s) => ({ ...s, [c]: v }))} />
           </div>
         ))}
@@ -64,9 +64,9 @@ export default function ReviewModal({
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
-          <div className="mt-1 text-right text-xs text-slate-400">{text.trim().length}/1000</div>
+          <div className="mt-1 text-right text-xs text-ink-soft">{text.trim().length}/1000</div>
         </div>
-        <p className="text-xs text-slate-500">{oneSided ? t('reviews.oneSidedHint') : existing ? t('reviews.editHint') : t('reviews.blindHint')}</p>
+        <p className="text-xs text-ink-soft">{oneSided ? t('reviews.oneSidedHint') : existing ? t('reviews.editHint') : t('reviews.blindHint')}</p>
         {(formError || send.isError) && (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{formError ?? errorMessage(t, send.error)}</p>
         )}

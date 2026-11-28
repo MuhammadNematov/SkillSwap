@@ -99,22 +99,22 @@ export default function Onboarding() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{t('onboarding.title')}</h1>
-        <p className="mt-1 text-sm text-slate-500">{t('onboarding.subtitle')}</p>
+        <h1 className="text-2xl font-bold text-ink sm:text-3xl">{t('onboarding.title')}</h1>
+        <p className="mt-1 text-sm text-ink-soft">{t('onboarding.subtitle')}</p>
       </div>
 
       <section className="card space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-bold text-slate-900">{t('onboarding.teach')}</h2>
+          <h2 className="font-bold text-ink">{t('onboarding.teach')}</h2>
           <button className="btn-secondary px-3 py-1.5" onClick={() => setPicking('teach')}>
             + {t('onboarding.add')}
           </button>
         </div>
-        {teach.length === 0 && <p className="text-sm text-slate-500">{t('onboarding.teachEmpty')}</p>}
+        {teach.length === 0 && <p className="text-sm text-ink-soft">{t('onboarding.teachEmpty')}</p>}
         {teach.map((e) => (
           <div key={e.skillId} className="space-y-2 rounded-xl bg-brand-50 p-3">
             <div className="flex items-center gap-3">
-              <span className="min-w-0 flex-1 truncate font-semibold text-slate-900">
+              <span className="min-w-0 flex-1 truncate font-semibold text-ink">
                 {nameOf(e)}
                 {e.isActive === false && <span className="ml-2 rounded-full bg-amber-100/80 px-2 py-0.5 text-xs font-medium text-amber-700">{t('onboarding.disabledSkill')}</span>}
               </span>
@@ -125,7 +125,7 @@ export default function Onboarding() {
                 ariaLabel={t('onboarding.level')}
                 onChange={(v) => setTeach((l) => l.map((x) => (x.skillId === e.skillId ? { ...x, level: v as SkillLevel } : x)))}
               />
-              <button className="rounded-lg p-1.5 text-slate-400 hover:bg-surface hover:text-red-600" aria-label={t('onboarding.remove')} onClick={() => remove('teach', e.skillId)}>
+              <button className="rounded-lg p-1.5 text-ink-soft hover:bg-surface hover:text-red-600" aria-label={t('onboarding.remove')} onClick={() => remove('teach', e.skillId)}>
                 <Icon name="x" className="h-4 w-4" />
               </button>
             </div>
@@ -143,15 +143,15 @@ export default function Onboarding() {
 
       <section className="card space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-bold text-slate-900">{t('onboarding.learn')}</h2>
+          <h2 className="font-bold text-ink">{t('onboarding.learn')}</h2>
           <button className="btn-secondary px-3 py-1.5" onClick={() => setPicking('learn')}>
             + {t('onboarding.add')}
           </button>
         </div>
-        {learn.length === 0 && <p className="text-sm text-slate-500">{t('onboarding.learnEmpty')}</p>}
+        {learn.length === 0 && <p className="text-sm text-ink-soft">{t('onboarding.learnEmpty')}</p>}
         {learn.map((e) => (
           <div key={e.skillId} className="flex items-center gap-3 rounded-xl bg-brand-50 p-3">
-            <span className="min-w-0 flex-1 truncate font-semibold text-slate-900">
+            <span className="min-w-0 flex-1 truncate font-semibold text-ink">
                 {nameOf(e)}
                 {e.isActive === false && <span className="ml-2 rounded-full bg-amber-100/80 px-2 py-0.5 text-xs font-medium text-amber-700">{t('onboarding.disabledSkill')}</span>}
               </span>
@@ -162,7 +162,7 @@ export default function Onboarding() {
               ariaLabel={t('onboarding.currentLevel')}
               onChange={(v) => setLearn((l) => l.map((x) => (x.skillId === e.skillId ? { ...x, level: v as SkillLevel } : x)))}
             />
-            <button className="rounded-lg p-1.5 text-slate-400 hover:bg-surface hover:text-red-600" aria-label={t('onboarding.remove')} onClick={() => remove('learn', e.skillId)}>
+            <button className="rounded-lg p-1.5 text-ink-soft hover:bg-surface hover:text-red-600" aria-label={t('onboarding.remove')} onClick={() => remove('learn', e.skillId)}>
               <Icon name="x" className="h-4 w-4" />
             </button>
           </div>
@@ -170,12 +170,12 @@ export default function Onboarding() {
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-bold text-slate-900">{t('onboarding.languages')}</h2>
+        <h2 className="font-bold text-ink">{t('onboarding.languages')}</h2>
         <LanguagePicker options={langs.data ?? []} value={languages} onChange={setLanguages} />
       </section>
 
       <section className="card space-y-3">
-        <h2 className="font-bold text-slate-900">{t('onboarding.timeZone')}</h2>
+        <h2 className="font-bold text-ink">{t('onboarding.timeZone')}</h2>
         <input className="input" list="tz-list" value={timeZone} onChange={(e) => setTimeZone(e.target.value)} placeholder="Asia/Dushanbe" />
         <datalist id="tz-list">
           {zones.map((z) => (

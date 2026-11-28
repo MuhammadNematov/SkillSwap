@@ -19,7 +19,7 @@ export default function ReviewList({ userId }: { userId: string }) {
 
   if (q.isLoading) return <Spinner />
   const items = q.data?.pages.flatMap((p) => p.items) ?? []
-  if (items.length === 0) return <div className="card text-sm text-slate-500">{t('profile.noReviews')}</div>
+  if (items.length === 0) return <div className="card text-sm text-ink-soft">{t('profile.noReviews')}</div>
 
   return (
     <div className="space-y-3">
@@ -28,8 +28,8 @@ export default function ReviewList({ userId }: { userId: string }) {
           <div className="flex items-center gap-3">
             <Avatar name={r.authorDeleted ? '?' : r.authorName} src={r.authorDeleted ? null : r.authorAvatarUrl} className="h-10 w-10" />
             <div className="min-w-0 flex-1">
-              <div className="font-semibold text-slate-900">{r.authorDeleted ? t('profile.deletedUser') : r.authorName}</div>
-              <div className="text-xs text-slate-400">{formatDateTime(r.createdAt, lang)}</div>
+              <div className="font-semibold text-ink">{r.authorDeleted ? t('profile.deletedUser') : r.authorName}</div>
+              <div className="text-xs text-ink-soft">{formatDateTime(r.createdAt, lang)}</div>
             </div>
             {r.isFullExchange && (
               <span className="rounded-full bg-emerald-100/80 px-2.5 py-0.5 text-xs font-medium text-emerald-700">{t('profile.fullExchange')}</span>
@@ -39,7 +39,7 @@ export default function ReviewList({ userId }: { userId: string }) {
               {r.score.toFixed(1)}
             </span>
           </div>
-          <p className="mt-3 whitespace-pre-wrap break-words text-sm text-slate-700">{r.text}</p>
+          <p className="mt-3 whitespace-pre-wrap break-words text-sm text-ink-soft">{r.text}</p>
         </article>
       ))}
       {q.hasNextPage && (

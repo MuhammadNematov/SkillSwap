@@ -225,14 +225,14 @@ export default function Select({
           )}
           <ul id={listId} ref={listRef} role="listbox" aria-label={ariaLabel} className="min-h-0 flex-1 overflow-y-auto overscroll-contain sm:max-h-64">
             {items.length === 0 ? (
-              <li className="px-3 py-3 text-sm text-slate-500" role="presentation">
+              <li className="px-3 py-3 text-sm text-ink-soft" role="presentation">
                 {t('select.noResults')}
               </li>
             ) : (
               rows.map((row, i) => {
                 if (row.kind === 'divider') {
                   return (
-                    <li key={`d${i}`} role="presentation" className="mx-1 mt-1 border-t border-ink-line px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wide text-ink-faint">
+                    <li key={`d${i}`} role="presentation" className="mx-1 mt-1 border-t border-ink-line px-2 pb-1 pt-2 text-xs font-semibold text-ink-faint">
                       {row.label}
                     </li>
                   )
@@ -251,12 +251,12 @@ export default function Select({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => choose(index)}
                     className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition sm:min-h-0 ${
-                      index === active ? 'bg-brand-100 text-brand-800' : 'text-slate-700'
+                      index === active ? 'bg-brand-100 text-brand-800' : 'text-ink-soft'
                     } ${o.value === value ? 'font-semibold' : ''}`}
                   >
                     <span className="min-w-0 truncate">{o.label}</span>
                     <span className="flex shrink-0 items-center gap-2">
-                      {o.hint && <span className="text-xs font-normal uppercase text-slate-400">{o.hint}</span>}
+                      {o.hint && <span className="text-xs font-normal uppercase text-ink-soft">{o.hint}</span>}
                       {o.value === value && <Icon name="check" className="h-4 w-4 text-brand-600" />}
                     </span>
                   </li>
