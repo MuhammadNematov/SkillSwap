@@ -30,7 +30,7 @@ export default function StatCard({
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold text-ink-soft">{label}</p>
-        {query.isLoading ? <Skeleton className="mt-1 h-8 w-12" /> : <p className="text-3xl font-bold leading-tight text-ink">{query.isError ? '—' : n}</p>}
+        {query.isLoading ? <Skeleton className="mt-1 h-8 w-12" /> : <p className={`font-display text-[34px] font-extrabold leading-tight tracking-tight tabular-nums ${hot && urgent ? 'text-[rgb(var(--tag-red-fg))]' : 'text-ink'}`}>{query.isError ? '—' : n}</p>}
         <p className="mt-0.5 text-xs text-ink-soft">{hint}</p>
       </div>
       <Icon name="chevronRight" className="mt-3 h-5 w-5 shrink-0 text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-brand-600" />
