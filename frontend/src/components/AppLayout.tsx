@@ -26,14 +26,14 @@ function SideLink({ item }: { item: NavItem }) {
       end={item.end}
       className={({ isActive }) =>
         `flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${
-          isActive ? 'bg-brand-100 text-brand-600' : 'text-ink-soft hover:bg-brand-50 hover:text-ink'
+          isActive ? 'bg-ink/[0.06] text-ink shadow-[inset_3px_0_0_rgb(var(--brand-500))]' : 'text-ink-soft hover:bg-ink/[0.04] hover:text-ink'
         }`
       }
     >
       <Icon name={item.icon} />
       <span className="flex-1">{t(`nav.${item.key}`)}</span>
       {!!item.badge && (
-        <span className="grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-brand-100 px-1 text-[11px] font-bold text-brand-600">
+        <span className="grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-brand-600 px-1.5 text-[11px] font-bold text-white">
           {item.badge > 9 ? '9+' : item.badge}
         </span>
       )}
@@ -41,12 +41,7 @@ function SideLink({ item }: { item: NavItem }) {
   )
 }
 
-const greetingKey = () => {
-  const h = new Date().getHours()
-  return h < 5 ? 'evening' : h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'
-}
-
-// Оболочка личного кабинета по дизайну: белая боковая панель с разделами + верхняя панель. На телефоне меню выезжает.
+// Оболочка личного кабинета: боковое меню на фоне страницы, стеклянная верхняя панель. На телефоне меню выезжает.
 export default function AppLayout() {
   const { t } = useTranslation()
   const { user, logout } = useAuth()
@@ -87,14 +82,15 @@ export default function AppLayout() {
     navigate(q ? `/app/matches?q=${encodeURIComponent(q)}` : '/app/matches')
   }
 
-  const label = 'px-3 pb-1.5 pt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-faint'
+  // Группы меню разделены линией; названия групп только для экранных чтецов
+  const label = 'sr-only'
 
   return (
     <div className="min-h-screen lg:flex">
       {menuOpen && <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setMenuOpen(false)} />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-ink-line bg-surface transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-ink-line bg-brand-50 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           menuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -112,7 +108,8 @@ export default function AppLayout() {
           {menu.map((item) => (
             <SideLink key={item.to} item={item} />
           ))}
-          <p className={`${label} pt-5`}>{t('shell.sectionActivity')}</p>
+          <div className="!my-3 border-t border-ink-line" aria-hidden="true" />
+          <p className={label}>{t('shell.sectionActivity')}</p>
           {activity.map((item) => (
             <SideLink key={item.to} item={item} />
           ))}
@@ -125,7 +122,7 @@ export default function AppLayout() {
             <p className="truncate text-xs text-ink-soft">{user?.email}</p>
           </div>
           <button
-            className="grid h-9 w-9 place-items-center rounded-lg text-ink-soft hover:bg-brand-50"
+            className="grid h-9 w-9 place-items-center rounded-full text-ink-soft hover:bg-ink/[0.06] hover:text-ink"
             aria-label={t('common.logout')}
             title={t('common.logout')}
             onClick={logout}
@@ -136,19 +133,18 @@ export default function AppLayout() {
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-30 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-ink-line bg-brand-50 px-4 py-3.5 sm:px-8">
+        <header className="sticky top-0 z-30 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-ink-line bg-brand-50/90 px-4 py-3.5 backdrop-blur-xl sm:px-8">
           <button
-            className="rounded-lg p-2 text-ink-soft hover:bg-brand-100 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-ink-line bg-ink/[0.04] text-ink lg:hidden"
             aria-label={t('shell.menu')}
             onClick={() => setMenuOpen(true)}
           >
             <Icon name="menu" />
           </button>
+          <Link to="/app" className="lg:hidden" aria-label={t('common.appName')}>
+            <Logo className="h-8 w-8" withName={false} />
+          </Link>
 
-          <div className="hidden shrink-0 sm:block">
-            <p className="text-xs text-ink-soft">{t(`shell.greeting_${greetingKey()}`)}</p>
-            <p className="text-[15px] font-bold">{user?.name?.split(' ')[0]}</p>
-          </div>
 
           <form onSubmit={onSearch} className="relative min-w-[200px] max-w-[520px] flex-1">
             <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint">
@@ -159,7 +155,7 @@ export default function AppLayout() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('shell.searchPlaceholder')}
               aria-label={t('shell.searchPlaceholder')}
-              className="input h-11 rounded-2xl pl-11"
+              className="input h-11 rounded-full pl-11"
             />
           </form>
 
@@ -172,11 +168,11 @@ export default function AppLayout() {
             <Link
               to="/app/messages"
               aria-label={t('nav.messages')}
-              className="relative grid h-11 w-11 place-items-center rounded-xl border border-ink-line bg-surface text-ink hover:border-brand-300"
+              className="relative grid h-11 w-11 place-items-center rounded-full border border-ink-line bg-ink/[0.04] text-ink hover:border-ink-faint"
             >
               <Icon name="message" />
               {unreadMessages > 0 && (
-                <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-white bg-brand-600 px-1 text-[10px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-brand-50 bg-[#FF6B4A] px-1 text-[10px] font-bold text-[#0A0C18]">
                   {unreadMessages > 9 ? '9+' : unreadMessages}
                 </span>
               )}
@@ -184,11 +180,11 @@ export default function AppLayout() {
             <Link
               to="/app/notifications"
               aria-label={t('nav.notifications')}
-              className="relative grid h-11 w-11 place-items-center rounded-xl border border-ink-line bg-surface text-ink hover:border-brand-300"
+              className="relative grid h-11 w-11 place-items-center rounded-full border border-ink-line bg-ink/[0.04] text-ink hover:border-ink-faint"
             >
               <Icon name="bell" />
               {unread > 0 && (
-                <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-white bg-brand-600 px-1 text-[10px] font-bold text-white">
+                <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full border-2 border-brand-50 bg-[#FF6B4A] px-1 text-[10px] font-bold text-[#0A0C18]">
                   {unread > 9 ? '9+' : unread}
                 </span>
               )}

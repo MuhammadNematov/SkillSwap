@@ -375,7 +375,6 @@ async function checkHome(page: Page) {
           const hero = document.querySelector('[data-testid="home-hero"]')!
           const box = hero.getBoundingClientRect()
           if (box.top < header.getBoundingClientRect().bottom) out.push('блок заезжает на шапку')
-          if (hero.querySelector('img')) out.push('в блоке осталась картинка')
           for (const el of hero.querySelectorAll('*')) {
             const r = el.getBoundingClientRect()
             if (r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5 || r.left < box.left - 0.5 || r.right > box.right + 0.5) out.push(`<${el.tagName.toLowerCase()}> выходит за карточку`)
@@ -383,11 +382,13 @@ async function checkHome(page: Page) {
           for (const line of hero.querySelectorAll('h1 > span')) {
             if (line.getBoundingClientRect().height > parseFloat(getComputedStyle(line).lineHeight) * 1.5 || line.scrollWidth > line.clientWidth + 1) out.push(`строка заголовка переносится: «${line.textContent}»`)
           }
-          const [a, b] = [...hero.querySelectorAll('a')].map((el) => el.getBoundingClientRect())
+          const [a, b] = [...hero.querySelectorAll('a, button')].map((el) => el.getBoundingClientRect())
           const inner = box.width - parseFloat(getComputedStyle(hero).paddingLeft) * 2 - 2
           if (phone && (b.top < a.bottom || Math.abs(a.width - inner) > 1 || Math.abs(b.width - inner) > 1)) out.push(`кнопки не в столбик на всю ширину: ${Math.round(a.width)} и ${Math.round(b.width)} из ${Math.round(inner)}`)
           if (!phone && Math.abs(a.top - b.top) > 1) out.push('на широком экране кнопки не в ряд')
-          if (!/^rgb\(/.test(getComputedStyle(header).backgroundColor) || getComputedStyle(header).opacity !== '1') out.push(`шапка прозрачная: ${getComputedStyle(header).backgroundColor}`)
+          // Шапка стеклянная: фон может быть полупрозрачным, но не меньше 85% непрозрачности (содержимое под ней только угадывается)
+          const bgA = /rgba?\(([^)]+)\)/.exec(getComputedStyle(header).backgroundColor)?.[1].split(/[ ,/]+/).filter(Boolean)
+          if (!bgA || (bgA.length > 3 && Number(bgA[3]) < 0.85) || getComputedStyle(header).opacity !== '1') out.push(`шапка прозрачная: ${getComputedStyle(header).backgroundColor}`)
           if (document.documentElement.scrollWidth - window.innerWidth > 1) out.push('горизонтальная прокрутка')
           return out
         }, width < 640)

@@ -474,12 +474,9 @@
     "scheduleSession": "Schedule session"
   },
   "dashboard": {
-    "greeting": "Hi, {{name}}!",
     "activeExchanges": "Active exchanges",
     "upcomingLessons": "Upcoming lessons",
     "rating": "Rating",
-    "findPartnerTitle": "Find a new exchange partner!",
-    "find": "Find",
     "nextLesson": "Next lesson",
     "noLesson": "No lessons scheduled yet",
     "today": "Today at {{time}}",
@@ -488,10 +485,6 @@
     "recommended": "Recommended partners",
     "all": "All",
     "profile": "Profile",
-    "heroEyebrow": "{{name}}, new people to swap with are waiting",
-    "heroTitle1": "Learn together.",
-    "heroTitle2": "Grow together.",
-    "heroText": "Find people who know what you want to learn and teach them something you know.",
     "heroMatches": "See my matches",
     "heroSchedule": "Schedule a session",
     "actionsTitle": "Needs your attention",
@@ -503,7 +496,14 @@
       "FinishExchange": "Your partner finished the exchange — confirm",
       "AnswerExtension": "Your partner agreed to extend the exchange",
       "WriteReview": "Write a review for the closed exchange"
-    }
+    },
+    "summary": "Upcoming lessons: {{lessons}}. Unread messages: {{messages}}.",
+    "inMinutes": "in {{count}} min",
+    "inHours": "in {{count}} h",
+    "lessonNow": "in progress",
+    "unread": "Unread messages",
+    "actionsEmpty": "Nothing to do right now. Check your matches: there may be new partners.",
+    "noLessonText": "Find a partner in your matches or propose a lesson time in your exchange."
   },
   "moderation": {
     "title": "Moderation",

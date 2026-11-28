@@ -131,6 +131,23 @@
   .row-link {
     @apply card flex items-center gap-3 transition hover:border-ink-faint focus-visible:border-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/30;
   }
+  /* Карточка со светом: главный объект экрана (ближайший урок, очередь). Свет лазурный и фиолетовый, днём слабее */
+  .glowcard {
+    @apply relative isolate overflow-hidden rounded-[28px] border border-ink-line bg-surface;
+  }
+  .glowcard::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    z-index: -1;
+    background: radial-gradient(40% 50% at 80% 20%, rgb(61 123 255 / .5), transparent 70%), radial-gradient(35% 45% at 10% 100%, rgb(140 107 255 / .32), transparent 70%);
+    filter: blur(20px);
+    opacity: .5;
+    pointer-events: none;
+  }
+  .dark .glowcard::before {
+    opacity: .85;
+  }
   .skeleton {
     @apply animate-pulse rounded-lg bg-ink-line;
   }
