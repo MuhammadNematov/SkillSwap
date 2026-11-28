@@ -27,6 +27,9 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       // Слушать все адреса (localhost и адрес Mac в сети), чтобы сайт открывался с телефона по Wi-Fi без флага --host. Только dev-сервер; сборку это не затрагивает.
       host: true,
+      // Чужие адреса Vite не пускает (защита от DNS rebinding). Разрешаем адрес туннеля Cloudflare (scripts/dev-tunnel.sh, docs/BACKEND-DEV.md):
+      // по умолчанию любой *.trycloudflare.com, свой домен — через DEV_ALLOWED_HOSTS в .env (через запятую, «.example.com» — с поддоменами).
+      allowedHosts: (env.DEV_ALLOWED_HOSTS || '.trycloudflare.com').split(',').map((h) => h.trim()).filter(Boolean),
       https,
       proxy: {
         '/api': { target, changeOrigin: true, xfwd: true },
