@@ -15,6 +15,7 @@ import Turnstile, { type TurnstileHandle } from '../../components/Turnstile'
 import { USE_MOCKS } from '../../api/config'
 import { useAuth } from '../../hooks/useAuth'
 import { homeForRole } from '../../utils/roles'
+import { isLocalDevHost } from '../../utils/devTools'
 
 interface CredentialsForm {
   email: string
@@ -283,7 +284,7 @@ export default function Login() {
           </Link>
         </p>
       </form>
-      {import.meta.env.DEV && !USE_MOCKS && <DevStaffPanel onSession={finish} />}
+      {import.meta.env.DEV && !USE_MOCKS && isLocalDevHost(window.location.hostname) && <DevStaffPanel onSession={finish} />}
     </AuthLayout>
   )
 }

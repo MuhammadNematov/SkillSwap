@@ -10,6 +10,7 @@ import Spinner from '../../components/Spinner'
 import { useAuth } from '../../hooks/useAuth'
 import { useNow } from '../../hooks/useNow'
 import { formatDateTime, formatTime, isJoinWindowOpen, isSameDay } from '../../utils/dates'
+import { isLocalDevHost } from '../../utils/devTools'
 
 const greetingKey = () => {
   const h = new Date().getHours()
@@ -168,7 +169,7 @@ export default function AppHome() {
           ))}
         </ul>
       </section>
-      {import.meta.env.DEV && !USE_MOCKS && <DevSeedLesson />}
+      {import.meta.env.DEV && !USE_MOCKS && isLocalDevHost(window.location.hostname) && <DevSeedLesson />}
     </div>
   )
 }
