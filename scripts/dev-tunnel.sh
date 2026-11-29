@@ -26,7 +26,8 @@ trap 'kill $PID 2>/dev/null; rm -f "$LOG"' EXIT INT TERM
 
 URL=""
 for _ in $(seq 1 60); do
-  URL="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOG" | head -1 || true)"
+  # Адрес туннеля — несколько слов через дефис; служебный https://api.trycloudflare.com из журнала cloudflared не подходит
+  URL="$(grep -oE 'https://[a-z0-9]+(-[a-z0-9]+)+\.trycloudflare\.com' "$LOG" | head -1 || true)"
   [[ -n "$URL" ]] && break
   kill -0 $PID 2>/dev/null || { cat "$LOG" >&2; echo "cloudflared завершился с ошибкой." >&2; exit 1; }
   sleep 1
