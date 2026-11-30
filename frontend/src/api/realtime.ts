@@ -1,4 +1,4 @@
-import { HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/signalr'
+import { HttpTransportType, HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/signalr'
 import { getAccessToken } from './client'
 import { API_URL, USE_MOCKS } from './config'
 
@@ -13,7 +13,12 @@ function hubUrl(path: string): string {
 
 export function createHub(path: string): HubConnection {
   return new HubConnectionBuilder()
-    .withUrl(hubUrl(path), { accessTokenFactory: () => getAccessToken() ?? '' })
+    // Сначала WebSocket, при неудаче long polling. Server-Sent Events пропущены: через прокси Vercel (vercel.json) поток может буферизоваться,
+    // и сообщения приходили бы пачками с задержкой, а long polling через любой прокси работает обычными запросами.
+    .withUrl(hubUrl(path), {
+      accessTokenFactory: () => getAccessToken() ?? '',
+      transport: HttpTransportType.WebSockets | HttpTransportType.LongPolling,
+    })
     .withAutomaticReconnect([0, 2000, 5000, 10000, 30000])
     .configureLogging(LogLevel.Warning)
     .build()
