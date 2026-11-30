@@ -99,4 +99,53 @@ public class DevelopmentMigrationTests
 
         Assert.False(await HasMigrationHistoryAsync(connectionString));
     }
+
+    // ---------- Production на хостинге без шага деплоя (Render): Database:MigrateOnStartup=true ----------
+
+    [Fact]
+    public async Task With_migrate_on_startup_a_production_host_applies_all_migrations()
+    {
+        var connectionString = await NewEmptyDatabaseAsync();
+
+        using (var app = _factory.WithSettings("Production", ("ConnectionStrings:Default", connectionString), ("Database:MigrateOnStartup", "true")))
+        {
+            _ = Record.Exception(() => app.CreateClient());   // остальные проверки старта здесь не важны: только схема
+        }
+
+        await using var db = Open(connectionString);
+        Assert.Empty(await db.Database.GetPendingMigrationsAsync());
+    }
+
+    [Fact]
+    public async Task With_a_migrations_connection_string_the_schema_is_changed_through_it()
+    {
+        var target = await NewEmptyDatabaseAsync();
+        var other = await NewEmptyDatabaseAsync();
+
+        // Default смотрит в другую пустую базу: если бы миграции шли через неё, целевая осталась бы пустой
+        using (var app = _factory.WithSettings("Production",
+                   ("ConnectionStrings:Default", other), ("ConnectionStrings:Migrations", target), ("Database:MigrateOnStartup", "true")))
+        {
+            _ = Record.Exception(() => app.CreateClient());
+        }
+
+        Assert.True(await HasMigrationHistoryAsync(target));
+        Assert.False(await HasMigrationHistoryAsync(other));
+    }
+
+    [Fact]
+    public async Task Two_instances_starting_at_once_apply_migrations_exactly_once()
+    {
+        var connectionString = await NewEmptyDatabaseAsync();
+
+        await Task.WhenAll(Enumerable.Range(0, 2).Select(_ => Task.Run(async () =>
+        {
+            await using var db = Open(connectionString);
+            await SkillSwap.Infrastructure.Persistence.DevelopmentMigrationRunner.MigrateExclusivelyAsync(db);
+        })));
+
+        await using var check = Open(connectionString);
+        Assert.Empty(await check.Database.GetPendingMigrationsAsync());
+        Assert.Equal(check.Database.GetMigrations().Count(), (await check.Database.GetAppliedMigrationsAsync()).Count());
+    }
 }
