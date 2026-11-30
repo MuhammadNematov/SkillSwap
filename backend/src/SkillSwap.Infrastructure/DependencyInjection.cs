@@ -43,7 +43,7 @@ public static class DependencyInjection
         // Строка подключения читается лениво (при создании DbContext), а её наличие проверяет ConnectionStringCheck
         // при старте хоста: так не важно, каким источником и в какой момент конфигурация была дополнена.
         services.AddHostedService<ConnectionStringCheck>();
-        services.AddHostedService<Persistence.DevelopmentMigrationRunner>();   // только Development: актуальная схема до сидеров и фоновых задач
+        services.AddHostedService<Persistence.DevelopmentMigrationRunner>();   // Development или Database:MigrateOnStartup=true: актуальная схема до сидеров и фоновых задач
         services.AddDbContext<AppDbContext>((sp, options) => options.UseNpgsql(
             sp.GetRequiredService<IConfiguration>().GetConnectionString(ConnectionStringName)));
 
@@ -118,13 +118,22 @@ public static class DependencyInjection
         services.AddSingleton<ILiveKitWebhookVerifier, LiveKitWebhookVerifier>();
         services.AddScoped<ILiveKitWebhookEventStore, LiveKitWebhookEventStore>();
 
-        // Почта: приложение ставит письма в очередь (BackgroundMailSender), фоновая задача отправляет их по SMTP или,
-        // пока SMTP не настроен (только Development и Testing), пишет в консоль.
+        // Почта: приложение ставит письма в очередь (BackgroundMailSender), фоновая задача отправляет их через HTTP-API Brevo
+        // (Email:Provider=Brevo), по SMTP или, пока SMTP не настроен (только Development и Testing), пишет в консоль.
         services.AddOptions<SmtpOptions>().Bind(configuration.GetSection(SmtpOptions.SectionName));
+        services.AddOptions<EmailOptions>().Bind(configuration.GetSection(EmailOptions.SectionName));
+        services.AddOptions<BrevoOptions>().Bind(configuration.GetSection(BrevoOptions.SectionName));
         services.AddHostedService<SmtpStartupCheck>();
-        services.AddScoped<IMailTransport>(sp => sp.GetRequiredService<IOptions<SmtpOptions>>().Value.IsConfigured
-            ? ActivatorUtilities.CreateInstance<SmtpMailTransport>(sp)
-            : ActivatorUtilities.CreateInstance<ConsoleMailSender>(sp));
+        // Ключ API Brevo в заголовке: журналы HttpClient выключены, чтобы он не попал в лог.
+        services.AddHttpClient(BrevoMailTransport.HttpClientName)
+            .ConfigureHttpClient((sp, client) => client.Timeout = TimeSpan.FromSeconds(sp.GetRequiredService<IOptions<BrevoOptions>>().Value.TimeoutSeconds))
+            .RemoveAllLoggers();
+        services.AddScoped<IMailTransport>(sp =>
+            sp.GetRequiredService<IOptions<EmailOptions>>().Value.Provider == EmailProvider.Brevo
+                ? ActivatorUtilities.CreateInstance<BrevoMailTransport>(sp)
+                : sp.GetRequiredService<IOptions<SmtpOptions>>().Value.IsConfigured
+                    ? ActivatorUtilities.CreateInstance<SmtpMailTransport>(sp)
+                    : ActivatorUtilities.CreateInstance<ConsoleMailSender>(sp));
         services.AddScoped<IMailSender, BackgroundMailSender>();
 
         // Telegram-бот для уведомлений. Токен в пути запроса: журналы HttpClient выключены, чтобы он не попал в лог.

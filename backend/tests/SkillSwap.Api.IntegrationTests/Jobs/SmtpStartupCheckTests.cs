@@ -124,7 +124,7 @@ public class SmtpStartupCheckTests
         options.CheckCertificateRevocation = false;
         var logger = new ListLogger();
 
-        await new SmtpStartupCheck(Options.Create(options), new FakeEnvironment(environment), logger).StartAsync(CancellationToken.None);
+        await new SmtpStartupCheck(Options.Create(options), Options.Create(new EmailOptions()), Options.Create(new BrevoOptions()), new FakeEnvironment(environment), logger).StartAsync(CancellationToken.None);
 
         var warning = Assert.Single(logger.Entries);
         Assert.Equal(LogLevel.Warning, warning.Level);
@@ -137,7 +137,7 @@ public class SmtpStartupCheckTests
     {
         var logger = new ListLogger();
 
-        await new SmtpStartupCheck(Options.Create(Valid()), new FakeEnvironment("Production"), logger).StartAsync(CancellationToken.None);
+        await new SmtpStartupCheck(Options.Create(Valid()), Options.Create(new EmailOptions()), Options.Create(new BrevoOptions()), new FakeEnvironment("Production"), logger).StartAsync(CancellationToken.None);
 
         Assert.Empty(logger.Entries);
     }
