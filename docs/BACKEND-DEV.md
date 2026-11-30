@@ -819,6 +819,9 @@ WebSocket) и файлы хранилища (`/skillswap/…` → `localhost:390
    ```
 2. **Запуск:** база, Docker, бэкенд и `npm run dev` как обычно, затем из корня репозитория `bash scripts/dev-tunnel.sh`. Скрипт печатает адрес,
    записывает его в `Frontend:BaseUrl` (ссылки в письмах) и ставит `ForwardedHeaders:ForwardLimit=2`. **После нового адреса перезапустить бэкенд.**
+   По умолчанию скрипт собирает фронтенд и отдаёт **готовую сборку** (`vite preview` на 4173, те же прокси, что у dev-сервера): через туннель
+   dev-сервер грузился 20+ секунд, а его «горячая перезагрузка» теряла соединение и сама перезагружала страницу, стирая введённое в формы.
+   Свежие правки кода попадут по ссылке после перезапуска скрипта. `bash scripts/dev-tunnel.sh --dev` ведёт на dev-сервер 5173 (для проверки правок с телефона).
 3. **Vite** пускает адреса `*.trycloudflare.com` (`server.allowedHosts` в `vite.config.ts`); для своего домена: `DEV_ALLOWED_HOSTS=.example.com` в `frontend/.env`.
 
 Почему `ForwardLimit=2`: цепочка «браузер → Cloudflare → cloudflared → Vite → бэкенд». `cloudflared` передаёт адрес посетителя в `X-Forwarded-For`, Vite дописывает
