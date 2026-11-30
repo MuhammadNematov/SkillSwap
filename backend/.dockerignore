@@ -1,0 +1,18 @@
+# В образ попадают только исходники приложения (src/) и решение; остальное — лишний вес или секреты.
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/*.user
+tests/
+scripts/
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+docker-compose*.yml
+garage.toml
+livekit.yaml
+Dockerfile
+.dockerignore

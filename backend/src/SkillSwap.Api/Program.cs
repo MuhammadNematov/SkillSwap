@@ -13,6 +13,19 @@ using SkillSwap.Infrastructure.Jobs;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Хостинги вроде Render сообщают порт переменной PORT и ждут приложение на нём (http, TLS снимает сам хостинг).
+// Явно заданные адреса (ASPNETCORE_URLS, ASPNETCORE_HTTP_PORTS, launchSettings) важнее.
+var hostingPort = builder.Configuration["PORT"];
+if (!string.IsNullOrWhiteSpace(hostingPort) && string.IsNullOrWhiteSpace(builder.Configuration["urls"]) && string.IsNullOrWhiteSpace(builder.Configuration["http_ports"]))
+{
+    if (!int.TryParse(hostingPort, out var port) || port is < 1 or > 65535)
+    {
+        throw new InvalidOperationException($"PORT=«{hostingPort}» не является номером порта.");
+    }
+
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
 builder.Services.AddControllers()
     // Enum в JSON — строками ("User", "Admin"), как и в БД (раздел 13 ТЗ), а не числами.
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -59,6 +72,8 @@ builder.Services.AddOpenApi(options =>
     options.AddSchemaTransformer<EnumStringSchemaTransformer>();
 });
 
+builder.Services.AddHealthChecks().AddCheck<SkillSwap.Api.Health.DatabaseHealthCheck>("database");
+
 builder.Services.AddConfiguredForwardedHeaders();   // доверие к заголовкам обратного прокси (адрес клиента)
 
 var app = builder.Build();
@@ -77,6 +92,22 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseExceptionHandler();
+
+// Ответы API личные (профиль, чат, токены). Без явного Cache-Control их могли бы закэшировать прокси по пути (CDN Vercel кэширует внешние rewrite
+// по заголовкам ответа), поэтому всё, что не задало кэширование само, помечается no-store.
+app.Use((context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        if (!context.Response.Headers.ContainsKey(Microsoft.Net.Http.Headers.HeaderNames.CacheControl))
+        {
+            context.Response.Headers.CacheControl = "no-store";
+        }
+
+        return Task.CompletedTask;
+    });
+    return next(context);
+});
 
 // Документация API (договор с фронтендом) — только в разработке.
 if (app.Environment.IsDevelopment())
@@ -101,7 +132,8 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
-    app.UseHttpsRedirection();
+    // /health хостинг проверяет изнутри по http: редирект на https сделал бы проверку неуспешной
+    app.UseWhen(context => !context.Request.Path.StartsWithSegments(HealthPath), branch => branch.UseHttpsRedirection());
 }
 
 app.UseCors();
@@ -111,10 +143,20 @@ app.UseAuthorization();
 app.UseSuperAdminHangfireDashboard();   // панель фоновых задач: только для суперадмина по одноразовому билету
 
 app.MapControllers();
-app.MapHub<SkillSwap.Api.Hubs.NotificationsHub>("/hubs/notifications");
-app.MapHub<SkillSwap.Api.Hubs.ChatHub>("/hubs/chat");
+// Проверка живости для Render и cron-job.org: без входа и лимитов, в ответе только Healthy/Unhealthy (200/503)
+app.MapHealthChecks(HealthPath).AllowAnonymous().DisableRateLimiting();
+app.MapHub<SkillSwap.Api.Hubs.NotificationsHub>("/hubs/notifications", ConfigureHub);
+app.MapHub<SkillSwap.Api.Hubs.ChatHub>("/hubs/chat", ConfigureHub);
 
 app.Run();
 
+// Через прокси Vercel WebSocket может не пройти, и клиент переходит на long polling. Один «долгий» запрос держится 20 секунд, а не 90 по умолчанию:
+// прокси обрывают запросы, которые долго молчат, и обрыв выглядел бы как разрыв связи.
+static void ConfigureHub(Microsoft.AspNetCore.Http.Connections.HttpConnectionDispatcherOptions options) =>
+    options.LongPolling.PollTimeout = TimeSpan.FromSeconds(20);
+
 // Нужен для WebApplicationFactory в интеграционных тестах.
-public partial class Program;
+public partial class Program
+{
+    public const string HealthPath = "/health";
+}

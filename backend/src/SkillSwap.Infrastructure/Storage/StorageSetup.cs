@@ -123,7 +123,17 @@ public sealed class StorageInitializer : IHostedService
         try
         {
             await s3.Client.ListObjectsV2Async(new ListObjectsV2Request { BucketName = _options.Bucket, MaxKeys = 1 }, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogError(ex, "Хранилище файлов недоступно или бакет {Bucket} не настроен: загрузка файлов работать не будет, пока это не исправлено", _options.Bucket);
+            return;
+        }
 
+        // CORS отдельно: ключу Cloudflare R2 с правами «Object Read & Write» менять настройки бакета нельзя. Тогда правило задаётся один раз
+        // в панели R2 (docs/DEPLOY.md), а файлы при этом работают — поэтому это предупреждение, а не ошибка хранилища.
+        try
+        {
             await s3.Client.PutCORSConfigurationAsync(new PutCORSConfigurationRequest
             {
                 BucketName = _options.Bucket,
@@ -145,7 +155,8 @@ public sealed class StorageInitializer : IHostedService
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            _logger.LogError(ex, "Хранилище файлов недоступно или бакет {Bucket} не настроен: загрузка файлов работать не будет, пока это не исправлено", _options.Bucket);
+            _logger.LogWarning(ex, "Не удалось задать CORS бакета {Bucket} (у ключа нет прав на настройки бакета?). Если правило CORS для {Origin} задано вручную, всё в порядке",
+                _options.Bucket, _frontend.BaseUrl.TrimEnd('/'));
         }
     }
 

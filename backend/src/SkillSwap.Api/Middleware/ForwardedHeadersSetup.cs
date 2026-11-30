@@ -25,6 +25,23 @@ public sealed class ForwardedHeadersSettings
     /// </summary>
     public int ForwardLimit { get; set; } = 1;
 
+    /// <summary>
+    /// Секрет прокси Vercel (режим <see cref="OriginSecretMiddleware"/>): длинная случайная строка, та же, что в переменной <c>ORIGIN_SECRET</c> проекта Vercel.
+    /// Задаётся только переменной окружения <c>ForwardedHeaders__OriginSecret</c>. Не вместе с KnownProxies/KnownNetworks.
+    /// </summary>
+    public string? OriginSecret { get; set; }
+
+    /// <summary>Заголовок, в котором Vercel передаёт секрет (как в <c>frontend/vercel.json</c>).</summary>
+    public string OriginSecretHeader { get; set; } = "X-Origin-Secret";
+
+    /// <summary>Заголовок с адресом посетителя, который ставит Vercel.</summary>
+    public string ClientIpHeader { get; set; } = "X-Vercel-Forwarded-For";
+
+    /// <summary>Пути, доступные и без секрета (проверка живости для Render и cron-job.org).</summary>
+    public string[] OpenPaths { get; set; } = ["/health"];
+
+    public const int MinOriginSecretLength = 32;
+
     public bool HasProxies => KnownProxies.Length > 0 || KnownNetworks.Length > 0;
 
     /// <summary>Разбор настроек: неверный адрес или сеть останавливают запуск с понятной ошибкой, а не молча отключают защиту.</summary>
@@ -61,8 +78,11 @@ public sealed class ForwardedHeadersSettings
     }
 }
 
-/// <summary>Итог настройки: принимаются ли заголовки прокси и от кого (для middleware и записи в журнал).</summary>
-public sealed record ForwardedHeadersPlan(bool Enabled, bool TrustLoopback, IReadOnlyList<IPAddress> Proxies, IReadOnlyList<IPNetwork> Networks);
+/// <summary>Итог настройки: принимаются ли заголовки прокси и от кого (для middleware и записи в журнал). <see cref="Origin"/> задан — режим прокси Vercel по секрету.</summary>
+public sealed record ForwardedHeadersPlan(bool Enabled, bool TrustLoopback, IReadOnlyList<IPAddress> Proxies, IReadOnlyList<IPNetwork> Networks, OriginSecretPlan? Origin = null);
+
+/// <summary>Режим прокси Vercel: секрет, его заголовок, заголовок адреса посетителя и пути без секрета.</summary>
+public sealed record OriginSecretPlan(string Secret, string SecretHeader, string ClientIpHeader, string[] OpenPaths);
 
 public static class ForwardedHeadersSetup
 {
@@ -74,6 +94,29 @@ public static class ForwardedHeadersSetup
     {
         var settings = configuration.GetSection(ForwardedHeadersSettings.SectionName).Get<ForwardedHeadersSettings>() ?? new ForwardedHeadersSettings();
         var (proxies, networks) = settings.Parse();
+        if (!string.IsNullOrEmpty(settings.OriginSecret))
+        {
+            if (settings.OriginSecret.Trim().Length < ForwardedHeadersSettings.MinOriginSecretLength)
+            {
+                throw new InvalidOperationException(
+                    $"ForwardedHeaders:OriginSecret короче {ForwardedHeadersSettings.MinOriginSecretLength} символов: сгенерируйте длинный случайный (openssl rand -hex 32, docs/DEPLOY.md).");
+            }
+
+            if (proxies.Count > 0 || networks.Count > 0)
+            {
+                throw new InvalidOperationException("ForwardedHeaders:OriginSecret задаётся без KnownProxies и KnownNetworks: выберите один способ доверия прокси.");
+            }
+
+            if (string.IsNullOrWhiteSpace(settings.OriginSecretHeader) || string.IsNullOrWhiteSpace(settings.ClientIpHeader))
+            {
+                throw new InvalidOperationException("ForwardedHeaders:OriginSecretHeader и ClientIpHeader не могут быть пустыми.");
+            }
+
+            var origin = new OriginSecretPlan(settings.OriginSecret.Trim(), settings.OriginSecretHeader.Trim(), settings.ClientIpHeader.Trim(),
+                settings.OpenPaths.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p.Trim()).ToArray());
+            return new ForwardedHeadersPlan(true, false, [], [], origin);
+        }
+
         var loopback = environment.IsDevelopment();
         return new ForwardedHeadersPlan(loopback || proxies.Count > 0 || networks.Count > 0, loopback, proxies, networks);
     }
@@ -125,6 +168,15 @@ public static class ForwardedHeadersSetup
             logger.LogWarning(
                 "Заголовки X-Forwarded-For и X-Forwarded-Proto не принимаются: прокси не заданы (ForwardedHeaders:KnownProxies или KnownNetworks). " +
                 "Если приложение стоит за обратным прокси, все пользователи для лимитов, сеансов и аудита будут «одним адресом»: задайте адреса прокси (docs/RELEASE-CHECKLIST.md).");
+            return app;
+        }
+
+        if (plan.Origin is not null)
+        {
+            logger.LogInformation(
+                "Режим прокси Vercel: обслуживаются только запросы с секретом в {Header} (без секрета открыты: {Open}); адрес клиента из {ClientIpHeader}.",
+                plan.Origin.SecretHeader, string.Join(", ", plan.Origin.OpenPaths), plan.Origin.ClientIpHeader);
+            app.UseMiddleware<OriginSecretMiddleware>();
             return app;
         }
 
