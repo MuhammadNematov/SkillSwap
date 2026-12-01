@@ -153,6 +153,11 @@ public sealed class StorageInitializer : IHostedService
                 },
             }, cancellationToken);
         }
+        catch (AmazonS3Exception ex) when (ex.ErrorCode == "NotImplemented")
+        {
+            // Supabase Storage: настройки CORS через S3 API нет. Сайту она и не нужна: файлы открываются как <img>, <audio> и ссылки, без fetch
+            _logger.LogInformation("Хранилище не поддерживает настройку CORS через S3 API (например, Supabase Storage): пропущено, для показа и скачивания файлов она не нужна");
+        }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             _logger.LogWarning(ex, "Не удалось задать CORS бакета {Bucket} (у ключа нет прав на настройки бакета?). Если правило CORS для {Origin} задано вручную, всё в порядке",
