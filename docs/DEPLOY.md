@@ -5,7 +5,7 @@
 
 ```
 Браузер ──https──► Vercel (сайт + прокси /api, /hubs) ──https + секретный заголовок──► Render (Docker, ASP.NET) ──► Neon (PostgreSQL)
-                                                                                        ├─► Cloudflare R2 (файлы)
+                                                                                        ├─► Supabase Storage (файлы)
                                                                                         ├─► LiveKit Cloud (видео)
                                                                                         └─► Brevo (письма)
 cron-job.org ──каждые 10 минут──► Render /health (чтобы сервер не засыпал)
@@ -24,7 +24,8 @@ cron-job.org ──каждые 10 минут──► Render /health (чтоб�
 | [Render](https://render.com) | бэкенд в Docker | вход через GitHub, доступ к репозиторию |
 | [Vercel](https://vercel.com) | фронтенд и прокси | вход через GitHub |
 | [Neon](https://neon.tech) | PostgreSQL | строка подключения |
-| [Cloudflare](https://dash.cloudflare.com) | R2 (файлы) и Turnstile (капча) | ключи R2, ключи Turnstile |
+| [Supabase](https://supabase.com) | Storage (файлы) | адрес S3, регион, ключи доступа S3 |
+| [Cloudflare](https://dash.cloudflare.com) | Turnstile (капча) | ключи Turnstile |
 | [LiveKit Cloud](https://cloud.livekit.io) | видеоуроки | URL, API key, API secret |
 | [Brevo](https://www.brevo.com) | письма | API-ключ, подтверждённый адрес отправителя |
 | [cron-job.org](https://cron-job.org) | будильник для Render | только адрес `/health` |
@@ -83,28 +84,30 @@ Host=ep-xxxx.eu-central-1.aws.neon.tech;Database=neondb;Username=neondb_owner;Pa
 
 ---
 
-## 4. Файлы: Cloudflare R2
+## 4. Файлы: Supabase Storage
 
-1. Cloudflare → **R2** → Create bucket, имя `skillswap` (бакет закрытый, публичный доступ не включайте: файлы отдаются подписанными ссылками).
-2. R2 → **Manage API tokens** → Create API token: права **Object Read & Write**, только этот бакет. Сохраните **Access Key ID** и **Secret Access Key** (показываются один раз).
-3. Адрес S3 API: `https://<ACCOUNT_ID>.r2.cloudflarestorage.com` (Account ID на главной странице R2).
-4. Бакет → Settings → **CORS policy** → добавьте правило (вместо адреса — ваш адрес Vercel):
+Файлы (аватары, вложения и голосовые сообщения чата) лежат в Supabase Storage, приложение работает с ним по протоколу S3. Код хранилища тот же, что для Garage локально: меняются только настройки `Storage__*`.
 
-```json
-[
-  {
-    "AllowedOrigins": ["https://ВАШ-ПРОЕКТ.vercel.app"],
-    "AllowedMethods": ["GET", "HEAD"],
-    "AllowedHeaders": ["*"],
-    "ExposeHeaders": ["Content-Length", "Content-Type", "Content-Disposition"],
-    "MaxAgeSeconds": 3600
-  }
-]
-```
+1. [supabase.com](https://supabase.com) → New project, регион **West EU (Ireland), `eu-west-1`**. База данных этого проекта приложению не нужна (база в Neon, раздел 3): проект используется только ради Storage.
+2. **Storage** → New bucket: имя `skillswap-files`, **Public bucket выключен** (бакет приватный: файлы отдаются подписанными ссылками на 5 минут). Ограничения размера и типов файлов в бакете можно не задавать: приложение само проверяет тип и размер (до 20 МБ, голосовые до 4 МБ). На бесплатном тарифе Supabase не больше 50 МБ на файл и 1 ГБ всего.
+3. **Storage → Settings → S3 Connection** (Project Settings → Storage): включите **S3 protocol connection** (без него не работают и подписанные ссылки). Там же:
+   - **Endpoint** вида `https://<project_ref>.storage.supabase.co/storage/v1/s3` → `Storage__Endpoint`. Подойдёт и `https://<project_ref>.supabase.co/storage/v1/s3`, но Supabase советует адрес с `.storage.`: он идёт прямо в хранилище, это быстрее для больших файлов. Путь `/storage/v1/s3` обязателен.
+   - **Region** `eu-west-1` → `Storage__Region` (именно регион проекта: он входит в подпись запроса).
+4. Там же → **Access keys** → New access key: сохраните **Access key ID** и **Secret access key** (секрет показывается один раз) → `Storage__AccessKey`, `Storage__SecretKey`.
+   Эти ключи дают полный доступ ко всем бакетам проекта в обход RLS, поэтому они только в переменных Render и нигде больше (не во фронтенде, не в репозитории).
 
-Приложение при старте тоже пытается задать это правило, но ключу с правами «Object Read & Write» это запрещено: в журнале будет предупреждение «Не удалось задать CORS бакета» — это нормально, если правило задано вручную.
+**Адреса path-style.** Supabase принимает только адреса вида `…/storage/v1/s3/<бакет>/<ключ>`. Приложение так и делает по умолчанию (`Storage__ForcePathStyle=true`), задавать отдельно не нужно.
 
-Код хранилища не менялся: R2 говорит по протоколу S3, меняются только настройки (`Storage__*` в таблице ниже).
+**CORS.** Настроить CORS бакета в Supabase нельзя: в S3 API операции `PutBucketCors` нет (ответ `NotImplemented`), в панели такой настройки тоже нет. **Делать ничего не нужно:** сайт открывает файлы как `<img>`, `<audio>` и ссылки на скачивание, а браузер требует CORS только для чтения через `fetch`/XHR, которого во фронтенде для файлов нет. При старте приложение пробует задать CORS и, получив `NotImplemented`, пишет в журнал информационную строку «Хранилище не поддерживает настройку CORS через S3 API… пропущено» — это нормально. Если когда-нибудь фронтенду понадобится читать файл через `fetch` (например, рисовать картинку на canvas), это нужно будет делать через бэкенд, а не прямой ссылкой на Supabase.
+
+**Что проверено.** Наш `S3FileStorage` прогнан на сервере хранилища Supabase (`supabase/storage-api` 1.101, тот же, что работает в облаке Supabase) с адресом `/storage/v1/s3`, приватным бакетом `skillswap-files` и регионом `eu-west-1`:
+- запись (3 МБ), чтение, список по префиксу, удаление (и удаление несуществующего);
+- подписанная ссылка на скачивание: имя файла с кириллицей, `Content-Type` из ссылки;
+- ссылка для показа аватара (`inline`);
+- просроченная ссылка, испорченная подпись и запрос без подписи отклоняются;
+- приложение целиком: загрузка аватара через `PUT /api/v1/me/avatar` и открытие его по подписанной ссылке.
+
+Тест `SupabaseStorageUrlTests` следит, чтобы подписанные ссылки сохраняли путь `/storage/v1/s3` и регион.
 
 ---
 
@@ -164,18 +167,18 @@ Cloudflare → **Turnstile** → Add widget, домен — ваш адрес Ve
 | `Brevo__ApiKey` | Brevo, раздел 6 | `xkeysib-…` |
 | `Brevo__FromAddress` | подтверждённый отправитель | `no-reply@your-domain.tj` |
 | `Brevo__FromName` | по желанию | `SkillSwap` |
-| `Storage__Endpoint` | R2, раздел 4 | `https://0123abcd….r2.cloudflarestorage.com` |
-| `Storage__AccessKey` | R2 token | `***` |
-| `Storage__SecretKey` | R2 token | `***` |
-| `Storage__Bucket` | имя бакета | `skillswap` |
-| `Storage__Region` | у R2 всегда | `auto` |
+| `Storage__Endpoint` | Supabase → Storage → Settings → S3 Connection, раздел 4 | `https://abcdefghijklmnop.storage.supabase.co/storage/v1/s3` |
+| `Storage__AccessKey` | Supabase → S3 Connection → Access keys | `***` |
+| `Storage__SecretKey` | Supabase → S3 Connection → Access keys | `***` |
+| `Storage__Bucket` | имя бакета | `skillswap-files` |
+| `Storage__Region` | регион проекта Supabase | `eu-west-1` |
 | `LiveKit__Url` | LiveKit Cloud | `wss://skillswap-xxxx.livekit.cloud` |
 | `LiveKit__ApiKey` | LiveKit Cloud | `APIxxxx` |
 | `LiveKit__ApiSecret` | LiveKit Cloud | `***` (не короче 32 символов) |
 | `Turnstile__SecretKey` | Cloudflare Turnstile | `0x4AAA…` |
 | `Telegram__BotToken`, `Telegram__BotUsername`, `Telegram__WebhookSecret` | только если нужен бот (`RELEASE-CHECKLIST.md` п. 15) | `123:ABC…`, `skillswap_bot`, `openssl rand -hex 32` |
 
-`PORT` и `ASPNETCORE_ENVIRONMENT=Production` задавать не нужно: порт сообщает Render, окружение задано в образе. `Storage__PublicEndpoint` не задавайте: ссылки на файлы строятся на адрес R2.
+`PORT` и `ASPNETCORE_ENVIRONMENT=Production` задавать не нужно: порт сообщает Render, окружение задано в образе. `Storage__PublicEndpoint` и `Storage__ForcePathStyle` не задавайте: ссылки на файлы строятся на адрес Supabase, path-style включён по умолчанию.
 
 После того как суперадмин создан, `Superadmin__Email` и `Superadmin__Password` можно убрать (обе сразу).
 
@@ -250,7 +253,7 @@ cron-job.org → Create cronjob:
 2. Сайт Vercel открывается, регистрация присылает письмо с кодом (Brevo → Transactional → Logs, если не пришло).
 3. Вход, обновление страницы на любой внутренней странице — сессия сохраняется (refresh-cookie).
 4. Чат между двумя аккаунтами: сообщения приходят без перезагрузки (DevTools → Network: запросы `/hubs/chat?id=…`).
-5. Загрузка аватара и вложения в чат открываются (R2).
+5. Загрузка аватара и вложения в чат открываются (Supabase → Storage → бакет `skillswap-files`: файлы появляются в папках `avatars/` и `attachments/`).
 6. Видеоурок подключается (LiveKit), после урока в журнале Render нет ошибок webhook.
 7. Вход суперадмином и настройка 2FA (`RELEASE-CHECKLIST.md` п. 6).
 8. У входов видны адреса посетителей, а не адреса Vercel (`/superadmin/audit` или «Сеансы входа» в профиле).
