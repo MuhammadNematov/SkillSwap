@@ -56,7 +56,7 @@ openssl rand -hex 32
 Им шифруются ключи, которыми приложение защищает переписку и токены в письмах. **Потеря сертификата = потеря доступа к зашифрованным данным**, поэтому сделайте его один раз и сохраните в двух местах (файл отдельно от пароля).
 
 ```bash
-mkdir -p ~/skillswap-prod && cd ~/skillswap-prod
+mkdir -p ~/.skillswap/prod && cd ~/.skillswap/prod
 openssl req -x509 -newkey rsa:3072 -sha256 -days 3650 -nodes -subj "/CN=SkillSwap DataProtection" -keyout dp.key -out dp.crt
 openssl pkcs12 -export -inkey dp.key -in dp.crt -out dataprotection.pfx -passout pass:'ПРИДУМАЙТЕ_ДЛИННЫЙ_ПАРОЛЬ'
 rm dp.key dp.crt
@@ -144,8 +144,11 @@ Cloudflare → **Turnstile** → Add widget, домен — ваш адрес Ve
 2. **Root Directory:** `backend`. **Runtime / Language:** Docker (Render найдёт `backend/Dockerfile`). **Instance type:** Free. Регион тот же, что у Neon.
 3. **Health Check Path:** `/health`.
 4. **Environment** → переменные из таблицы ниже.
-5. **Secret Files** → Add secret file: имя `dataprotection.pfx`, содержимое — загрузите файл из раздела 2. Render положит его в `/etc/secrets/dataprotection.pfx`.
-   Если файл не загружается или приложение пишет, что не может его прочитать: вместо файла задайте `DataProtection__CertificateBase64` (вывод `base64 -i dataprotection.pfx | tr -d '\n'`) и уберите `DataProtection__CertificatePath`.
+5. **Сертификат Data Protection — обычной переменной в base64.** В Secret Files Render содержимое вставляется как текст, а PFX — двоичный файл, поэтому Secret File для него не подходит. Переведите файл в одну строку base64 и вставьте её в переменную `DataProtection__CertificateBase64`:
+   ```bash
+   base64 -i ~/.skillswap/prod/dataprotection.pfx | tr -d '\n' | pbcopy
+   ```
+   (строка сразу попадает в буфер обмена, на экран не выводится; около 4200 символов). `DataProtection__CertificatePath` при этом **не задавайте**: оба способа сразу приложение не примет.
 6. Deploy. В журнале должно быть: «Production: применены миграции (N)…», «Режим прокси Vercel…», «Now listening on: http://0.0.0.0:10000».
    Строки `fail: … Failed executing DbCommand … __EFMigrationsHistory` при **самом первом** запуске — это EF проверяет, есть ли таблица истории миграций; на пустой базе её ещё нет. Это не ошибка.
 7. Адрес сервиса вида `https://skillswap-api-xxxx.onrender.com` понадобится для Vercel и cron-job.org.
@@ -157,7 +160,7 @@ Cloudflare → **Turnstile** → Add widget, домен — ваш адрес Ve
 | `ConnectionStrings__Default` | Neon, раздел 3 | `Host=ep-xxx.eu-central-1.aws.neon.tech;Database=neondb;Username=neondb_owner;Password=***;SSL Mode=Require` |
 | `Database__MigrateOnStartup` | — | `true` |
 | `Jwt__SigningKey` | `openssl rand -base64 48` | `q8Vd…` (64 символа) |
-| `DataProtection__CertificatePath` | Secret File из шага 5 | `/etc/secrets/dataprotection.pfx` |
+| `DataProtection__CertificateBase64` | PFX из раздела 2 в base64, шаг 5 | `MIIM…` (одна строка, ~4200 символов) |
 | `DataProtection__CertificatePassword` | пароль из раздела 2 | `***` |
 | `ForwardedHeaders__OriginSecret` | `openssl rand -hex 32` (то же, что `ORIGIN_SECRET` в Vercel) | `3f9a…` (64 символа) |
 | `Frontend__BaseUrl` | адрес Vercel | `https://skillswap.vercel.app` |
@@ -265,4 +268,4 @@ cd backend
 docker build -t skillswap-api .
 ```
 
-Запуск с теми же переменными, что на Render (через `--env-file` с вашими значениями и `-v путь/dataprotection.pfx:/etc/secrets/dataprotection.pfx:ro -e PORT=10000 -p 10000:10000`), затем `curl http://localhost:10000/health`. Файл с переменными держите вне репозитория.
+Запуск с теми же переменными, что на Render (через `--env-file` с вашими значениями, сертификат в `DataProtection__CertificateBase64`, и `-e PORT=10000 -p 10000:10000`), затем `curl http://localhost:10000/health`. Файл с переменными держите вне репозитория.
