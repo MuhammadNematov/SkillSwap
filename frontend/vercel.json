@@ -6,7 +6,7 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "https://skillswap-api.onrender.com/api/$1",
+      "dest": "https://skillswap-yt6o.onrender.com/api/$1",
       "headers": { "x-vercel-enable-rewrite-caching": "0" },
       "transforms": [
         { "type": "request.headers", "op": "set", "target": { "key": "x-origin-secret" }, "args": "$ORIGIN_SECRET", "env": ["ORIGIN_SECRET"] }
@@ -14,7 +14,7 @@
     },
     {
       "src": "/hubs/(.*)",
-      "dest": "https://skillswap-api.onrender.com/hubs/$1",
+      "dest": "https://skillswap-yt6o.onrender.com/hubs/$1",
       "headers": { "x-vercel-enable-rewrite-caching": "0" },
       "transforms": [
         { "type": "request.headers", "op": "set", "target": { "key": "x-origin-secret" }, "args": "$ORIGIN_SECRET", "env": ["ORIGIN_SECRET"] }
