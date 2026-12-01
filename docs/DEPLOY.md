@@ -189,7 +189,7 @@ Cloudflare → **Turnstile** → Add widget, домен — ваш адрес Ve
 
 ## 9. Фронтенд: Vercel
 
-1. В **`frontend/vercel.json`** замените `https://skillswap-api.onrender.com` на адрес своего сервиса Render (два места: маршруты `/api` и `/hubs`). Это единственное место в коде, где записан адрес бэкенда. Закоммитьте.
+1. В **`frontend/vercel.json`** укажите адрес своего сервиса Render (сейчас `https://skillswap-yt6o.onrender.com`) (два места: маршруты `/api` и `/hubs`). Это единственное место в коде, где записан адрес бэкенда. Закоммитьте.
 2. Vercel → Add New → **Project** → репозиторий SkillSwap. **Root Directory:** `frontend`. Framework определится как Vite (сборка `npm run build`, папка `dist`).
 3. **Environment Variables** (Production):
 
