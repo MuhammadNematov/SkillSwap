@@ -25,7 +25,7 @@ function SideLink({ item }: { item: NavItem }) {
       to={item.to}
       end={item.end}
       className={({ isActive }) =>
-        `flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${isActive ? 'bg-ink/[0.1] text-ink shadow-[inset_3px_0_0_var(--role)]' : 'text-ink-soft hover:bg-ink/[0.06] hover:text-ink'}`
+        `flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${isActive ? 'bg-ink/[0.1] text-ink' : 'text-ink-soft hover:bg-ink/[0.06] hover:text-ink'}`
       }
     >
       <Icon name={item.icon} />

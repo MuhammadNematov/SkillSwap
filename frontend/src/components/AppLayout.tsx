@@ -26,7 +26,7 @@ function SideLink({ item }: { item: NavItem }) {
       end={item.end}
       className={({ isActive }) =>
         `flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition ${
-          isActive ? 'bg-ink/[0.06] text-ink shadow-[inset_3px_0_0_rgb(var(--brand-500))]' : 'text-ink-soft hover:bg-ink/[0.04] hover:text-ink'
+          isActive ? 'bg-ink/[0.06] text-ink' : 'text-ink-soft hover:bg-ink/[0.04] hover:text-ink'
         }`
       }
     >
@@ -75,6 +75,9 @@ export default function AppLayout() {
 
   // После перехода по ссылке закрываем меню на телефоне
   useEffect(() => setMenuOpen(false), [location.pathname])
+
+  // «Сообщения» — мессенджер: один блок от верхней панели до низа экрана, без отступов и отдельной карточки
+  const fullBleed = /^\/app\/messages(\/|$)/.test(location.pathname)
 
   function onSearch(e: FormEvent) {
     e.preventDefault()
@@ -132,7 +135,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <div className="min-w-0 flex-1">
+      <div className={`min-w-0 flex-1 ${fullBleed ? 'flex h-dvh flex-col' : ''}`}>
         <header className="sticky top-0 z-30 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-ink-line bg-brand-50/90 px-4 py-3.5 backdrop-blur-xl sm:px-8">
           <button
             className="grid h-11 w-11 place-items-center rounded-full border border-ink-line bg-ink/[0.04] text-ink lg:hidden"
@@ -195,7 +198,7 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1200px] p-4 sm:p-8">
+        <main className={fullBleed ? 'min-h-0 w-full flex-1' : 'mx-auto w-full max-w-[1200px] p-4 sm:p-8'}>
           <Outlet />
         </main>
       </div>

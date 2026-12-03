@@ -41,7 +41,8 @@ export default function Messages() {
   if (isLoading) return <Spinner />
 
   return (
-    <div className="flex h-[calc(100vh-7.5rem)] min-h-[480px] overflow-hidden rounded-2xl border border-ink-line bg-surface sm:h-[calc(100vh-10rem)]">
+    // Высоту задаёт каркас (AppLayout): блок занимает всё место под верхней панелью, без своей рамки и отступов
+    <div className="flex h-full min-h-0 overflow-hidden bg-surface">
       <aside className={`${id ? 'hidden md:flex' : 'flex'} w-full shrink-0 flex-col border-r border-ink-line md:w-80 lg:w-96`}>
         <h1 className="px-4 py-3 text-lg font-bold text-ink">{t('messages.title')}</h1>
         {data.length === 0 ? (
@@ -119,7 +120,7 @@ function ChatPane({ id }: { id: string }) {
           {t('messages.openExchange')}
         </Link>
       </header>
-      <div className="min-h-0 flex-1 p-2 sm:p-3">
+      <div className="min-h-0 flex-1">
         <Chat exchange={exchange} fill />
       </div>
     </>

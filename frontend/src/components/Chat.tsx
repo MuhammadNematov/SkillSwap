@@ -279,7 +279,8 @@ export default function Chat({ exchange, fill = false }: { exchange: Exchange; f
   }
 
   return (
-    <div className={`card flex flex-col p-0 ${fill ? 'h-full min-h-0' : 'h-[560px]'}`}>
+    // fill — чат на странице «Сообщения»: без своей карточки и рамки, продолжает общий блок; на странице обмена — отдельной карточкой
+    <div className={`flex flex-col ${fill ? 'h-full min-h-0' : 'card h-[560px] p-0'}`}>
       <div ref={listRef} className="flex-1 space-y-2 overflow-y-auto p-4">
         {messages.length === 0 ? (
           <p className="pt-10 text-center text-sm text-ink-soft">{t('chat.empty')}</p>
