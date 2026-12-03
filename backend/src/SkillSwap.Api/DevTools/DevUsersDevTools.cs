@@ -42,9 +42,9 @@ public static class DevUsersDevTools
     // Если какого-то навыка нет в каталоге, берётся навык по порядку (см. ResolveSkillsAsync).
     internal static readonly DevUser[] Users =
     [
-        new("dev-user-1@example.com", "Алишер (dev 1)", "Преподаю английский, хочу освоить Python и Figma. Тестовый пользователь разработки.", ["English"], ["Python", "Figma"], 0xFF6841E8, 0xFFB9A8F5),
-        new("dev-user-2@example.com", "Мадина (dev 2)", "Пишу на Python, хочу подтянуть английский и дизайн. Тестовый пользователь разработки.", ["Python"], ["English", "Figma"], 0xFF12A150, 0xFF8BE0B0),
-        new("dev-user-3@example.com", "Фаррух (dev 3)", "Дизайнер в Figma, учу английский и Python. Тестовый пользователь разработки.", ["Figma"], ["English", "Python"], 0xFFE8892A, 0xFFF7D08A),
+        new("dev-user-1@example.com", "Алишер Рахимов", "Преподаю английский уже три года, готовлю к IELTS. Хочу освоить Python и Figma.", ["English"], ["Python", "Figma"], 0xFF6841E8, 0xFFB9A8F5),
+        new("dev-user-2@example.com", "Мадина Шарипова", "Бэкенд-разработчица на Python. Хочу подтянуть разговорный английский и основы дизайна.", ["Python"], ["English", "Figma"], 0xFF12A150, 0xFF8BE0B0),
+        new("dev-user-3@example.com", "Фаррух Каримов", "Продуктовый дизайнер, работаю в Figma. Учу английский и Python для автоматизации.", ["Figma"], ["English", "Python"], 0xFFE8892A, 0xFFF7D08A),
     ];
 
     private static readonly string[] Languages = ["tg", "ru", "en"];

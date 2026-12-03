@@ -120,6 +120,7 @@ if (app.Environment.IsDevelopment())
     app.MapStaffQrDevTools();   // страница с QR-кодами TOTP dev-сотрудников для Google Authenticator: только в Development
     app.MapCaseSeedDevTools();   // служебные аккаунты и обращения на любой стадии для ручной проверки модерации: только в Development
     app.MapDevUsersDevTools();   // постоянные dev-user-1…3, вход без пароля и сброс урока: только в Development
+    app.MapDemoSeedDevTools();   // наполнение для показа: пользователи с реальными именами, обмены, отзывы и рейтинг: только в Development
 }
 
 // В Development LiveKit (в Docker) шлёт webhook по обычному http на localhost; редирект на https с самоподписанным
