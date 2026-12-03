@@ -40,7 +40,7 @@ public sealed class BrevoMailTransport : IMailTransport
                 textContent = body,
             }),
         };
-        request.Headers.Add("api-key", _options.ApiKey);
+        request.Headers.Add("api-key", CleanKey(_options.ApiKey));
         request.Headers.Accept.ParseAdd("application/json");
 
         var client = _httpClientFactory.CreateClient(HttpClientName);
@@ -59,12 +59,33 @@ public sealed class BrevoMailTransport : IMailTransport
         throw new InvalidOperationException($"Brevo не принял письмо: HTTP {(int)response.StatusCode}. Ответ: {details}");
     }
 
+    /// <summary>
+    /// Ключ без пробелов и переводов строк по краям: при вставке в панель хостинга они легко прилипают, а заголовок HTTP с ними
+    /// не собирается, и каждое письмо падало бы ещё до запроса к Brevo.
+    /// </summary>
+    internal static string CleanKey(string? apiKey) => (apiKey ?? string.Empty).Trim();
+
     /// <summary>Проверка настроек при старте, если выбран Brevo (вызывает <see cref="SmtpStartupCheck"/>).</summary>
     public static void Validate(BrevoOptions options)
     {
-        if (string.IsNullOrWhiteSpace(options.ApiKey))
+        var key = CleanKey(options.ApiKey);
+        if (key.Length == 0)
         {
             throw new InvalidOperationException("Email:Provider=Brevo, но не задан Brevo:ApiKey (переменная окружения Brevo__ApiKey).");
+        }
+
+        // Ключ Brevo — латиница, цифры и дефис. Пробел, перевод строки или невидимый символ внутри значат, что ключ вставился с мусором:
+        // лучше не запуститься с понятной ошибкой, чем молча ронять каждое письмо. Сам ключ в текст ошибки не попадает.
+        if (key.Any(c => c is < '!' or > '~'))
+        {
+            throw new InvalidOperationException(
+                "Brevo:ApiKey содержит пробел, перевод строки или другой недопустимый символ (переменная Brevo__ApiKey). Удалите значение и вставьте ключ заново кнопкой копирования в Brevo.");
+        }
+
+        if (!key.StartsWith("xkeysib-", StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException(
+                "Brevo:ApiKey должен начинаться с xkeysib- (ключ из Brevo → SMTP & API → API Keys; SMTP-ключ xsmtpsib- не подходит).");
         }
 
         if (!MailboxAddress.TryParse(StrictAddresses, options.FromAddress ?? string.Empty, out _))

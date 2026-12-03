@@ -74,6 +74,53 @@ public class BrevoMailTransportTests
     public void A_proper_configuration_is_accepted() => BrevoMailTransport.Validate(Valid());
 
     [Theory]
+    [InlineData(" " + ApiKey)]
+    [InlineData(ApiKey + "\n")]
+    [InlineData(ApiKey + "\r\n")]
+    [InlineData("\t" + ApiKey + " ")]
+    public async Task Spaces_and_line_breaks_around_the_key_are_dropped(string pasted)
+    {
+        var options = Valid();
+        options.ApiKey = pasted;
+        BrevoMailTransport.Validate(options);
+        var (transport, handler) = Create(options: options);
+
+        await transport.SendAsync("user@example.com", "Тема", "Текст");
+
+        Assert.Equal(ApiKey, Assert.Single(handler.Requests).ApiKey);
+    }
+
+    [Theory]
+    [InlineData("xkeysib-0123 456789abcdef")]
+    [InlineData("xkeysib-0123\n456789abcdef")]
+    [InlineData("xkeysib-0123 456789abcdef")]   // неразрывный пробел
+    [InlineData("xkeysib-0123​456789abcdef")]   // невидимый символ нулевой ширины
+    [InlineData("xkeysib-0123456789abcdéf")]
+    public void A_key_with_garbage_inside_stops_the_start_without_showing_the_key(string pasted)
+    {
+        var options = Valid();
+        options.ApiKey = pasted;
+
+        var ex = Assert.Throws<InvalidOperationException>(() => BrevoMailTransport.Validate(options));
+
+        Assert.Contains("Brevo:ApiKey", ex.Message);
+        Assert.DoesNotContain("0123", ex.Message);
+    }
+
+    [Theory]
+    [InlineData("xsmtpsib-0123456789abcdef")]
+    [InlineData("0123456789abcdef")]
+    public void Only_an_api_key_is_accepted_not_an_smtp_key(string key)
+    {
+        var options = Valid();
+        options.ApiKey = key;
+
+        var ex = Assert.Throws<InvalidOperationException>(() => BrevoMailTransport.Validate(options));
+
+        Assert.Contains("xkeysib-", ex.Message);
+    }
+
+    [Theory]
     [InlineData(null, "no-reply@skillswap.example", "Brevo:ApiKey")]
     [InlineData("", "no-reply@skillswap.example", "Brevo:ApiKey")]
     [InlineData(ApiKey, null, "Brevo:FromAddress")]
